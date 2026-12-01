@@ -1,4 +1,15 @@
 /// Clés des paramètres persistés.
 abstract final class SettingKeys {
   static const String themePreference = 'theme_preference';
+
+  /// Durée minimale (en secondes) d'un fichier indexé. Modifiable en F11.
+  static const String libraryMinDurationSeconds =
+      'library_min_duration_seconds';
+
+  /// Fin du dernier scan réussi, en millisecondes depuis l'epoch.
+  static const String libraryLastScanAt = 'library_last_scan_at';
+
+  static const String trackSort = 'library_track_sort';
+  static const String albumSort = 'library_album_sort';
+  static const String artistSort = 'library_artist_sort';
 }

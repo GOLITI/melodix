@@ -12,35 +12,36 @@ import 'package:melodix/features/settings/ui/theme_selector.dart';
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
-  static const String path = '/settings';
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    return AsyncValueView(
-      value: ref.watch(themeControllerProvider),
-      onRetry: () => ref.invalidate(themeControllerProvider),
-      data: (preference) => ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.settingsAppearanceSection,
-              style: textTheme.titleSmall,
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navSettings)),
+      body: AsyncValueView(
+        value: ref.watch(themeControllerProvider),
+        onRetry: () => ref.invalidate(themeControllerProvider),
+        data: (preference) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.settingsAppearanceSection,
+                style: textTheme.titleSmall,
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          Text(l10n.settingsThemeLabel, style: textTheme.bodyLarge),
-          const SizedBox(height: 8),
-          ThemeSelector(
-            selected: preference,
-            onSelected: (selection) => unawaited(
-              ref.read(themeControllerProvider.notifier).select(selection),
+            const SizedBox(height: 16),
+            Text(l10n.settingsThemeLabel, style: textTheme.bodyLarge),
+            const SizedBox(height: 8),
+            ThemeSelector(
+              selected: preference,
+              onSelected: (selection) => unawaited(
+                ref.read(themeControllerProvider.notifier).select(selection),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

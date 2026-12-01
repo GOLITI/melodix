@@ -1,6 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lecture des fichiers audio uniquement (moindre privilège) :
+         READ_MEDIA_AUDIO à partir d'Android 13, READ_EXTERNAL_STORAGE avant. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
     <application
-        android:label="melodix"
+        android:label="Melodix"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

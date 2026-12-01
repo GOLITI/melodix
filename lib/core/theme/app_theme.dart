@@ -5,6 +5,9 @@ import 'package:melodix/domain/entities/theme_preference.dart';
 
 /// Rayons de bordure du design Stitch (arrondi « ROUND_FULL »).
 abstract final class AppRadius {
+  /// Petites vignettes de pochette (48 px) dans les listes.
+  static const double small = 12;
+
   /// Éléments de liste, vignettes, sélecteurs (`rounded` : 1rem).
   static const double medium = 16;
 

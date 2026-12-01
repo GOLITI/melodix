@@ -1,0 +1,41 @@
+import 'dart:async';
+
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:melodix/core/routing/app_routes.dart';
+import 'package:melodix/features/library/ui/track_actions/track_action.dart';
+import 'package:melodix/features/library/ui/track_actions/track_details_sheet.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'library_track_actions.g.dart';
+
+/// Actions de morceau apportées par la bibliothèque (F1).
+@Riverpod(keepAlive: true)
+List<TrackAction> libraryTrackActions(Ref ref) => [
+  TrackAction(
+    id: 'library.goToAlbum',
+    order: 900,
+    icon: Icons.album_outlined,
+    label: (l10n) => l10n.trackActionGoToAlbum,
+    isVisible: (track, origin) => origin.albumId != track.albumId,
+    onSelected: (context, track) =>
+        unawaited(context.push(AppRoutes.album(track.albumId))),
+  ),
+  TrackAction(
+    id: 'library.goToArtist',
+    order: 910,
+    icon: Icons.person_outline,
+    label: (l10n) => l10n.trackActionGoToArtist,
+    isVisible: (track, origin) => origin.artistId != track.artistId,
+    onSelected: (context, track) =>
+        unawaited(context.push(AppRoutes.artist(track.artistId))),
+  ),
+  TrackAction(
+    id: 'library.details',
+    order: 990,
+    icon: Icons.info_outline,
+    label: (l10n) => l10n.trackActionDetails,
+    onSelected: (context, track) =>
+        unawaited(showTrackDetailsSheet(context, track)),
+  ),
+];

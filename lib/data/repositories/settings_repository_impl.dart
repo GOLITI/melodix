@@ -1,9 +1,6 @@
-import 'dart:async';
-
-import 'package:melodix/core/errors/failure.dart';
-import 'package:melodix/core/utils/app_logger.dart';
 import 'package:melodix/data/database/app_database.dart';
 import 'package:melodix/data/database/daos/settings_dao.dart';
+import 'package:melodix/data/repositories/failure_guard.dart';
 import 'package:melodix/domain/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -16,46 +13,22 @@ final class SettingsRepositoryImpl implements SettingsRepository {
   final SettingsDao _dao;
 
   @override
-  Future<String?> read(String key) =>
-      _guard('Lecture d’un paramètre impossible', () => _dao.readValue(key));
+  Future<String?> read(String key) => guardFailure(
+    'Lecture d’un paramètre impossible',
+    () => _dao.readValue(key),
+  );
 
   @override
-  Stream<String?> watch(String key) => _dao
-      .watchValue(key)
-      .transform(
-        StreamTransformer.fromHandlers(
-          handleError: (error, stackTrace, sink) => sink.addError(
-            _toFailure(
-              'Observation d’un paramètre impossible',
-              error,
-              stackTrace,
-            ),
-            stackTrace,
-          ),
-        ),
-      );
+  Stream<String?> watch(String key) => guardFailureStream(
+    'Observation d’un paramètre impossible',
+    _dao.watchValue(key),
+  );
 
   @override
-  Future<void> write(String key, String value) => _guard(
+  Future<void> write(String key, String value) => guardFailure(
     'Écriture d’un paramètre impossible',
     () => _dao.writeValue(key, value),
   );
-
-  Future<T> _guard<T>(String message, Future<T> Function() action) async {
-    try {
-      return await action();
-    } on Exception catch (error, stackTrace) {
-      throw _toFailure(message, error, stackTrace);
-    }
-  }
-
-  Failure _toFailure(String message, Object error, StackTrace stackTrace) {
-    if (error is Failure) {
-      return error;
-    }
-    appLogger.e(message, error: error, stackTrace: stackTrace);
-    return DatabaseFailure(message);
-  }
 }
 
 @Riverpod(keepAlive: true)

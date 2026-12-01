@@ -22,21 +22,33 @@ class ThemeSelector extends StatelessWidget {
         ButtonSegment(
           value: ThemePreference.system,
           icon: const Icon(Icons.brightness_auto_outlined),
-          label: Text(l10n.themeSystem),
+          label: _label(l10n.themeSystem),
         ),
         ButtonSegment(
           value: ThemePreference.light,
           icon: const Icon(Icons.light_mode_outlined),
-          label: Text(l10n.themeLight),
+          label: _label(l10n.themeLight),
         ),
         ButtonSegment(
           value: ThemePreference.dark,
           icon: const Icon(Icons.dark_mode_outlined),
-          label: Text(l10n.themeDark),
+          label: _label(l10n.themeDark),
         ),
       ],
+      // Format compact (icône 16, texte 12, sans coche : la couleur indique
+      // la sélection) : les trois choix tiennent entiers sur une ligne, même
+      // sur un écran de 360 points.
+      showSelectedIcon: false,
+      style: SegmentedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        iconSize: 16,
+        textStyle: Theme.of(context).textTheme.labelMedium,
+        visualDensity: VisualDensity.compact,
+      ),
       selected: {selected},
       onSelectionChanged: (selection) => onSelected(selection.single),
     );
   }
+
+  static Widget _label(String text) => Text(text, maxLines: 1, softWrap: false);
 }

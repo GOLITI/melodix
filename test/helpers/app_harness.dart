@@ -1,0 +1,75 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:melodix/app.dart';
+import 'package:melodix/core/utils/provider_retry.dart';
+import 'package:melodix/data/datasources/system/artwork_cache_impl.dart';
+import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.dart';
+import 'package:melodix/data/datasources/system/file_system_audio_scanner.dart';
+import 'package:melodix/data/datasources/system/permission_service_impl.dart';
+import 'package:melodix/data/repositories/library_repository_impl.dart';
+import 'package:melodix/data/repositories/settings_repository_impl.dart';
+import 'package:melodix/domain/repositories/library_repository.dart';
+import 'package:melodix/domain/repositories/settings_repository.dart';
+
+import 'fake_settings_repository.dart';
+import 'library_fakes.dart';
+
+/// Dépendances simulées de l'application pour les tests de widgets.
+final class AppFakes {
+  AppFakes({
+    SettingsRepository? settings,
+    LibraryRepository? library,
+    FakePermissionService? permission,
+    FakeAudioScanner? scanner,
+  }) : settings = settings ?? FakeSettingsRepository(),
+       library = library ?? FakeLibraryRepository(),
+       permission = permission ?? FakePermissionService(),
+       scanner = scanner ?? FakeAudioScanner();
+
+  final SettingsRepository settings;
+  final LibraryRepository library;
+  final FakePermissionService permission;
+  final FakeAudioScanner scanner;
+  final FakeMetadataExtractor extractor = FakeMetadataExtractor();
+  final FakeArtworkCache artworkCache = FakeArtworkCache();
+
+  List<Override> get overrides => [
+    settingsRepositoryProvider.overrideWithValue(settings),
+    libraryRepositoryProvider.overrideWithValue(library),
+    permissionServiceProvider.overrideWithValue(permission),
+    audioScannerServiceProvider.overrideWithValue(scanner),
+    metadataExtractorProvider.overrideWithValue(extractor),
+    artworkCacheProvider.overrideWithValue(artworkCache),
+  ];
+}
+
+/// Lance l'application complète en français, sur un écran de téléphone,
+/// avec [fakes].
+Future<void> pumpMelodixApp(
+  WidgetTester tester,
+  AppFakes fakes, {
+  bool settle = true,
+  double logicalWidth = 412,
+}) async {
+  tester.platformDispatcher.localesTestValue = const [Locale('fr', 'FR')];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  // Écran de téléphone (412 × 915 points logiques par défaut).
+  tester.view
+    ..physicalSize = Size(logicalWidth * 3, 2745)
+    ..devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      retry: noAutomaticRetry,
+      overrides: fakes.overrides,
+      child: const MelodixApp(),
+    ),
+  );
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
+}

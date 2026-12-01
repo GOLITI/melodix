@@ -1,0 +1,58 @@
+import 'package:melodix/domain/entities/album.dart';
+import 'package:melodix/domain/entities/artist.dart';
+import 'package:melodix/domain/entities/audio_file.dart';
+import 'package:melodix/domain/entities/duplicate_group.dart';
+import 'package:melodix/domain/entities/library_sort.dart';
+import 'package:melodix/domain/entities/library_summary.dart';
+import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/domain/entities/track_metadata.dart';
+
+/// Accès à la bibliothèque indexée.
+///
+/// Les implémentations lèvent ou émettent uniquement des `Failure`.
+abstract interface class LibraryRepository {
+  Stream<List<Track>> watchTracks(LibrarySort<TrackSortField> sort);
+
+  Stream<List<Album>> watchAlbums(LibrarySort<AlbumSortField> sort);
+
+  Stream<List<Artist>> watchArtists(LibrarySort<ArtistSortField> sort);
+
+  /// Émet `null` si l'album n'existe pas (ou plus).
+  Stream<Album?> watchAlbum(int albumId);
+
+  /// Morceaux de l'album, par disque puis numéro de piste.
+  Stream<List<Track>> watchAlbumTracks(int albumId);
+
+  /// Émet `null` si l'artiste n'existe pas (ou plus).
+  Stream<Artist?> watchArtist(int artistId);
+
+  /// Albums contenant au moins un morceau de l'artiste, du plus récent au
+  /// plus ancien.
+  Stream<List<Album>> watchArtistAlbums(int artistId);
+
+  /// Morceaux de l'artiste, par titre.
+  Stream<List<Track>> watchArtistTracks(int artistId);
+
+  Stream<LibrarySummary> watchSummary();
+
+  Stream<List<DuplicateGroup>> watchDuplicates();
+
+  /// Fichiers déjà indexés, par chemin.
+  Future<Map<String, IndexedFile>> indexedFiles();
+
+  /// Crée ou met à jour les morceaux (clé : chemin du fichier) dans une
+  /// seule transaction. Un morceau enregistré redevient disponible.
+  Future<void> saveTracks(List<TrackMetadata> tracks);
+
+  Future<void> markUnavailable(Iterable<String> filePaths);
+
+  /// Supprime les morceaux puis les albums et artistes devenus orphelins.
+  /// Retourne le nombre de morceaux supprimés.
+  Future<int> deleteTracks(Iterable<String> filePaths);
+
+  /// Pochettes référencées par les albums.
+  Future<Set<String>> artworkPaths();
+
+  /// Retire les pochettes évincées du cache des albums qui les utilisent.
+  Future<void> clearArtwork(Iterable<String> artworkPaths);
+}

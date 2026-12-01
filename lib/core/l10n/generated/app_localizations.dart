@@ -151,6 +151,408 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réessayer'**
   String get retry;
+
+  /// Destination de navigation vers la bibliothèque.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bibliothèque'**
+  String get navLibrary;
+
+  /// Onglet des morceaux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Morceaux'**
+  String get libraryTabTracks;
+
+  /// Onglet des albums.
+  ///
+  /// In fr, this message translates to:
+  /// **'Albums'**
+  String get libraryTabAlbums;
+
+  /// Onglet des artistes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Artistes'**
+  String get libraryTabArtists;
+
+  /// Repli quand la balise artiste manque.
+  ///
+  /// In fr, this message translates to:
+  /// **'Artiste inconnu'**
+  String get unknownArtist;
+
+  /// Repli quand la balise album manque.
+  ///
+  /// In fr, this message translates to:
+  /// **'Album inconnu'**
+  String get unknownAlbum;
+
+  /// Nombre de morceaux.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun morceau} =1{1 morceau} other{{count} morceaux}}'**
+  String trackCount(int count);
+
+  /// Nombre d'albums.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun album} =1{1 album} other{{count} albums}}'**
+  String albumCount(int count);
+
+  /// Nombre d'artistes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun artiste} =1{1 artiste} other{{count} artistes}}'**
+  String artistCount(int count);
+
+  /// Durée totale longue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// Durée totale courte.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+
+  /// Titre de l'écran d'autorisation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accédez à votre musique'**
+  String get permissionTitle;
+
+  /// Explication avant la demande d'autorisation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Melodix lit les fichiers audio de votre appareil pour construire votre bibliothèque. Tout reste sur votre appareil : rien n\'est envoyé.'**
+  String get permissionBody;
+
+  /// Bouton de demande d'autorisation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser l\'accès'**
+  String get permissionGrant;
+
+  /// Message après un refus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans cet accès, Melodix ne peut pas afficher votre musique.'**
+  String get permissionDeniedBody;
+
+  /// Message après un refus définitif.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès a été refusé. Autorisez l\'accès aux fichiers audio dans les réglages de l\'application, puis revenez ici.'**
+  String get permissionPermanentlyDeniedBody;
+
+  /// Bouton vers les réglages système.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get permissionOpenSettings;
+
+  /// Étape de scan : parcours des dossiers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche des fichiers audio…'**
+  String get scanListing;
+
+  /// Étape de scan : lecture des métadonnées.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyse des fichiers : {processed} / {total}'**
+  String scanReading(int processed, int total);
+
+  /// Étape de scan : finalisation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finalisation…'**
+  String get scanFinishing;
+
+  /// Erreur de scan.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'analyse de la bibliothèque a échoué.'**
+  String get scanFailed;
+
+  /// Date du dernier scan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière analyse : {date}'**
+  String scanLastAt(String date);
+
+  /// Aucun scan réalisé.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bibliothèque pas encore analysée'**
+  String get scanNever;
+
+  /// Bouton de scan incrémental.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser la bibliothèque'**
+  String get scanRefresh;
+
+  /// Action de scan complet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyse complète'**
+  String get scanFull;
+
+  /// Description du scan complet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relit tous les fichiers et retire ceux qui ont disparu.'**
+  String get scanFullHint;
+
+  /// Fichiers disparus.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 fichier indisponible} other{{count} fichiers indisponibles}}'**
+  String unavailableCount(int count);
+
+  /// Puce des doublons.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 doublon possible} other{{count} doublons possibles}}'**
+  String duplicatesChip(int count);
+
+  /// Titre de la liste des doublons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doublons possibles'**
+  String get duplicatesTitle;
+
+  /// Explication des doublons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces fichiers ont le même titre, le même artiste et la même durée. Rien n\'est supprimé automatiquement.'**
+  String get duplicatesBody;
+
+  /// Titre de l'état vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune musique trouvée'**
+  String get emptyLibraryTitle;
+
+  /// Explication de l'état vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copiez des fichiers audio sur votre appareil (dossier Musique ou Téléchargements, par exemple), puis tirez vers le bas pour actualiser. Les fichiers de moins de {seconds} secondes sont ignorés.'**
+  String emptyLibraryBody(int seconds);
+
+  /// Infobulle du bouton de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier'**
+  String get sortTooltip;
+
+  /// Titre de la feuille de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier par'**
+  String get sortTitle;
+
+  /// Sens de tri croissant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Croissant'**
+  String get sortAscending;
+
+  /// Sens de tri décroissant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décroissant'**
+  String get sortDescending;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get sortFieldTitle;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Artiste'**
+  String get sortFieldArtist;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Album'**
+  String get sortFieldAlbum;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date d\'ajout'**
+  String get sortFieldDateAdded;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get sortFieldDuration;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get sortFieldYear;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get sortFieldName;
+
+  /// Critère de tri.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de morceaux'**
+  String get sortFieldTrackCount;
+
+  /// Infobulle du menu d'actions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'actions'**
+  String get moreActions;
+
+  /// Action de morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller à l\'album'**
+  String get trackActionGoToAlbum;
+
+  /// Action de morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller à l\'artiste'**
+  String get trackActionGoToArtist;
+
+  /// Action de morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations'**
+  String get trackActionDetails;
+
+  /// Morceau dont le fichier a disparu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier indisponible'**
+  String get trackUnavailable;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format'**
+  String get detailsFormat;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débit'**
+  String get detailsBitrate;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get detailsDuration;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get detailsSize;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Piste'**
+  String get detailsTrackNumber;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disque'**
+  String get detailsDiscNumber;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get detailsYear;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genre'**
+  String get detailsGenre;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté le'**
+  String get detailsDateAdded;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifié le'**
+  String get detailsDateModified;
+
+  /// Libellé de détail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emplacement'**
+  String get detailsLocation;
+
+  /// Débit d'un fichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'{kbps} kbit/s'**
+  String bitrateValue(int kbps);
+
+  /// Taille d'un fichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'{size} Mo'**
+  String sizeMegabytes(double size);
+
+  /// En-tête de disque d'un album.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disque {number}'**
+  String discNumber(int number);
+
+  /// Album introuvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet album n\'est plus dans la bibliothèque.'**
+  String get albumNotFound;
+
+  /// Artiste introuvable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet artiste n\'est plus dans la bibliothèque.'**
+  String get artistNotFound;
+
+  /// Bouton de retour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get back;
+
+  /// Libellé d'accessibilité de l'index.
+  ///
+  /// In fr, this message translates to:
+  /// **'Index alphabétique'**
+  String get alphabetIndex;
 }
 
 class _AppLocalizationsDelegate

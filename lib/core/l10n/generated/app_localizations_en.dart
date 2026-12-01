@@ -35,4 +35,305 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get navLibrary => 'Library';
+
+  @override
+  String get libraryTabTracks => 'Songs';
+
+  @override
+  String get libraryTabAlbums => 'Albums';
+
+  @override
+  String get libraryTabArtists => 'Artists';
+
+  @override
+  String get unknownArtist => 'Unknown artist';
+
+  @override
+  String get unknownAlbum => 'Unknown album';
+
+  @override
+  String trackCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString songs',
+      one: '1 song',
+      zero: 'No songs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String albumCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString albums',
+      one: '1 album',
+      zero: 'No albums',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String artistCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString artists',
+      one: '1 artist',
+      zero: 'No artists',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get permissionTitle => 'Access your music';
+
+  @override
+  String get permissionBody =>
+      'Melodix reads the audio files on your device to build your library. Everything stays on your device: nothing is uploaded.';
+
+  @override
+  String get permissionGrant => 'Allow access';
+
+  @override
+  String get permissionDeniedBody =>
+      'Without this access, Melodix cannot show your music.';
+
+  @override
+  String get permissionPermanentlyDeniedBody =>
+      'Access was denied. Allow access to audio files in the app settings, then come back here.';
+
+  @override
+  String get permissionOpenSettings => 'Open settings';
+
+  @override
+  String get scanListing => 'Looking for audio files…';
+
+  @override
+  String scanReading(int processed, int total) {
+    final intl.NumberFormat processedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String processedString = processedNumberFormat.format(processed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Reading files: $processedString / $totalString';
+  }
+
+  @override
+  String get scanFinishing => 'Finishing…';
+
+  @override
+  String get scanFailed => 'The library scan failed.';
+
+  @override
+  String scanLastAt(String date) {
+    return 'Last scan: $date';
+  }
+
+  @override
+  String get scanNever => 'Library not scanned yet';
+
+  @override
+  String get scanRefresh => 'Refresh library';
+
+  @override
+  String get scanFull => 'Full scan';
+
+  @override
+  String get scanFullHint => 'Rereads every file and removes missing ones.';
+
+  @override
+  String unavailableCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString unavailable files',
+      one: '1 unavailable file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String duplicatesChip(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString possible duplicates',
+      one: '1 possible duplicate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duplicatesTitle => 'Possible duplicates';
+
+  @override
+  String get duplicatesBody =>
+      'These files share the same title, artist and duration. Nothing is deleted automatically.';
+
+  @override
+  String get emptyLibraryTitle => 'No music found';
+
+  @override
+  String emptyLibraryBody(int seconds) {
+    return 'Copy audio files to your device (for example to the Music or Download folder), then pull down to refresh. Files shorter than $seconds seconds are ignored.';
+  }
+
+  @override
+  String get sortTooltip => 'Sort';
+
+  @override
+  String get sortTitle => 'Sort by';
+
+  @override
+  String get sortAscending => 'Ascending';
+
+  @override
+  String get sortDescending => 'Descending';
+
+  @override
+  String get sortFieldTitle => 'Title';
+
+  @override
+  String get sortFieldArtist => 'Artist';
+
+  @override
+  String get sortFieldAlbum => 'Album';
+
+  @override
+  String get sortFieldDateAdded => 'Date added';
+
+  @override
+  String get sortFieldDuration => 'Duration';
+
+  @override
+  String get sortFieldYear => 'Year';
+
+  @override
+  String get sortFieldName => 'Name';
+
+  @override
+  String get sortFieldTrackCount => 'Number of songs';
+
+  @override
+  String get moreActions => 'More actions';
+
+  @override
+  String get trackActionGoToAlbum => 'Go to album';
+
+  @override
+  String get trackActionGoToArtist => 'Go to artist';
+
+  @override
+  String get trackActionDetails => 'Details';
+
+  @override
+  String get trackUnavailable => 'File unavailable';
+
+  @override
+  String get detailsFormat => 'Format';
+
+  @override
+  String get detailsBitrate => 'Bitrate';
+
+  @override
+  String get detailsDuration => 'Duration';
+
+  @override
+  String get detailsSize => 'Size';
+
+  @override
+  String get detailsTrackNumber => 'Track';
+
+  @override
+  String get detailsDiscNumber => 'Disc';
+
+  @override
+  String get detailsYear => 'Year';
+
+  @override
+  String get detailsGenre => 'Genre';
+
+  @override
+  String get detailsDateAdded => 'Added on';
+
+  @override
+  String get detailsDateModified => 'Modified on';
+
+  @override
+  String get detailsLocation => 'Location';
+
+  @override
+  String bitrateValue(int kbps) {
+    final intl.NumberFormat kbpsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kbpsString = kbpsNumberFormat.format(kbps);
+
+    return '$kbpsString kbps';
+  }
+
+  @override
+  String sizeMegabytes(double size) {
+    final intl.NumberFormat sizeNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String sizeString = sizeNumberFormat.format(size);
+
+    return '$sizeString MB';
+  }
+
+  @override
+  String discNumber(int number) {
+    return 'Disc $number';
+  }
+
+  @override
+  String get albumNotFound => 'This album is no longer in the library.';
+
+  @override
+  String get artistNotFound => 'This artist is no longer in the library.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get alphabetIndex => 'Alphabetical index';
 }

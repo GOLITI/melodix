@@ -35,5 +35,353 @@
   "retry": "Réessayer",
   "@retry": {
     "description": "Bouton pour relancer une opération en échec."
+  },
+  "navLibrary": "Bibliothèque",
+  "@navLibrary": {
+    "description": "Destination de navigation vers la bibliothèque."
+  },
+  "libraryTabTracks": "Morceaux",
+  "@libraryTabTracks": {
+    "description": "Onglet des morceaux."
+  },
+  "libraryTabAlbums": "Albums",
+  "@libraryTabAlbums": {
+    "description": "Onglet des albums."
+  },
+  "libraryTabArtists": "Artistes",
+  "@libraryTabArtists": {
+    "description": "Onglet des artistes."
+  },
+  "unknownArtist": "Artiste inconnu",
+  "@unknownArtist": {
+    "description": "Repli quand la balise artiste manque."
+  },
+  "unknownAlbum": "Album inconnu",
+  "@unknownAlbum": {
+    "description": "Repli quand la balise album manque."
+  },
+  "trackCount": "{count, plural, =0{Aucun morceau} =1{1 morceau} other{{count} morceaux}}",
+  "@trackCount": {
+    "description": "Nombre de morceaux.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "albumCount": "{count, plural, =0{Aucun album} =1{1 album} other{{count} albums}}",
+  "@albumCount": {
+    "description": "Nombre d'albums.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "artistCount": "{count, plural, =0{Aucun artiste} =1{1 artiste} other{{count} artistes}}",
+  "@artistCount": {
+    "description": "Nombre d'artistes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "description": "Durée totale longue.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "description": "Durée totale courte.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "permissionTitle": "Accédez à votre musique",
+  "@permissionTitle": {
+    "description": "Titre de l'écran d'autorisation."
+  },
+  "permissionBody": "Melodix lit les fichiers audio de votre appareil pour construire votre bibliothèque. Tout reste sur votre appareil : rien n'est envoyé.",
+  "@permissionBody": {
+    "description": "Explication avant la demande d'autorisation."
+  },
+  "permissionGrant": "Autoriser l'accès",
+  "@permissionGrant": {
+    "description": "Bouton de demande d'autorisation."
+  },
+  "permissionDeniedBody": "Sans cet accès, Melodix ne peut pas afficher votre musique.",
+  "@permissionDeniedBody": {
+    "description": "Message après un refus."
+  },
+  "permissionPermanentlyDeniedBody": "L'accès a été refusé. Autorisez l'accès aux fichiers audio dans les réglages de l'application, puis revenez ici.",
+  "@permissionPermanentlyDeniedBody": {
+    "description": "Message après un refus définitif."
+  },
+  "permissionOpenSettings": "Ouvrir les réglages",
+  "@permissionOpenSettings": {
+    "description": "Bouton vers les réglages système."
+  },
+  "scanListing": "Recherche des fichiers audio…",
+  "@scanListing": {
+    "description": "Étape de scan : parcours des dossiers."
+  },
+  "scanReading": "Analyse des fichiers : {processed} / {total}",
+  "@scanReading": {
+    "description": "Étape de scan : lecture des métadonnées.",
+    "placeholders": {
+      "processed": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "scanFinishing": "Finalisation…",
+  "@scanFinishing": {
+    "description": "Étape de scan : finalisation."
+  },
+  "scanFailed": "L'analyse de la bibliothèque a échoué.",
+  "@scanFailed": {
+    "description": "Erreur de scan."
+  },
+  "scanLastAt": "Dernière analyse : {date}",
+  "@scanLastAt": {
+    "description": "Date du dernier scan.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scanNever": "Bibliothèque pas encore analysée",
+  "@scanNever": {
+    "description": "Aucun scan réalisé."
+  },
+  "scanRefresh": "Actualiser la bibliothèque",
+  "@scanRefresh": {
+    "description": "Bouton de scan incrémental."
+  },
+  "scanFull": "Analyse complète",
+  "@scanFull": {
+    "description": "Action de scan complet."
+  },
+  "scanFullHint": "Relit tous les fichiers et retire ceux qui ont disparu.",
+  "@scanFullHint": {
+    "description": "Description du scan complet."
+  },
+  "unavailableCount": "{count, plural, =1{1 fichier indisponible} other{{count} fichiers indisponibles}}",
+  "@unavailableCount": {
+    "description": "Fichiers disparus.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "duplicatesChip": "{count, plural, =1{1 doublon possible} other{{count} doublons possibles}}",
+  "@duplicatesChip": {
+    "description": "Puce des doublons.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "duplicatesTitle": "Doublons possibles",
+  "@duplicatesTitle": {
+    "description": "Titre de la liste des doublons."
+  },
+  "duplicatesBody": "Ces fichiers ont le même titre, le même artiste et la même durée. Rien n'est supprimé automatiquement.",
+  "@duplicatesBody": {
+    "description": "Explication des doublons."
+  },
+  "emptyLibraryTitle": "Aucune musique trouvée",
+  "@emptyLibraryTitle": {
+    "description": "Titre de l'état vide."
+  },
+  "emptyLibraryBody": "Copiez des fichiers audio sur votre appareil (dossier Musique ou Téléchargements, par exemple), puis tirez vers le bas pour actualiser. Les fichiers de moins de {seconds} secondes sont ignorés.",
+  "@emptyLibraryBody": {
+    "description": "Explication de l'état vide.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sortTooltip": "Trier",
+  "@sortTooltip": {
+    "description": "Infobulle du bouton de tri."
+  },
+  "sortTitle": "Trier par",
+  "@sortTitle": {
+    "description": "Titre de la feuille de tri."
+  },
+  "sortAscending": "Croissant",
+  "@sortAscending": {
+    "description": "Sens de tri croissant."
+  },
+  "sortDescending": "Décroissant",
+  "@sortDescending": {
+    "description": "Sens de tri décroissant."
+  },
+  "sortFieldTitle": "Titre",
+  "@sortFieldTitle": {
+    "description": "Critère de tri."
+  },
+  "sortFieldArtist": "Artiste",
+  "@sortFieldArtist": {
+    "description": "Critère de tri."
+  },
+  "sortFieldAlbum": "Album",
+  "@sortFieldAlbum": {
+    "description": "Critère de tri."
+  },
+  "sortFieldDateAdded": "Date d'ajout",
+  "@sortFieldDateAdded": {
+    "description": "Critère de tri."
+  },
+  "sortFieldDuration": "Durée",
+  "@sortFieldDuration": {
+    "description": "Critère de tri."
+  },
+  "sortFieldYear": "Année",
+  "@sortFieldYear": {
+    "description": "Critère de tri."
+  },
+  "sortFieldName": "Nom",
+  "@sortFieldName": {
+    "description": "Critère de tri."
+  },
+  "sortFieldTrackCount": "Nombre de morceaux",
+  "@sortFieldTrackCount": {
+    "description": "Critère de tri."
+  },
+  "moreActions": "Plus d'actions",
+  "@moreActions": {
+    "description": "Infobulle du menu d'actions."
+  },
+  "trackActionGoToAlbum": "Aller à l'album",
+  "@trackActionGoToAlbum": {
+    "description": "Action de morceau."
+  },
+  "trackActionGoToArtist": "Aller à l'artiste",
+  "@trackActionGoToArtist": {
+    "description": "Action de morceau."
+  },
+  "trackActionDetails": "Informations",
+  "@trackActionDetails": {
+    "description": "Action de morceau."
+  },
+  "trackUnavailable": "Fichier indisponible",
+  "@trackUnavailable": {
+    "description": "Morceau dont le fichier a disparu."
+  },
+  "detailsFormat": "Format",
+  "@detailsFormat": {
+    "description": "Libellé de détail."
+  },
+  "detailsBitrate": "Débit",
+  "@detailsBitrate": {
+    "description": "Libellé de détail."
+  },
+  "detailsDuration": "Durée",
+  "@detailsDuration": {
+    "description": "Libellé de détail."
+  },
+  "detailsSize": "Taille",
+  "@detailsSize": {
+    "description": "Libellé de détail."
+  },
+  "detailsTrackNumber": "Piste",
+  "@detailsTrackNumber": {
+    "description": "Libellé de détail."
+  },
+  "detailsDiscNumber": "Disque",
+  "@detailsDiscNumber": {
+    "description": "Libellé de détail."
+  },
+  "detailsYear": "Année",
+  "@detailsYear": {
+    "description": "Libellé de détail."
+  },
+  "detailsGenre": "Genre",
+  "@detailsGenre": {
+    "description": "Libellé de détail."
+  },
+  "detailsDateAdded": "Ajouté le",
+  "@detailsDateAdded": {
+    "description": "Libellé de détail."
+  },
+  "detailsDateModified": "Modifié le",
+  "@detailsDateModified": {
+    "description": "Libellé de détail."
+  },
+  "detailsLocation": "Emplacement",
+  "@detailsLocation": {
+    "description": "Libellé de détail."
+  },
+  "bitrateValue": "{kbps} kbit/s",
+  "@bitrateValue": {
+    "description": "Débit d'un fichier.",
+    "placeholders": {
+      "kbps": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sizeMegabytes": "{size} Mo",
+  "@sizeMegabytes": {
+    "description": "Taille d'un fichier.",
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "discNumber": "Disque {number}",
+  "@discNumber": {
+    "description": "En-tête de disque d'un album.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "albumNotFound": "Cet album n'est plus dans la bibliothèque.",
+  "@albumNotFound": {
+    "description": "Album introuvable."
+  },
+  "artistNotFound": "Cet artiste n'est plus dans la bibliothèque.",
+  "@artistNotFound": {
+    "description": "Artiste introuvable."
+  },
+  "back": "Retour",
+  "@back": {
+    "description": "Bouton de retour."
+  },
+  "alphabetIndex": "Index alphabétique",
+  "@alphabetIndex": {
+    "description": "Libellé d'accessibilité de l'index."
   }
 }

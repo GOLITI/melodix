@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.goliti.melodix"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android 14 exige de compiler avec l'API 37.
+    // targetSdk et minSdk restent ceux de Flutter.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

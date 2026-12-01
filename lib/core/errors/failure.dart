@@ -17,3 +17,19 @@ sealed class Failure implements Exception {
 final class DatabaseFailure extends Failure {
   const DatabaseFailure(super.message);
 }
+
+/// Échec d'un accès au stockage de l'appareil (parcours des dossiers,
+/// cache des pochettes).
+final class StorageFailure extends Failure {
+  const StorageFailure(super.message);
+}
+
+/// Erreur imprévue (bug), convertie pour ne jamais bloquer l'interface.
+final class UnexpectedFailure extends Failure {
+  const UnexpectedFailure(super.message);
+}
+
+/// Échec d'un appel au système de permissions de la plateforme.
+final class PermissionFailure extends Failure {
+  const PermissionFailure(super.message);
+}
