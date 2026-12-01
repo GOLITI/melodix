@@ -1,0 +1,46 @@
+import 'albums.dart';
+import 'artists.dart';
+import 'tracks.dart';
+
+-- Index plein texte des morceaux. rowid = tracks.id.
+-- Le tokenizer ignore la casse et les accents : « ete » retrouve « Été ».
+CREATE VIRTUAL TABLE tracks_fts USING fts5(
+  title,
+  artist,
+  album,
+  tokenize = 'unicode61 remove_diacritics 2'
+);
+
+CREATE TRIGGER tracks_fts_after_track_insert AFTER INSERT ON tracks BEGIN
+  INSERT INTO tracks_fts (rowid, title, artist, album) VALUES (
+    new.id,
+    new.title_normalized,
+    (SELECT name_normalized FROM artists WHERE id = new.artist_id),
+    (SELECT title FROM albums WHERE id = new.album_id)
+  );
+END;
+
+CREATE TRIGGER tracks_fts_after_track_delete AFTER DELETE ON tracks BEGIN
+  DELETE FROM tracks_fts WHERE rowid = old.id;
+END;
+
+CREATE TRIGGER tracks_fts_after_track_update
+AFTER UPDATE OF title_normalized, artist_id, album_id ON tracks BEGIN
+  UPDATE tracks_fts SET
+    title = new.title_normalized,
+    artist = (SELECT name_normalized FROM artists WHERE id = new.artist_id),
+    album = (SELECT title FROM albums WHERE id = new.album_id)
+  WHERE rowid = new.id;
+END;
+
+CREATE TRIGGER tracks_fts_after_artist_update
+AFTER UPDATE OF name_normalized ON artists BEGIN
+  UPDATE tracks_fts SET artist = new.name_normalized
+  WHERE rowid IN (SELECT id FROM tracks WHERE artist_id = new.id);
+END;
+
+CREATE TRIGGER tracks_fts_after_album_update
+AFTER UPDATE OF title ON albums BEGIN
+  UPDATE tracks_fts SET album = new.title
+  WHERE rowid IN (SELECT id FROM tracks WHERE album_id = new.id);
+END;

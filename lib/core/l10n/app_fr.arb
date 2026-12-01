@@ -1,0 +1,39 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Melodix",
+  "@appTitle": {
+    "description": "Nom de l'application."
+  },
+  "navSettings": "Paramètres",
+  "@navSettings": {
+    "description": "Destination de navigation vers les paramètres."
+  },
+  "settingsAppearanceSection": "Apparence",
+  "@settingsAppearanceSection": {
+    "description": "Titre de la section apparence des paramètres."
+  },
+  "settingsThemeLabel": "Thème",
+  "@settingsThemeLabel": {
+    "description": "Libellé du choix du thème."
+  },
+  "themeSystem": "Système",
+  "@themeSystem": {
+    "description": "Option : suivre le thème du système."
+  },
+  "themeLight": "Clair",
+  "@themeLight": {
+    "description": "Option : thème clair."
+  },
+  "themeDark": "Sombre",
+  "@themeDark": {
+    "description": "Option : thème sombre."
+  },
+  "errorGeneric": "Une erreur est survenue.",
+  "@errorGeneric": {
+    "description": "Message d'erreur générique."
+  },
+  "retry": "Réessayer",
+  "@retry": {
+    "description": "Bouton pour relancer une opération en échec."
+  }
+}

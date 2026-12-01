@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appTitle": "Melodix",
+  "navSettings": "Settings",
+  "settingsAppearanceSection": "Appearance",
+  "settingsThemeLabel": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "errorGeneric": "Something went wrong.",
+  "retry": "Retry"
+}
