@@ -17,6 +17,7 @@ import 'package:melodix/features/library/ui/widgets/album_card.dart';
 import 'package:melodix/features/library/ui/widgets/artist_avatar.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/track_tile.dart';
+import 'package:melodix/features/playback/controllers/player_controller.dart';
 
 /// Détail d'un artiste : carrousel de ses albums puis tous ses morceaux.
 class ArtistDetailScreen extends ConsumerWidget {
@@ -62,6 +63,7 @@ class ArtistDetailScreen extends ConsumerWidget {
     }
     final trackList = tracks.requireValue;
     final origin = TrackActionOrigin(artistId: artistId);
+    final currentId = ref.watch(currentTrackIdProvider);
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -82,6 +84,12 @@ class ArtistDetailScreen extends ConsumerWidget {
               return TrackTile(
                 key: ValueKey(track.id),
                 track: track,
+                isCurrent: track.id == currentId,
+                onTap: () => unawaited(
+                  ref
+                      .read(playerControllerProvider.notifier)
+                      .playTracks(trackList, index),
+                ),
                 subtitle: LibraryFormat.album(track.albumTitle, l10n),
                 onShowActions: () => unawaited(
                   showTrackActionsSheet(context, track, origin: origin),

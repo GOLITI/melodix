@@ -383,5 +383,92 @@
   "alphabetIndex": "Index alphabétique",
   "@alphabetIndex": {
     "description": "Libellé d'accessibilité de l'index."
+  },
+  "nowPlayingTitle": "En cours de lecture",
+  "@nowPlayingTitle": {
+    "description": "Titre de l'écran du lecteur."
+  },
+  "nothingPlaying": "Rien en cours de lecture",
+  "@nothingPlaying": {
+    "description": "Lecteur sans morceau."
+  },
+  "nothingPlayingBody": "Choisissez un morceau dans la bibliothèque.",
+  "@nothingPlayingBody": {
+    "description": "Explication du lecteur vide."
+  },
+  "playerPlay": "Lecture",
+  "@playerPlay": {
+    "description": "Bouton lecture."
+  },
+  "playerPause": "Pause",
+  "@playerPause": {
+    "description": "Bouton pause."
+  },
+  "playerNext": "Suivant",
+  "@playerNext": {
+    "description": "Bouton suivant."
+  },
+  "playerPrevious": "Précédent",
+  "@playerPrevious": {
+    "description": "Bouton précédent."
+  },
+  "playerShuffle": "Aléatoire",
+  "@playerShuffle": {
+    "description": "Bouton aléatoire."
+  },
+  "playerRepeatOff": "Répétition désactivée",
+  "@playerRepeatOff": {
+    "description": "Mode de répétition."
+  },
+  "playerRepeatAll": "Répéter la file",
+  "@playerRepeatAll": {
+    "description": "Mode de répétition."
+  },
+  "playerRepeatOne": "Répéter le morceau",
+  "@playerRepeatOne": {
+    "description": "Mode de répétition."
+  },
+  "playerClose": "Fermer le lecteur",
+  "@playerClose": {
+    "description": "Fermer Now Playing."
+  },
+  "playerOpen": "Ouvrir le lecteur",
+  "@playerOpen": {
+    "description": "Ouvrir Now Playing depuis le mini lecteur."
+  },
+  "trackSkipped": "« {title} » est introuvable : morceau suivant.",
+  "@trackSkipped": {
+    "description": "Fichier sauté pendant la lecture.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trackActionPlayNext": "Lire ensuite",
+  "@trackActionPlayNext": {
+    "description": "Action de morceau."
+  },
+  "trackActionAddToQueue": "Ajouter à la fin",
+  "@trackActionAddToQueue": {
+    "description": "Action de morceau."
+  },
+  "addedPlayNext": "« {title} » sera lu ensuite.",
+  "@addedPlayNext": {
+    "description": "Confirmation de lire ensuite.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToQueue": "« {title} » ajouté à la file.",
+  "@addedToQueue": {
+    "description": "Confirmation d'ajout à la file.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

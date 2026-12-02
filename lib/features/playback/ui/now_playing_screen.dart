@@ -1,0 +1,148 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:melodix/core/l10n/generated/app_localizations.dart';
+import 'package:melodix/core/routing/app_routes.dart';
+import 'package:melodix/core/theme/app_theme.dart';
+import 'package:melodix/core/widgets/async_value_view.dart';
+import 'package:melodix/core/widgets/state_message.dart';
+import 'package:melodix/domain/entities/playback.dart';
+import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/features/library/ui/widgets/artwork.dart';
+import 'package:melodix/features/library/ui/widgets/library_format.dart';
+import 'package:melodix/features/playback/controllers/player_controller.dart';
+import 'package:melodix/features/playback/ui/widgets/playback_controls.dart';
+import 'package:melodix/features/playback/ui/widgets/seek_bar.dart';
+
+/// Écran plein écran du lecteur. Glisser vers le bas le ferme.
+class NowPlayingScreen extends ConsumerWidget {
+  const NowPlayingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: l10n.playerClose,
+          icon: const Icon(Icons.keyboard_arrow_down),
+          onPressed: () => context.pop(),
+        ),
+        title: Text(l10n.nowPlayingTitle),
+        centerTitle: true,
+      ),
+      body: AsyncValueView(
+        value: ref.watch(playerControllerProvider),
+        onRetry: () => ref.invalidate(playerControllerProvider),
+        data: (info) => info.currentTrack == null
+            ? StateMessage(
+                icon: Icons.music_off_outlined,
+                title: l10n.nothingPlaying,
+                body: l10n.nothingPlayingBody,
+              )
+            : GestureDetector(
+                onVerticalDragEnd: (details) {
+                  if ((details.primaryVelocity ?? 0) > 400) {
+                    context.pop();
+                  }
+                },
+                child: _NowPlayingBody(info: info, track: info.currentTrack!),
+              ),
+      ),
+    );
+  }
+}
+
+class _NowPlayingBody extends StatelessWidget {
+  const _NowPlayingBody({required this.info, required this.track});
+
+  final PlaybackInfo info;
+  final Track track;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final quality = [
+      track.format,
+      if (track.bitrateKbps case final kbps?) l10n.bitrateValue(kbps),
+    ].join(' · ');
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+        child: Column(
+          children: [
+            // La pochette s'adapte à la hauteur disponible : les commandes
+            // restent visibles sur les petits écrans.
+            Expanded(
+              child: Center(
+                child: Artwork(
+                  path: track.artworkPath,
+                  borderRadius: BorderRadius.circular(AppRadius.large),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                track.title,
+                style: theme.textTheme.headlineSmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () =>
+                    unawaited(context.push(AppRoutes.album(track.albumId))),
+                child: Text(
+                  '${LibraryFormat.artist(track.artistName, l10n)} • '
+                  '${LibraryFormat.album(track.albumTitle, l10n)}',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(AppRadius.small),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    quality,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.secondary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SeekBar(duration: info.duration ?? track.duration),
+            const SizedBox(height: 8),
+            PlaybackControls(info: info),
+          ],
+        ),
+      ),
+    );
+  }
+}

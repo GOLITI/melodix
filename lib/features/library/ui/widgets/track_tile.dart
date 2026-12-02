@@ -6,11 +6,14 @@ import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 
 /// Ligne de morceau de hauteur fixe ([extent]) : pochette (ou numéro de
-/// piste), titre, artiste et album, durée et menu d'actions.
+/// piste), titre, artiste et album, durée et menu d'actions. Un appui lance
+/// la lecture ([onTap]) ; le morceau en cours est mis en évidence.
 class TrackTile extends StatelessWidget {
   const TrackTile({
     required this.track,
     required this.onShowActions,
+    this.onTap,
+    this.isCurrent = false,
     this.subtitle,
     this.leading,
     super.key,
@@ -21,6 +24,12 @@ class TrackTile extends StatelessWidget {
 
   final Track track;
   final VoidCallback onShowActions;
+
+  /// Appui sur la ligne ; à défaut, ouvre la feuille d'actions.
+  final VoidCallback? onTap;
+
+  /// Morceau en cours de lecture.
+  final bool isCurrent;
 
   /// Remplace le sous-titre « artiste • album ».
   final String? subtitle;
@@ -39,7 +48,22 @@ class TrackTile extends StatelessWidget {
             '${LibraryFormat.album(track.albumTitle, l10n)}';
     final tile = ListTile(
       leading: leading ?? Artwork(path: track.artworkPath, size: 48),
-      title: Text(track.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      title: Row(
+        children: [
+          if (isCurrent) ...[
+            Icon(Icons.equalizer, size: 18, color: colors.secondary),
+            const SizedBox(width: 4),
+          ],
+          Expanded(
+            child: Text(
+              track.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: isCurrent ? TextStyle(color: colors.secondary) : null,
+            ),
+          ),
+        ],
+      ),
       subtitle: Row(
         children: [
           if (!track.isAvailable) ...[
@@ -78,7 +102,7 @@ class TrackTile extends StatelessWidget {
         ],
       ),
       contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 4),
-      onTap: onShowActions,
+      onTap: onTap ?? onShowActions,
       onLongPress: onShowActions,
     );
     return SizedBox(

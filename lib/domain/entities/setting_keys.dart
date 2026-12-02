@@ -12,4 +12,11 @@ abstract final class SettingKeys {
   static const String trackSort = 'library_track_sort';
   static const String albumSort = 'library_album_sort';
   static const String artistSort = 'library_artist_sort';
+
+  /// Session de lecture restaurée au relancement (la file est dans
+  /// `queue_items`).
+  static const String playbackCurrentIndex = 'playback_current_index';
+  static const String playbackPositionMs = 'playback_position_ms';
+  static const String playbackShuffle = 'playback_shuffle';
+  static const String playbackRepeatMode = 'playback_repeat_mode';
 }

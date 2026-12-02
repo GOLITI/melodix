@@ -1,5 +1,7 @@
 package com.goliti.melodix
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// Activité fournie par audio_service : elle partage le moteur Flutter avec
+// le service de lecture en arrière-plan.
+class MainActivity : AudioServiceActivity()

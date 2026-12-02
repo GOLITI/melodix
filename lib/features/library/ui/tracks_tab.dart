@@ -19,6 +19,7 @@ import 'package:melodix/features/library/ui/widgets/library_state_views.dart';
 import 'package:melodix/features/library/ui/widgets/list_header.dart';
 import 'package:melodix/features/library/ui/widgets/sort_sheet.dart';
 import 'package:melodix/features/library/ui/widgets/track_tile.dart';
+import 'package:melodix/features/playback/controllers/player_controller.dart';
 
 /// Onglet des morceaux : liste paresseuse à hauteur fixe (60 FPS sur de
 /// grandes bibliothèques), tri, index alphabétique, tirer pour actualiser.
@@ -50,6 +51,7 @@ class _TracksTabState extends ConsumerState<TracksTab> {
     final l10n = AppLocalizations.of(context);
     final sort =
         ref.watch(trackSortControllerProvider).value ?? DefaultSorts.tracks;
+    final currentId = ref.watch(currentTrackIdProvider);
     return AsyncValueView(
       value: ref.watch(libraryTracksProvider),
       onRetry: () => ref.invalidate(libraryTracksProvider),
@@ -94,6 +96,12 @@ class _TracksTabState extends ConsumerState<TracksTab> {
                           return TrackTile(
                             key: ValueKey(track.id),
                             track: track,
+                            isCurrent: track.id == currentId,
+                            onTap: () => unawaited(
+                              ref
+                                  .read(playerControllerProvider.notifier)
+                                  .playTracks(tracks, index),
+                            ),
                             onShowActions: () => unawaited(
                               showTrackActionsSheet(context, track),
                             ),

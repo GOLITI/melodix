@@ -24,6 +24,12 @@ final class StorageFailure extends Failure {
   const StorageFailure(super.message);
 }
 
+/// Échec de lecture d'un fichier audio (absent, illisible, format non pris
+/// en charge).
+final class PlaybackFailure extends Failure {
+  const PlaybackFailure(super.message);
+}
+
 /// Erreur imprévue (bug), convertie pour ne jamais bloquer l'interface.
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure(super.message);

@@ -337,4 +337,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get alphabetIndex => 'Index alphabétique';
+
+  @override
+  String get nowPlayingTitle => 'En cours de lecture';
+
+  @override
+  String get nothingPlaying => 'Rien en cours de lecture';
+
+  @override
+  String get nothingPlayingBody =>
+      'Choisissez un morceau dans la bibliothèque.';
+
+  @override
+  String get playerPlay => 'Lecture';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerNext => 'Suivant';
+
+  @override
+  String get playerPrevious => 'Précédent';
+
+  @override
+  String get playerShuffle => 'Aléatoire';
+
+  @override
+  String get playerRepeatOff => 'Répétition désactivée';
+
+  @override
+  String get playerRepeatAll => 'Répéter la file';
+
+  @override
+  String get playerRepeatOne => 'Répéter le morceau';
+
+  @override
+  String get playerClose => 'Fermer le lecteur';
+
+  @override
+  String get playerOpen => 'Ouvrir le lecteur';
+
+  @override
+  String trackSkipped(String title) {
+    return '« $title » est introuvable : morceau suivant.';
+  }
+
+  @override
+  String get trackActionPlayNext => 'Lire ensuite';
+
+  @override
+  String get trackActionAddToQueue => 'Ajouter à la fin';
+
+  @override
+  String addedPlayNext(String title) {
+    return '« $title » sera lu ensuite.';
+  }
+
+  @override
+  String addedToQueue(String title) {
+    return '« $title » ajouté à la file.';
+  }
 }

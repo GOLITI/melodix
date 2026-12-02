@@ -16,6 +16,7 @@ class Artwork extends StatelessWidget {
     ),
     this.circular = false,
     this.placeholderIcon = Icons.music_note,
+    this.placeholderColor,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class Artwork extends StatelessWidget {
   final BorderRadius borderRadius;
   final bool circular;
   final IconData placeholderIcon;
+
+  /// Couleur de l'icône de remplacement (par défaut `onSurfaceVariant`).
+  final Color? placeholderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +53,11 @@ class Artwork extends StatelessWidget {
       : ClipRRect(borderRadius: borderRadius, child: child);
 
   Widget _image(BuildContext context, double logicalSize) {
-    final placeholder = _Placeholder(icon: placeholderIcon, size: logicalSize);
+    final placeholder = _Placeholder(
+      icon: placeholderIcon,
+      size: logicalSize,
+      color: placeholderColor,
+    );
     final file = path;
     if (file == null) {
       return placeholder;
@@ -68,10 +76,11 @@ class Artwork extends StatelessWidget {
 }
 
 class _Placeholder extends StatelessWidget {
-  const _Placeholder({required this.icon, required this.size});
+  const _Placeholder({required this.icon, required this.size, this.color});
 
   final IconData icon;
   final double size;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +91,7 @@ class _Placeholder extends StatelessWidget {
         child: Icon(
           icon,
           size: size.isFinite ? size * 0.45 : 48,
-          color: colors.onSurfaceVariant,
+          color: color ?? colors.onSurfaceVariant,
         ),
       ),
     );

@@ -309,8 +309,19 @@ final class FakeLibraryRepository implements LibraryRepository {
   Future<void> saveTracks(List<TrackMetadata> tracks) async =>
       saved.addAll(tracks);
 
+  final List<String> markedUnavailable = [];
+
+  /// Erreur levée par [markUnavailable].
+  Failure? unavailableError;
+
   @override
-  Future<void> markUnavailable(Iterable<String> filePaths) async {}
+  Future<void> markUnavailable(Iterable<String> filePaths) async {
+    final failure = unavailableError;
+    if (failure != null) {
+      throw failure;
+    }
+    markedUnavailable.addAll(filePaths);
+  }
 
   @override
   Future<int> deleteTracks(Iterable<String> filePaths) async => 0;

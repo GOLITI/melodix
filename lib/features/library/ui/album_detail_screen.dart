@@ -17,6 +17,7 @@ import 'package:melodix/features/library/ui/track_actions/track_actions_sheet.da
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/track_tile.dart';
+import 'package:melodix/features/playback/controllers/player_controller.dart';
 
 /// Détail d'un album : grande pochette, informations, pistes groupées par
 /// disque. Le titre n'apparaît dans la barre qu'une fois la pochette
@@ -143,9 +144,10 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     final showDiscs =
         tracks.map((track) => track.discNumber ?? 1).toSet().length > 1;
     final origin = TrackActionOrigin(albumId: album.id);
+    final currentId = ref.watch(currentTrackIdProvider);
     final rows = <Widget>[];
     int? currentDisc;
-    for (final track in tracks) {
+    for (final (index, track) in tracks.indexed) {
       final disc = track.discNumber ?? 1;
       if (showDiscs && disc != currentDisc) {
         currentDisc = disc;
@@ -168,6 +170,12 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
         TrackTile(
           key: ValueKey(track.id),
           track: track,
+          isCurrent: track.id == currentId,
+          onTap: () => unawaited(
+            ref
+                .read(playerControllerProvider.notifier)
+                .playTracks(tracks, index),
+          ),
           leading: SizedBox(
             width: 40,
             child: Center(

@@ -553,6 +553,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Index alphabétique'**
   String get alphabetIndex;
+
+  /// Titre de l'écran du lecteur.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours de lecture'**
+  String get nowPlayingTitle;
+
+  /// Lecteur sans morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien en cours de lecture'**
+  String get nothingPlaying;
+
+  /// Explication du lecteur vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un morceau dans la bibliothèque.'**
+  String get nothingPlayingBody;
+
+  /// Bouton lecture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get playerPlay;
+
+  /// Bouton pause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// Bouton suivant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get playerNext;
+
+  /// Bouton précédent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précédent'**
+  String get playerPrevious;
+
+  /// Bouton aléatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aléatoire'**
+  String get playerShuffle;
+
+  /// Mode de répétition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répétition désactivée'**
+  String get playerRepeatOff;
+
+  /// Mode de répétition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répéter la file'**
+  String get playerRepeatAll;
+
+  /// Mode de répétition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répéter le morceau'**
+  String get playerRepeatOne;
+
+  /// Fermer Now Playing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer le lecteur'**
+  String get playerClose;
+
+  /// Ouvrir Now Playing depuis le mini lecteur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le lecteur'**
+  String get playerOpen;
+
+  /// Fichier sauté pendant la lecture.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » est introuvable : morceau suivant.'**
+  String trackSkipped(String title);
+
+  /// Action de morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire ensuite'**
+  String get trackActionPlayNext;
+
+  /// Action de morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à la fin'**
+  String get trackActionAddToQueue;
+
+  /// Confirmation de lire ensuite.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » sera lu ensuite.'**
+  String addedPlayNext(String title);
+
+  /// Confirmation d'ajout à la file.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » ajouté à la file.'**
+  String addedToQueue(String title);
 }
 
 class _AppLocalizationsDelegate

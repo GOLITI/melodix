@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melodix/app.dart';
 import 'package:melodix/core/utils/provider_retry.dart';
+import 'package:melodix/data/audio/audio_handler_provider.dart';
+import 'package:melodix/data/audio/melodix_audio_handler.dart';
 import 'package:melodix/data/datasources/system/artwork_cache_impl.dart';
 import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.dart';
 import 'package:melodix/data/datasources/system/file_system_audio_scanner.dart';
@@ -12,9 +14,11 @@ import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/settings_repository_impl.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:melodix/domain/repositories/settings_repository.dart';
+import 'package:melodix/domain/services/queue_manager.dart';
 
 import 'fake_settings_repository.dart';
 import 'library_fakes.dart';
+import 'playback_fakes.dart';
 
 /// Dépendances simulées de l'application pour les tests de widgets.
 final class AppFakes {
@@ -26,7 +30,14 @@ final class AppFakes {
   }) : settings = settings ?? FakeSettingsRepository(),
        library = library ?? FakeLibraryRepository(),
        permission = permission ?? FakePermissionService(),
-       scanner = scanner ?? FakeAudioScanner();
+       scanner = scanner ?? FakeAudioScanner() {
+    audioHandler = MelodixAudioHandler(
+      player: player,
+      queue: QueueManager(),
+      session: session,
+      library: this.library,
+    );
+  }
 
   final SettingsRepository settings;
   final LibraryRepository library;
@@ -35,6 +46,11 @@ final class AppFakes {
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
   final FakeArtworkCache artworkCache = FakeArtworkCache();
 
+  /// Lecteur réel branché sur un moteur audio simulé.
+  final FakeAudioPlayer player = FakeAudioPlayer();
+  final FakePlaybackSessionRepository session = FakePlaybackSessionRepository();
+  late final MelodixAudioHandler audioHandler;
+
   List<Override> get overrides => [
     settingsRepositoryProvider.overrideWithValue(settings),
     libraryRepositoryProvider.overrideWithValue(library),
@@ -42,6 +58,7 @@ final class AppFakes {
     audioScannerServiceProvider.overrideWithValue(scanner),
     metadataExtractorProvider.overrideWithValue(extractor),
     artworkCacheProvider.overrideWithValue(artworkCache),
+    audioHandlerProvider.overrideWith((ref) async => audioHandler),
   ];
 }
 

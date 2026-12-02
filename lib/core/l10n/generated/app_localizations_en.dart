@@ -336,4 +336,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alphabetIndex => 'Alphabetical index';
+
+  @override
+  String get nowPlayingTitle => 'Now playing';
+
+  @override
+  String get nothingPlaying => 'Nothing playing';
+
+  @override
+  String get nothingPlayingBody => 'Pick a song from your library.';
+
+  @override
+  String get playerPlay => 'Play';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerNext => 'Next';
+
+  @override
+  String get playerPrevious => 'Previous';
+
+  @override
+  String get playerShuffle => 'Shuffle';
+
+  @override
+  String get playerRepeatOff => 'Repeat off';
+
+  @override
+  String get playerRepeatAll => 'Repeat queue';
+
+  @override
+  String get playerRepeatOne => 'Repeat song';
+
+  @override
+  String get playerClose => 'Close player';
+
+  @override
+  String get playerOpen => 'Open player';
+
+  @override
+  String trackSkipped(String title) {
+    return '“$title” could not be found: skipping.';
+  }
+
+  @override
+  String get trackActionPlayNext => 'Play next';
+
+  @override
+  String get trackActionAddToQueue => 'Add to queue';
+
+  @override
+  String addedPlayNext(String title) {
+    return '“$title” will play next.';
+  }
+
+  @override
+  String addedToQueue(String title) {
+    return '“$title” added to the queue.';
+  }
 }
