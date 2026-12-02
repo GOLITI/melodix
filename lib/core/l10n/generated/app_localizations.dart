@@ -1039,6 +1039,162 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Options de file'**
   String get collectionQueueOptions;
+
+  /// Bouton et titre de la recherche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get searchTitle;
+
+  /// Indication du champ de recherche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titres, artistes, albums…'**
+  String get searchHint;
+
+  /// Efface la saisie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get searchClear;
+
+  /// Puce de catégorie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous ({count})'**
+  String searchCategoryAll(int count);
+
+  /// Puce de catégorie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Morceaux ({count})'**
+  String searchCategoryTracks(int count);
+
+  /// Puce de catégorie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Albums ({count})'**
+  String searchCategoryAlbums(int count);
+
+  /// Puce de catégorie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Artistes ({count})'**
+  String searchCategoryArtists(int count);
+
+  /// Titre de l'historique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherches récentes'**
+  String get searchRecent;
+
+  /// Vide l'historique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get searchClearHistory;
+
+  /// Retire une recherche récente.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer de l\'historique'**
+  String get searchRemoveRecent;
+
+  /// Écran de recherche vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherchez dans votre musique'**
+  String get searchStartTitle;
+
+  /// Explication de la recherche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titres, artistes et albums, sans vous soucier des accents.'**
+  String get searchStartBody;
+
+  /// Recherche sans résultat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat pour « {query} »'**
+  String searchNoResults(String query);
+
+  /// Indication quand des filtres sont actifs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des filtres sont actifs : essayez de les retirer.'**
+  String get searchNoResultsFiltered;
+
+  /// Bouton et titre de la feuille de filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get filtersTitle;
+
+  /// Section des filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genre'**
+  String get filterGenre;
+
+  /// Section des filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get filterDuration;
+
+  /// Toutes les durées.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get durationAny;
+
+  /// Tranche de durée.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins de 3 min'**
+  String get durationShort;
+
+  /// Tranche de durée.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 à 6 min'**
+  String get durationMedium;
+
+  /// Tranche de durée.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de 6 min'**
+  String get durationLong;
+
+  /// Section des filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier'**
+  String get filterFolder;
+
+  /// Filtre des favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris uniquement'**
+  String get filterFavoritesOnly;
+
+  /// Retire tous les filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get filtersReset;
+
+  /// Applique les filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appliquer'**
+  String get filtersApply;
+
+  /// Onglet Morceaux vide à cause des filtres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun morceau ne correspond aux filtres.'**
+  String get filtersNoMatch;
 }
 
 class _AppLocalizationsDelegate

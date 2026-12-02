@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'package:melodix/data/database/app_database.dart';
 import 'package:melodix/data/database/tables/albums.dart';
 import 'package:melodix/data/database/tables/artists.dart';
+import 'package:melodix/data/database/tables/favorites.dart';
 import 'package:melodix/data/database/tables/tracks.dart';
 import 'package:melodix/data/mappers/library_mappers.dart';
 import 'package:melodix/domain/entities/album.dart';
@@ -11,9 +12,11 @@ import 'package:melodix/domain/entities/audio_file.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/domain/entities/track_filter.dart';
 import 'package:melodix/domain/entities/track_metadata.dart';
 import 'package:melodix/domain/services/duplicate_key.dart';
 import 'package:melodix/domain/services/text_normalizer.dart';
+import 'package:path/path.dart' as p;
 
 part 'library_dao.g.dart';
 
@@ -21,7 +24,7 @@ part 'library_dao.g.dart';
 ///
 /// Uniquement des API typées de drift : toutes les valeurs sont passées en
 /// paramètres liés.
-@DriftAccessor(tables: [Artists, Albums, Tracks])
+@DriftAccessor(tables: [Artists, Albums, Tracks, Favorites])
 class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
   LibraryDao(super.attachedDatabase);
 
@@ -78,8 +81,105 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
     ];
   }
 
-  Stream<List<Track>> watchTracks(LibrarySort<TrackSortField> sort) =>
-      (_trackQuery()..orderBy(_trackOrdering(sort))).map(_readTrack).watch();
+  Stream<List<Track>> watchTracks(
+    LibrarySort<TrackSortField> sort, {
+    TrackFilter filter = TrackFilter.none,
+  }) =>
+      (_trackQuery()
+            ..where(_filterCondition(filter))
+            ..orderBy(_trackOrdering(sort)))
+          .map(_readTrack)
+          .watch();
+
+  /// Condition SQL des filtres, construite uniquement avec des expressions
+  /// typées (valeurs liées) ; les jokers de `LIKE` sont échappés.
+  Expression<bool> _filterCondition(TrackFilter filter) {
+    final conditions = <Expression<bool>>[
+      if (filter.genres.isNotEmpty) tracks.genre.isIn(filter.genres),
+      ...switch (filter.duration) {
+        DurationRange.any => const <Expression<bool>>[],
+        DurationRange.short => [
+          tracks.durationMs.isSmallerThanValue(
+            DurationRange.shortLimit.inMilliseconds,
+          ),
+        ],
+        DurationRange.medium => [
+          tracks.durationMs.isBetweenValues(
+            DurationRange.shortLimit.inMilliseconds,
+            DurationRange.longLimit.inMilliseconds,
+          ),
+        ],
+        DurationRange.long => [
+          tracks.durationMs.isBiggerThanValue(
+            DurationRange.longLimit.inMilliseconds,
+          ),
+        ],
+      },
+      if (filter.folders.isNotEmpty)
+        Expression.or([
+          for (final folder in filter.folders)
+            tracks.filePath.like(
+              '${_escapeLike(folder)}/%',
+              escapeChar: _likeEscape,
+            ),
+        ]),
+      if (filter.favoritesOnly)
+        tracks.id.isInQuery(
+          selectOnly(favorites)..addColumns([favorites.trackId]),
+        ),
+    ];
+    return conditions.isEmpty
+        ? const Constant(true)
+        : Expression.and(conditions);
+  }
+
+  /// Caractère d'échappement de `LIKE` (une barre oblique inverse).
+  static const String _likeEscape = r'\';
+
+  static String _escapeLike(String value) => value
+      .replaceAll(_likeEscape, '$_likeEscape$_likeEscape')
+      .replaceAll('%', '$_likeEscape%')
+      .replaceAll('_', '${_likeEscape}_');
+
+  /// Morceaux [ids] dans l'ordre donné (résultats de recherche), restreints
+  /// par [filter].
+  Future<List<Track>> tracksByIds(
+    List<int> ids, {
+    TrackFilter filter = TrackFilter.none,
+  }) async {
+    if (ids.isEmpty) {
+      return const [];
+    }
+    final rows =
+        await (_trackQuery()
+              ..where(tracks.id.isIn(ids) & _filterCondition(filter)))
+            .map(_readTrack)
+            .get();
+    final byId = {for (final track in rows) track.id: track};
+    return [for (final id in ids) ?byId[id]];
+  }
+
+  /// Genres et dossiers des morceaux visibles, en une requête.
+  Stream<FilterOptions> watchFilterOptions() {
+    final query = selectOnly(tracks)
+      ..addColumns([tracks.genre, tracks.filePath])
+      ..where(tracks.isHidden.equals(false));
+    return query.watch().map((rows) {
+      final genres = <String>{};
+      final folders = <String>{};
+      for (final row in rows) {
+        if (row.read(tracks.genre) case final genre? when genre.isNotEmpty) {
+          genres.add(genre);
+        }
+        folders.add(p.posix.dirname(row.read(tracks.filePath)!));
+      }
+      return FilterOptions(
+        genres: genres.toList()
+          ..sort((a, b) => normalizeText(a).compareTo(normalizeText(b))),
+        folders: folders.toList()..sort(),
+      );
+    });
+  }
 
   Stream<List<Track>> watchAlbumTracks(int albumId) =>
       (_trackQuery()
@@ -157,6 +257,19 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
       OrderingTerm.asc(albums.id),
     ]);
     return query.map(read).watch();
+  }
+
+  /// Albums [ids] dans l'ordre donné.
+  Future<List<Album>> albumsByIds(List<int> ids) async {
+    if (ids.isEmpty) {
+      return const [];
+    }
+    final (:query, :read) = _albumSelect();
+    query.where(albums.id.isIn(ids));
+    final byId = {
+      for (final album in await query.map(read).get()) album.id: album,
+    };
+    return [for (final id in ids) ?byId[id]];
   }
 
   Stream<Album?> watchAlbum(int albumId) {
@@ -241,6 +354,19 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
       OrderingTerm.asc(artists.id),
     ]);
     return query.map(read).watch();
+  }
+
+  /// Artistes [ids] dans l'ordre donné.
+  Future<List<Artist>> artistsByIds(List<int> ids) async {
+    if (ids.isEmpty) {
+      return const [];
+    }
+    final (:query, :read, trackCount: _) = _artistSelect();
+    query.where(artists.id.isIn(ids));
+    final byId = {
+      for (final artist in await query.map(read).get()) artist.id: artist,
+    };
+    return [for (final id in ids) ?byId[id]];
   }
 
   Stream<Artist?> watchArtist(int artistId) {

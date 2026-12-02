@@ -8,6 +8,7 @@ import 'package:melodix/domain/entities/audio_permission_status.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/domain/entities/track_filter.dart';
 import 'package:melodix/domain/entities/track_metadata.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:melodix/domain/services/artwork_cache.dart';
@@ -63,6 +64,7 @@ Track buildTrack({
   int? trackNumber,
   int? discNumber,
   String? genre,
+  int? year = 2013,
   bool isAvailable = true,
   String? path,
 }) => Track(
@@ -76,7 +78,7 @@ Track buildTrack({
   trackNumber: trackNumber,
   discNumber: discNumber,
   genre: genre,
-  year: 2013,
+  year: year,
   bitrateKbps: 320,
   format: 'MP3',
   filePath: path ?? '/storage/emulated/0/Music/$id.mp3',
@@ -249,10 +251,32 @@ final class FakeLibraryRepository implements LibraryRepository {
     return failure != null ? Stream.error(failure) : Stream.value(value);
   }
 
+  /// Filtres demandés, dans l'ordre.
+  final List<TrackFilter> requestedFilters = [];
+
   @override
-  Stream<List<Track>> watchTracks(LibrarySort<TrackSortField> sort) {
+  Stream<List<Track>> watchTracks(
+    LibrarySort<TrackSortField> sort, {
+    TrackFilter filter = TrackFilter.none,
+  }) {
     requestedTrackSorts.add(sort);
-    return neverEmitTracks ? const Stream.empty() : _emit(tracks);
+    requestedFilters.add(filter);
+    return neverEmitTracks
+        ? const Stream.empty()
+        : _emit(tracks.where((track) => matchesFilter(track, filter)).toList());
+  }
+
+  @override
+  Stream<FilterOptions> watchFilterOptions() {
+    return _emit(
+      FilterOptions(
+        genres: {for (final track in tracks) ?track.genre}.toList()..sort(),
+        folders: {
+          for (final track in tracks)
+            track.filePath.substring(0, track.filePath.lastIndexOf('/')),
+        }.toList()..sort(),
+      ),
+    );
   }
 
   @override
@@ -328,4 +352,23 @@ final class FakeLibraryRepository implements LibraryRepository {
 
   @override
   Future<void> clearArtwork(Iterable<String> artworkPaths) async {}
+}
+
+/// Filtre appliqué en mémoire par les faux repositories (les favoris ne sont
+/// pas connus ici).
+bool matchesFilter(Track track, TrackFilter filter) {
+  final duration = track.duration;
+  return (filter.genres.isEmpty || filter.genres.contains(track.genre)) &&
+      switch (filter.duration) {
+        DurationRange.any => true,
+        DurationRange.short => duration < DurationRange.shortLimit,
+        DurationRange.medium =>
+          duration >= DurationRange.shortLimit &&
+              duration <= DurationRange.longLimit,
+        DurationRange.long => duration > DurationRange.longLimit,
+      } &&
+      (filter.folders.isEmpty ||
+          filter.folders.any(
+            (folder) => track.filePath.startsWith('$folder/'),
+          ));
 }

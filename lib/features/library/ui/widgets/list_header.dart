@@ -10,6 +10,7 @@ class LibraryListHeader extends StatelessWidget {
     required this.sortLabel,
     required this.ascending,
     required this.onSort,
+    this.trailing,
     super.key,
   });
 
@@ -17,6 +18,9 @@ class LibraryListHeader extends StatelessWidget {
   final String sortLabel;
   final bool ascending;
   final VoidCallback onSort;
+
+  /// Action ajoutée après le tri (bouton Filtres des morceaux).
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +43,7 @@ class LibraryListHeader extends StatelessWidget {
               label: Text(sortLabel),
             ),
           ),
+          ?trailing,
         ],
       ),
     );

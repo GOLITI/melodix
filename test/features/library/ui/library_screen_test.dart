@@ -188,7 +188,10 @@ void main() {
       expect(find.text('3:07'), findsWidgets);
       expect(find.text('3 morceaux'), findsWidgets);
       expect(find.byIcon(Icons.link_off), findsWidgets);
-      expect(find.text('Melodix'), findsOneWidget);
+      // En-tête épuré : menu et recherche, sans titre.
+      expect(find.byTooltip('Ouvrir le menu'), findsOneWidget);
+      expect(find.byTooltip('Rechercher'), findsOneWidget);
+      expect(find.text('Melodix'), findsNothing);
 
       // Le tiroir résume la bibliothèque.
       await tester.tap(find.byTooltip('Ouvrir le menu'));

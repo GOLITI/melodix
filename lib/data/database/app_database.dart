@@ -4,6 +4,7 @@ import 'package:melodix/data/database/daos/favorites_dao.dart';
 import 'package:melodix/data/database/daos/library_dao.dart';
 import 'package:melodix/data/database/daos/playback_dao.dart';
 import 'package:melodix/data/database/daos/playlist_dao.dart';
+import 'package:melodix/data/database/daos/search_dao.dart';
 import 'package:melodix/data/database/daos/settings_dao.dart';
 import 'package:melodix/data/database/tables/albums.dart';
 import 'package:melodix/data/database/tables/artists.dart';
@@ -36,7 +37,14 @@ part 'app_database.g.dart';
     SearchHistory,
     Settings,
   ],
-  daos: [FavoritesDao, LibraryDao, PlaybackDao, PlaylistDao, SettingsDao],
+  daos: [
+    FavoritesDao,
+    LibraryDao,
+    PlaybackDao,
+    PlaylistDao,
+    SearchDao,
+    SettingsDao,
+  ],
   include: {'tables/tracks_fts.drift'},
 )
 class AppDatabase extends _$AppDatabase {

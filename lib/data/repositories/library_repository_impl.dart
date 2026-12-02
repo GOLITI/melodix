@@ -7,6 +7,7 @@ import 'package:melodix/domain/entities/audio_file.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/domain/entities/track_filter.dart';
 import 'package:melodix/domain/entities/track_metadata.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -24,8 +25,14 @@ final class LibraryRepositoryImpl implements LibraryRepository {
   static const String _writeError = 'Écriture de la bibliothèque impossible';
 
   @override
-  Stream<List<Track>> watchTracks(LibrarySort<TrackSortField> sort) =>
-      guardFailureStream(_readError, _dao.watchTracks(sort));
+  Stream<List<Track>> watchTracks(
+    LibrarySort<TrackSortField> sort, {
+    TrackFilter filter = TrackFilter.none,
+  }) => guardFailureStream(_readError, _dao.watchTracks(sort, filter: filter));
+
+  @override
+  Stream<FilterOptions> watchFilterOptions() =>
+      guardFailureStream(_readError, _dao.watchFilterOptions());
 
   @override
   Stream<List<Album>> watchAlbums(LibrarySort<AlbumSortField> sort) =>

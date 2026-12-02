@@ -74,6 +74,7 @@ void main() {
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
     await go(tester, AppRoutes.queue);
+    await go(tester, AppRoutes.search);
   });
 
   testWidgets('barre de sélection', (tester) async {
@@ -83,6 +84,16 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1 sélectionné'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('feuille de filtres', (tester) async {
+    await pumpLandscape(tester, fakes());
+
+    await tester.tap(find.byTooltip('Filtres'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Appliquer'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

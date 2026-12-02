@@ -63,7 +63,7 @@ void main() {
     await tester.tap(find.byTooltip('Retour'));
     await tester.pumpAndSettle();
     expect(find.text('Thème'), findsNothing);
-    expect(find.text('Melodix'), findsOneWidget);
+    expect(find.byTooltip('Ouvrir le menu'), findsOneWidget);
   });
 
   testWidgets('les libellés du thème s’affichent en entier (360 points)', (

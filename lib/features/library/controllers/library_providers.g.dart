@@ -8,12 +8,12 @@ part of 'library_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Morceaux triés selon le tri persisté.
+/// Morceaux triés et filtrés selon le tri et les filtres persistés.
 
 @ProviderFor(libraryTracks)
 final libraryTracksProvider = LibraryTracksProvider._();
 
-/// Morceaux triés selon le tri persisté.
+/// Morceaux triés et filtrés selon le tri et les filtres persistés.
 
 final class LibraryTracksProvider
     extends
@@ -23,7 +23,7 @@ final class LibraryTracksProvider
           Stream<List<Track>>
         >
     with $FutureModifier<List<Track>>, $StreamProvider<List<Track>> {
-  /// Morceaux triés selon le tri persisté.
+  /// Morceaux triés et filtrés selon le tri et les filtres persistés.
   LibraryTracksProvider._()
     : super(
         from: null,
@@ -50,7 +50,7 @@ final class LibraryTracksProvider
   }
 }
 
-String _$libraryTracksHash() => r'0a25545f5e527450cc54cfc555b68f8d4c690d90';
+String _$libraryTracksHash() => r'78a82934f22a55935a32d1fd94725525f20f092e';
 
 /// Albums triés selon le tri persisté.
 

@@ -1,0 +1,23 @@
+import '../tables/tracks_fts.drift';
+
+-- Recherche plein texte : :query est toujours une expression produite par
+-- `ftsMatchExpression` (mots entre guillemets, sans opérateur utilisateur)
+-- et passée en paramètre lié.
+
+searchTrackIds:
+SELECT tracks_fts.rowid AS id FROM tracks_fts
+WHERE tracks_fts MATCH :query
+ORDER BY rank
+LIMIT :limit;
+
+searchAlbumIds:
+SELECT DISTINCT t.album_id AS id FROM tracks_fts
+INNER JOIN tracks t ON t.id = tracks_fts.rowid
+WHERE tracks_fts MATCH :query AND t.is_hidden = 0
+LIMIT :limit;
+
+searchArtistIds:
+SELECT DISTINCT t.artist_id AS id FROM tracks_fts
+INNER JOIN tracks t ON t.id = tracks_fts.rowid
+WHERE tracks_fts MATCH :query AND t.is_hidden = 0
+LIMIT :limit;

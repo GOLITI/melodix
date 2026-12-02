@@ -11,6 +11,7 @@ import 'package:melodix/features/playlists/ui/playlist_detail_screen.dart';
 import 'package:melodix/features/playlists/ui/playlists_screen.dart';
 import 'package:melodix/features/playlists/ui/recently_added_screen.dart';
 import 'package:melodix/features/queue/ui/queue_screen.dart';
+import 'package:melodix/features/search/ui/search_screen.dart';
 import 'package:melodix/features/settings/ui/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -64,6 +65,10 @@ GoRouter appRouter(Ref ref) {
             path: AppRoutes.library,
             builder: (context, state) => const LibraryScreen(),
             routes: [
+              GoRoute(
+                path: 'search',
+                builder: (context, state) => const SearchScreen(),
+              ),
               GoRoute(
                 path: 'favorites',
                 builder: (context, state) => const FavoritesScreen(),

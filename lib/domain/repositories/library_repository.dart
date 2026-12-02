@@ -4,13 +4,21 @@ import 'package:melodix/domain/entities/audio_file.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/domain/entities/track_filter.dart';
 import 'package:melodix/domain/entities/track_metadata.dart';
 
 /// Accès à la bibliothèque indexée.
 ///
 /// Les implémentations lèvent ou émettent uniquement des `Failure`.
 abstract interface class LibraryRepository {
-  Stream<List<Track>> watchTracks(LibrarySort<TrackSortField> sort);
+  /// Morceaux triés selon [sort] et restreints par [filter].
+  Stream<List<Track>> watchTracks(
+    LibrarySort<TrackSortField> sort, {
+    TrackFilter filter = TrackFilter.none,
+  });
+
+  /// Genres et dossiers présents, pour la feuille de filtres.
+  Stream<FilterOptions> watchFilterOptions();
 
   Stream<List<Album>> watchAlbums(LibrarySort<AlbumSortField> sort);
 

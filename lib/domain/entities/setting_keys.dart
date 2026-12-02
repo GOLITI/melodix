@@ -13,6 +13,9 @@ abstract final class SettingKeys {
   static const String albumSort = 'library_album_sort';
   static const String artistSort = 'library_artist_sort';
 
+  /// Filtres des morceaux (JSON versionné, voir `TrackFilter`).
+  static const String trackFilter = 'library_track_filter';
+
   /// Session de lecture restaurée au relancement (la file est dans
   /// `queue_items`).
   static const String playbackCurrentIndex = 'playback_current_index';

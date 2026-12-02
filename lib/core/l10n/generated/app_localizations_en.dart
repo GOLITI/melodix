@@ -645,4 +645,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collectionQueueOptions => 'Queue options';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Tracks, artists, albums…';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String searchCategoryAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String searchCategoryTracks(int count) {
+    return 'Tracks ($count)';
+  }
+
+  @override
+  String searchCategoryAlbums(int count) {
+    return 'Albums ($count)';
+  }
+
+  @override
+  String searchCategoryArtists(int count) {
+    return 'Artists ($count)';
+  }
+
+  @override
+  String get searchRecent => 'Recent searches';
+
+  @override
+  String get searchClearHistory => 'Clear all';
+
+  @override
+  String get searchRemoveRecent => 'Remove from history';
+
+  @override
+  String get searchStartTitle => 'Search your music';
+
+  @override
+  String get searchStartBody =>
+      'Tracks, artists and albums, accents don’t matter.';
+
+  @override
+  String searchNoResults(String query) {
+    return 'No results for “$query”';
+  }
+
+  @override
+  String get searchNoResultsFiltered =>
+      'Filters are active: try removing them.';
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String get filterGenre => 'Genre';
+
+  @override
+  String get filterDuration => 'Duration';
+
+  @override
+  String get durationAny => 'Any';
+
+  @override
+  String get durationShort => 'Under 3 min';
+
+  @override
+  String get durationMedium => '3 to 6 min';
+
+  @override
+  String get durationLong => 'Over 6 min';
+
+  @override
+  String get filterFolder => 'Folder';
+
+  @override
+  String get filterFavoritesOnly => 'Favorites only';
+
+  @override
+  String get filtersReset => 'Reset';
+
+  @override
+  String get filtersApply => 'Apply';
+
+  @override
+  String get filtersNoMatch => 'No tracks match the filters.';
 }

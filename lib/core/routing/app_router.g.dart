@@ -11,7 +11,7 @@ part of 'app_router.dart';
 /// Routeur de l'application.
 ///
 /// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
-/// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+/// mini lecteur. Paramètres, Now Playing et la file s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 
 @ProviderFor(appRouter)
@@ -20,7 +20,7 @@ final appRouterProvider = AppRouterProvider._();
 /// Routeur de l'application.
 ///
 /// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
-/// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+/// mini lecteur. Paramètres, Now Playing et la file s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 
 final class AppRouterProvider
@@ -29,7 +29,7 @@ final class AppRouterProvider
   /// Routeur de l'application.
   ///
   /// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
-  /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+  /// mini lecteur. Paramètres, Now Playing et la file s'ouvrent par-dessus, en plein
   /// écran, avec un bouton de retour.
   AppRouterProvider._()
     : super(
@@ -64,4 +64,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'eae73c3ba018155d56fb787378849a348b61dfb4';
+String _$appRouterHash() => r'15f0ae69820dfb773e68350807d4ae78d335c953';

@@ -5,6 +5,7 @@ abstract final class AppRoutes {
   static const String nowPlaying = '/now-playing';
   static const String queue = '/queue';
   static const String favorites = '$library/favorites';
+  static const String search = '$library/search';
   static const String playlists = '$library/playlists';
   static const String recentlyAdded = '$playlists/recent';
   static const String playlistParam = 'playlistId';

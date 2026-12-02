@@ -806,5 +806,134 @@
   "collectionQueueOptions": "Options de file",
   "@collectionQueueOptions": {
     "description": "Menu « Lire ensuite / Ajouter à la fin » d'un album ou d'un artiste."
+  },
+  "searchTitle": "Rechercher",
+  "@searchTitle": {
+    "description": "Bouton et titre de la recherche."
+  },
+  "searchHint": "Titres, artistes, albums…",
+  "@searchHint": {
+    "description": "Indication du champ de recherche."
+  },
+  "searchClear": "Effacer",
+  "@searchClear": {
+    "description": "Efface la saisie."
+  },
+  "searchCategoryAll": "Tous ({count})",
+  "@searchCategoryAll": {
+    "description": "Puce de catégorie.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchCategoryTracks": "Morceaux ({count})",
+  "@searchCategoryTracks": {
+    "description": "Puce de catégorie.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchCategoryAlbums": "Albums ({count})",
+  "@searchCategoryAlbums": {
+    "description": "Puce de catégorie.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchCategoryArtists": "Artistes ({count})",
+  "@searchCategoryArtists": {
+    "description": "Puce de catégorie.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchRecent": "Recherches récentes",
+  "@searchRecent": {
+    "description": "Titre de l'historique."
+  },
+  "searchClearHistory": "Tout effacer",
+  "@searchClearHistory": {
+    "description": "Vide l'historique."
+  },
+  "searchRemoveRecent": "Supprimer de l'historique",
+  "@searchRemoveRecent": {
+    "description": "Retire une recherche récente."
+  },
+  "searchStartTitle": "Recherchez dans votre musique",
+  "@searchStartTitle": {
+    "description": "Écran de recherche vide."
+  },
+  "searchStartBody": "Titres, artistes et albums, sans vous soucier des accents.",
+  "@searchStartBody": {
+    "description": "Explication de la recherche."
+  },
+  "searchNoResults": "Aucun résultat pour « {query} »",
+  "@searchNoResults": {
+    "description": "Recherche sans résultat.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsFiltered": "Des filtres sont actifs : essayez de les retirer.",
+  "@searchNoResultsFiltered": {
+    "description": "Indication quand des filtres sont actifs."
+  },
+  "filtersTitle": "Filtres",
+  "@filtersTitle": {
+    "description": "Bouton et titre de la feuille de filtres."
+  },
+  "filterGenre": "Genre",
+  "@filterGenre": {
+    "description": "Section des filtres."
+  },
+  "filterDuration": "Durée",
+  "@filterDuration": {
+    "description": "Section des filtres."
+  },
+  "durationAny": "Toutes",
+  "@durationAny": {
+    "description": "Toutes les durées."
+  },
+  "durationShort": "Moins de 3 min",
+  "@durationShort": {
+    "description": "Tranche de durée."
+  },
+  "durationMedium": "3 à 6 min",
+  "@durationMedium": {
+    "description": "Tranche de durée."
+  },
+  "durationLong": "Plus de 6 min",
+  "@durationLong": {
+    "description": "Tranche de durée."
+  },
+  "filterFolder": "Dossier",
+  "@filterFolder": {
+    "description": "Section des filtres."
+  },
+  "filterFavoritesOnly": "Favoris uniquement",
+  "@filterFavoritesOnly": {
+    "description": "Filtre des favoris."
+  },
+  "filtersReset": "Réinitialiser",
+  "@filtersReset": {
+    "description": "Retire tous les filtres."
+  },
+  "filtersApply": "Appliquer",
+  "@filtersApply": {
+    "description": "Applique les filtres."
+  },
+  "filtersNoMatch": "Aucun morceau ne correspond aux filtres.",
+  "@filtersNoMatch": {
+    "description": "Onglet Morceaux vide à cause des filtres."
   }
 }

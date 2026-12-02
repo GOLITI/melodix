@@ -13,6 +13,7 @@ import 'package:melodix/data/datasources/system/permission_service_impl.dart';
 import 'package:melodix/data/repositories/favorites_repository_impl.dart';
 import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/playlist_repository_impl.dart';
+import 'package:melodix/data/repositories/search_repository_impl.dart';
 import 'package:melodix/data/repositories/settings_repository_impl.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:melodix/domain/repositories/settings_repository.dart';
@@ -23,6 +24,7 @@ import 'favorites_fakes.dart';
 import 'library_fakes.dart';
 import 'playback_fakes.dart';
 import 'playlist_fakes.dart';
+import 'search_fakes.dart';
 
 /// Dépendances simulées de l'application pour les tests de widgets.
 final class AppFakes {
@@ -33,7 +35,9 @@ final class AppFakes {
     FakeAudioScanner? scanner,
     FakeFavoritesRepository? favorites,
     FakePlaylistRepository? playlists,
-  }) : favorites = favorites ?? FakeFavoritesRepository(),
+    FakeSearchRepository? search,
+  }) : search = search ?? FakeSearchRepository(),
+       favorites = favorites ?? FakeFavoritesRepository(),
        playlists = playlists ?? FakePlaylistRepository(),
        settings = settings ?? FakeSettingsRepository(),
        library = library ?? FakeLibraryRepository(),
@@ -58,6 +62,7 @@ final class AppFakes {
   final FakeAudioScanner scanner;
   final FakeFavoritesRepository favorites;
   final FakePlaylistRepository playlists;
+  final FakeSearchRepository search;
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
   final FakeArtworkCache artworkCache = FakeArtworkCache();
 
@@ -71,6 +76,7 @@ final class AppFakes {
     libraryRepositoryProvider.overrideWithValue(library),
     favoritesRepositoryProvider.overrideWithValue(favorites),
     playlistRepositoryProvider.overrideWithValue(playlists),
+    searchRepositoryProvider.overrideWithValue(search),
     permissionServiceProvider.overrideWithValue(permission),
     audioScannerServiceProvider.overrideWithValue(scanner),
     metadataExtractorProvider.overrideWithValue(extractor),

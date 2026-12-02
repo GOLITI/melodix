@@ -649,4 +649,94 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get collectionQueueOptions => 'Options de file';
+
+  @override
+  String get searchTitle => 'Rechercher';
+
+  @override
+  String get searchHint => 'Titres, artistes, albums…';
+
+  @override
+  String get searchClear => 'Effacer';
+
+  @override
+  String searchCategoryAll(int count) {
+    return 'Tous ($count)';
+  }
+
+  @override
+  String searchCategoryTracks(int count) {
+    return 'Morceaux ($count)';
+  }
+
+  @override
+  String searchCategoryAlbums(int count) {
+    return 'Albums ($count)';
+  }
+
+  @override
+  String searchCategoryArtists(int count) {
+    return 'Artistes ($count)';
+  }
+
+  @override
+  String get searchRecent => 'Recherches récentes';
+
+  @override
+  String get searchClearHistory => 'Tout effacer';
+
+  @override
+  String get searchRemoveRecent => 'Supprimer de l\'historique';
+
+  @override
+  String get searchStartTitle => 'Recherchez dans votre musique';
+
+  @override
+  String get searchStartBody =>
+      'Titres, artistes et albums, sans vous soucier des accents.';
+
+  @override
+  String searchNoResults(String query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get searchNoResultsFiltered =>
+      'Des filtres sont actifs : essayez de les retirer.';
+
+  @override
+  String get filtersTitle => 'Filtres';
+
+  @override
+  String get filterGenre => 'Genre';
+
+  @override
+  String get filterDuration => 'Durée';
+
+  @override
+  String get durationAny => 'Toutes';
+
+  @override
+  String get durationShort => 'Moins de 3 min';
+
+  @override
+  String get durationMedium => '3 à 6 min';
+
+  @override
+  String get durationLong => 'Plus de 6 min';
+
+  @override
+  String get filterFolder => 'Dossier';
+
+  @override
+  String get filterFavoritesOnly => 'Favoris uniquement';
+
+  @override
+  String get filtersReset => 'Réinitialiser';
+
+  @override
+  String get filtersApply => 'Appliquer';
+
+  @override
+  String get filtersNoMatch => 'Aucun morceau ne correspond aux filtres.';
 }

@@ -6,15 +6,17 @@ import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/usecases/watch_last_scan.dart';
 import 'package:melodix/features/library/controllers/library_sort_controllers.dart';
+import 'package:melodix/features/library/controllers/track_filter_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'library_providers.g.dart';
 
-/// Morceaux triés selon le tri persisté.
+/// Morceaux triés et filtrés selon le tri et les filtres persistés.
 @riverpod
 Stream<List<Track>> libraryTracks(Ref ref) async* {
   final sort = await ref.watch(trackSortControllerProvider.future);
-  yield* ref.watch(libraryRepositoryProvider).watchTracks(sort);
+  final filter = await ref.watch(trackFilterControllerProvider.future);
+  yield* ref.watch(libraryRepositoryProvider).watchTracks(sort, filter: filter);
 }
 
 /// Albums triés selon le tri persisté.
