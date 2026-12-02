@@ -136,6 +136,31 @@ void main() {
       expect(find.text('03:00'), findsOneWidget);
     });
 
+    testWidgets('paysage : deux colonnes, sans débordement', (tester) async {
+      final fakes = fakesWith();
+      await pumpMelodixApp(
+        tester,
+        fakes,
+        logicalWidth: 915,
+        logicalHeight: 412,
+      );
+      await tester.tap(find.text('Get Lucky'));
+      await tester.pumpAndSettle();
+
+      await openNowPlaying(tester);
+
+      expect(tester.takeException(), isNull);
+      final artwork = tester.getCenter(
+        find.descendant(
+          of: find.byType(NowPlayingScreen),
+          matching: find.byIcon(Icons.music_note),
+        ),
+      );
+      final controls = tester.getCenter(find.byTooltip('Pause'));
+      expect(artwork.dx, lessThan(controls.dx));
+      expect(find.byTooltip('Suivant'), findsOneWidget);
+    });
+
     testWidgets('le curseur déplace la lecture', (tester) async {
       final fakes = fakesWith();
       await pumpMelodixApp(tester, fakes);

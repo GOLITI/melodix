@@ -69,6 +69,7 @@ Future<void> pumpMelodixApp(
   AppFakes fakes, {
   bool settle = true,
   double logicalWidth = 412,
+  double logicalHeight = 915,
 }) async {
   tester.platformDispatcher
     ..localesTestValue = const [Locale('fr', 'FR')]
@@ -81,7 +82,7 @@ Future<void> pumpMelodixApp(
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   // Écran de téléphone (412 × 915 points logiques par défaut).
   tester.view
-    ..physicalSize = Size(logicalWidth * 3, 2745)
+    ..physicalSize = Size(logicalWidth * 3, logicalHeight * 3)
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(

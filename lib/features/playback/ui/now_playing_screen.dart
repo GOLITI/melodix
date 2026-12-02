@@ -70,78 +70,99 @@ class _NowPlayingBody extends StatelessWidget {
       track.format,
       if (track.bitrateKbps case final kbps?) l10n.bitrateValue(kbps),
     ].join(' · ');
+    final artwork = Center(
+      child: Artwork(
+        path: track.artworkPath,
+        borderRadius: BorderRadius.circular(AppRadius.large),
+      ),
+    );
+    final details = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          track.title,
+          style: theme.textTheme.headlineSmall,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 4),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () =>
+                unawaited(context.push(AppRoutes.album(track.albumId))),
+            child: Text(
+              '${LibraryFormat.artist(track.artistName, l10n)} • '
+              '${LibraryFormat.album(track.albumTitle, l10n)}',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(AppRadius.small),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text(
+                quality,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.secondary,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        SeekBar(duration: info.duration ?? track.duration),
+        const SizedBox(height: 8),
+        PlaybackControls(info: info),
+      ],
+    );
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-        child: Column(
-          children: [
-            // La pochette s'adapte à la hauteur disponible : les commandes
-            // restent visibles sur les petits écrans.
-            Expanded(
-              child: Center(
-                child: Artwork(
-                  path: track.artworkPath,
-                  borderRadius: BorderRadius.circular(AppRadius.large),
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                track.title,
-                style: theme.textTheme.headlineSmall,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: () =>
-                    unawaited(context.push(AppRoutes.album(track.albumId))),
-                child: Text(
-                  '${LibraryFormat.artist(track.artistName, l10n)} • '
-                  '${LibraryFormat.album(track.albumTitle, l10n)}',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Paysage : pochette à gauche, informations et commandes à
+          // droite (défilantes si la hauteur manque encore).
+          if (constraints.maxWidth > constraints.maxHeight) {
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+              child: Row(
+                children: [
+                  Expanded(flex: 2, child: artwork),
+                  const SizedBox(width: 32),
+                  Expanded(
+                    flex: 3,
+                    child: Center(child: SingleChildScrollView(child: details)),
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                ],
               ),
+            );
+          }
+          // Portrait : la pochette prend la hauteur restante, les commandes
+          // restent visibles sur les petits écrans.
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            child: Column(
+              children: [
+                Expanded(child: artwork),
+                const SizedBox(height: 24),
+                details,
+              ],
             ),
-            const SizedBox(height: 12),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHigh,
-                  borderRadius: BorderRadius.circular(AppRadius.small),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  child: Text(
-                    quality,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.secondary,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            SeekBar(duration: info.duration ?? track.duration),
-            const SizedBox(height: 8),
-            PlaybackControls(info: info),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
