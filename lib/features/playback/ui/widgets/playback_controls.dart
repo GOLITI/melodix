@@ -8,8 +8,7 @@ import 'package:melodix/domain/entities/playback.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
 
 /// Commandes de Now Playing : aléatoire, précédent, lecture/pause,
-/// suivant, répétition. Les modes actifs sont mis en couleur et marqués
-/// d'un point.
+/// suivant, répétition. Les modes actifs sont mis en couleur ambre.
 class PlaybackControls extends ConsumerWidget {
   const PlaybackControls({required this.info, super.key});
 
@@ -91,24 +90,11 @@ class _ModeButton extends StatelessWidget {
     final color = active ? colors.secondary : colors.onSurfaceVariant;
     return Semantics(
       toggled: active,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: tooltip,
-            isSelected: active,
-            icon: Icon(icon, color: color),
-            onPressed: onPressed,
-          ),
-          AnimatedOpacity(
-            opacity: active ? 1 : 0,
-            duration: const Duration(milliseconds: 150),
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-              child: const SizedBox.square(dimension: 4),
-            ),
-          ),
-        ],
+      child: IconButton(
+        tooltip: tooltip,
+        isSelected: active,
+        icon: Icon(icon, color: color),
+        onPressed: onPressed,
       ),
     );
   }
