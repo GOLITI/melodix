@@ -49,13 +49,13 @@ class _SeekBarState extends ConsumerState<SeekBar> {
       children: [
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
-            trackHeight: 8,
+            trackHeight: 4,
             activeTrackColor: colors.secondary,
             inactiveTrackColor: colors.surfaceContainerHighest,
             thumbColor: colors.secondary,
             overlayColor: colors.secondary.withValues(alpha: 0.12),
-            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10),
-            overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
+            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+            overlayShape: const RoundSliderOverlayShape(overlayRadius: 18),
           ),
           child: Slider(
             value: valueMs,

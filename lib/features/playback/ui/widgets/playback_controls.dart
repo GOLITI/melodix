@@ -40,9 +40,9 @@ class PlaybackControls extends ConsumerWidget {
           onPressed: () => unawaited(controller.previous()),
         ),
         SizedBox.square(
-          dimension: 76,
+          dimension: 64,
           child: IconButton.filled(
-            iconSize: 40,
+            iconSize: 32,
             style: IconButton.styleFrom(
               backgroundColor: colors.secondary,
               foregroundColor: colors.onSecondary,
