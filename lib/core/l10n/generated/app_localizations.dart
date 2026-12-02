@@ -703,6 +703,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tout lire'**
   String get playAll;
+
+  /// Destination de navigation vers les playlists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Playlists'**
+  String get navPlaylists;
+
+  /// État vide de l'écran Playlists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune playlist'**
+  String get playlistsEmpty;
+
+  /// Explication de l'état vide des playlists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez-en une avec « Nouvelle », puis ajoutez-y des morceaux depuis leur menu ⋮.'**
+  String get playlistsEmptyBody;
+
+  /// Bouton de création de playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get playlistNew;
+
+  /// Titre de la boîte de création.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle playlist'**
+  String get playlistNewTitle;
+
+  /// Champ du nom de playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get playlistNameLabel;
+
+  /// Valide la création.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get playlistCreate;
+
+  /// Action et titre du renommage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renommer'**
+  String get playlistRename;
+
+  /// Action et bouton de suppression.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get playlistDelete;
+
+  /// Titre de la confirmation de suppression.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {name} » ?'**
+  String playlistDeleteTitle(String name);
+
+  /// Explication de la suppression.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les morceaux restent dans votre bibliothèque.'**
+  String get playlistDeleteBody;
+
+  /// Surtitre de la carte d'une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Playlist'**
+  String get playlistLabel;
+
+  /// Surtitre d'une playlist calculée.
+  ///
+  /// In fr, this message translates to:
+  /// **'Playlist automatique'**
+  String get playlistSystemLabel;
+
+  /// Menu d'une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de la playlist'**
+  String get playlistOptions;
+
+  /// Bouton de lecture d'une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire « {name} »'**
+  String playlistPlay(String name);
+
+  /// Playlist système des derniers ajouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récemment ajoutés'**
+  String get recentlyAdded;
+
+  /// État vide des derniers ajouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun morceau pour l\'instant'**
+  String get recentlyAddedEmpty;
+
+  /// État vide d'une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Playlist vide'**
+  String get playlistEmpty;
+
+  /// Explication d'une playlist vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez des morceaux depuis leur menu ⋮, ou sélectionnez-en plusieurs d\'un appui long.'**
+  String get playlistEmptyBody;
+
+  /// Playlist supprimée ou inexistante.
+  ///
+  /// In fr, this message translates to:
+  /// **'Playlist introuvable'**
+  String get playlistNotFound;
+
+  /// Échec d'écriture d'une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de modifier la playlist.'**
+  String get playlistError;
+
+  /// Action de morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à une playlist'**
+  String get trackActionAddToPlaylist;
+
+  /// Action de morceau dans une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la playlist'**
+  String get trackActionRemoveFromPlaylist;
+
+  /// Confirmation de retrait.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » retiré de la playlist.'**
+  String playlistTrackRemoved(String title);
+
+  /// Confirmation d'ajout à une playlist.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun morceau ajouté à « {name} ».} =1{1 morceau ajouté à « {name} ».} other{{count} morceaux ajoutés à « {name} ».}}'**
+  String addedToPlaylist(int count, String name);
+
+  /// Titre de l'avertissement de doublon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà dans la playlist'**
+  String get duplicateTitle;
+
+  /// Doublon d'un seul morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » est déjà dans « {name} ». L\'ajouter quand même ?'**
+  String duplicateSingleBody(String title, String name);
+
+  /// Doublons d'une sélection.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau sur {total} est déjà dans « {name} ».} other{{count} morceaux sur {total} sont déjà dans « {name} ».}}'**
+  String duplicateManyBody(int count, int total, String name);
+
+  /// Ajoute les doublons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter quand même'**
+  String get duplicateAddAnyway;
+
+  /// Ajoute seulement les morceaux absents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer les doublons'**
+  String get duplicateSkip;
+
+  /// Barre de sélection multiple.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 sélectionné} other{{count} sélectionnés}}'**
+  String selectionCount(int count);
+
+  /// Quitte la sélection multiple.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la sélection'**
+  String get selectionClear;
+
+  /// Poignée de réorganisation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer'**
+  String get reorderHandle;
 }
 
 class _AppLocalizationsDelegate

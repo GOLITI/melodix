@@ -18,7 +18,7 @@ List<TrackAction> libraryTrackActions(Ref ref) => [
     icon: Icons.album_outlined,
     label: (l10n) => l10n.trackActionGoToAlbum,
     isVisible: (track, origin) => origin.albumId != track.albumId,
-    onSelected: (context, track) =>
+    onSelected: (context, track, _) =>
         unawaited(context.push(AppRoutes.album(track.albumId))),
   ),
   TrackAction(
@@ -27,7 +27,7 @@ List<TrackAction> libraryTrackActions(Ref ref) => [
     icon: Icons.person_outline,
     label: (l10n) => l10n.trackActionGoToArtist,
     isVisible: (track, origin) => origin.artistId != track.artistId,
-    onSelected: (context, track) =>
+    onSelected: (context, track, _) =>
         unawaited(context.push(AppRoutes.artist(track.artistId))),
   ),
   TrackAction(
@@ -35,7 +35,7 @@ List<TrackAction> libraryTrackActions(Ref ref) => [
     order: 990,
     icon: Icons.info_outline,
     label: (l10n) => l10n.trackActionDetails,
-    onSelected: (context, track) =>
+    onSelected: (context, track, _) =>
         unawaited(showTrackDetailsSheet(context, track)),
   ),
 ];

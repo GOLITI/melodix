@@ -76,7 +76,7 @@ void main() {
               order: 2,
               icon: Icons.star,
               label: (_) => 'Deuxième',
-              onSelected: (_, track) => selected.add(track.title),
+              onSelected: (_, track, _) => selected.add(track.title),
             ),
             TrackAction(
               id: 'test.hidden',
@@ -84,7 +84,7 @@ void main() {
               icon: Icons.block,
               label: (_) => 'Masquée',
               isVisible: (_, _) => false,
-              onSelected: (_, _) {},
+              onSelected: (_, _, _) {},
             ),
           ]),
         ],

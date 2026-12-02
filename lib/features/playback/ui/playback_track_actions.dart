@@ -18,7 +18,7 @@ List<TrackAction> playbackTrackActions(Ref ref) => [
     order: 100,
     icon: Icons.playlist_play,
     label: (l10n) => l10n.trackActionPlayNext,
-    onSelected: (context, track) => _run(
+    onSelected: (context, track, _) => _run(
       context,
       track,
       (controller) => controller.playNext(track),
@@ -30,7 +30,7 @@ List<TrackAction> playbackTrackActions(Ref ref) => [
     order: 110,
     icon: Icons.queue_music,
     label: (l10n) => l10n.trackActionAddToQueue,
-    onSelected: (context, track) => _run(
+    onSelected: (context, track, _) => _run(
       context,
       track,
       (controller) => controller.addToEnd(track),

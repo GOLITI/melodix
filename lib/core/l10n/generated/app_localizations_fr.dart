@@ -411,4 +411,139 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get playAll => 'Tout lire';
+
+  @override
+  String get navPlaylists => 'Playlists';
+
+  @override
+  String get playlistsEmpty => 'Aucune playlist';
+
+  @override
+  String get playlistsEmptyBody =>
+      'Créez-en une avec « Nouvelle », puis ajoutez-y des morceaux depuis leur menu ⋮.';
+
+  @override
+  String get playlistNew => 'Nouvelle';
+
+  @override
+  String get playlistNewTitle => 'Nouvelle playlist';
+
+  @override
+  String get playlistNameLabel => 'Nom';
+
+  @override
+  String get playlistCreate => 'Créer';
+
+  @override
+  String get playlistRename => 'Renommer';
+
+  @override
+  String get playlistDelete => 'Supprimer';
+
+  @override
+  String playlistDeleteTitle(String name) {
+    return 'Supprimer « $name » ?';
+  }
+
+  @override
+  String get playlistDeleteBody =>
+      'Les morceaux restent dans votre bibliothèque.';
+
+  @override
+  String get playlistLabel => 'Playlist';
+
+  @override
+  String get playlistSystemLabel => 'Playlist automatique';
+
+  @override
+  String get playlistOptions => 'Options de la playlist';
+
+  @override
+  String playlistPlay(String name) {
+    return 'Lire « $name »';
+  }
+
+  @override
+  String get recentlyAdded => 'Récemment ajoutés';
+
+  @override
+  String get recentlyAddedEmpty => 'Aucun morceau pour l\'instant';
+
+  @override
+  String get playlistEmpty => 'Playlist vide';
+
+  @override
+  String get playlistEmptyBody =>
+      'Ajoutez des morceaux depuis leur menu ⋮, ou sélectionnez-en plusieurs d\'un appui long.';
+
+  @override
+  String get playlistNotFound => 'Playlist introuvable';
+
+  @override
+  String get playlistError => 'Impossible de modifier la playlist.';
+
+  @override
+  String get trackActionAddToPlaylist => 'Ajouter à une playlist';
+
+  @override
+  String get trackActionRemoveFromPlaylist => 'Retirer de la playlist';
+
+  @override
+  String playlistTrackRemoved(String title) {
+    return '« $title » retiré de la playlist.';
+  }
+
+  @override
+  String addedToPlaylist(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux ajoutés à « $name ».',
+      one: '1 morceau ajouté à « $name ».',
+      zero: 'Aucun morceau ajouté à « $name ».',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duplicateTitle => 'Déjà dans la playlist';
+
+  @override
+  String duplicateSingleBody(String title, String name) {
+    return '« $title » est déjà dans « $name ». L\'ajouter quand même ?';
+  }
+
+  @override
+  String duplicateManyBody(int count, int total, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux sur $total sont déjà dans « $name ».',
+      one: '1 morceau sur $total est déjà dans « $name ».',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duplicateAddAnyway => 'Ajouter quand même';
+
+  @override
+  String get duplicateSkip => 'Ignorer les doublons';
+
+  @override
+  String selectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sélectionnés',
+      one: '1 sélectionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selectionClear => 'Annuler la sélection';
+
+  @override
+  String get reorderHandle => 'Déplacer';
 }

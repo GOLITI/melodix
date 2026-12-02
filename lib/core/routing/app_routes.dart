@@ -4,6 +4,11 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String nowPlaying = '/now-playing';
   static const String favorites = '$library/favorites';
+  static const String playlists = '$library/playlists';
+  static const String recentlyAdded = '$playlists/recent';
+  static const String playlistParam = 'playlistId';
+
+  static String playlist(int playlistId) => '$playlists/$playlistId';
 
   static const String albumParam = 'albumId';
   static const String artistParam = 'artistId';

@@ -7,6 +7,9 @@ import 'package:melodix/features/library/ui/album_detail_screen.dart';
 import 'package:melodix/features/library/ui/artist_detail_screen.dart';
 import 'package:melodix/features/library/ui/library_screen.dart';
 import 'package:melodix/features/playback/ui/now_playing_screen.dart';
+import 'package:melodix/features/playlists/ui/playlist_detail_screen.dart';
+import 'package:melodix/features/playlists/ui/playlists_screen.dart';
+import 'package:melodix/features/playlists/ui/recently_added_screen.dart';
 import 'package:melodix/features/settings/ui/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -14,7 +17,7 @@ part 'app_router.g.dart';
 
 /// Routeur de l'application.
 ///
-/// L'accueil (bibliothèque, favoris et détails) vit dans [AppShell] : tiroir et
+/// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
 /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 @Riverpod(keepAlive: true)
@@ -48,7 +51,8 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => const SettingsScreen(),
       ),
       ShellRoute(
-        builder: (context, state, child) => AppShell(child: child),
+        builder: (context, state, child) =>
+            AppShell(location: state.uri.toString(), child: child),
         routes: [
           GoRoute(
             path: AppRoutes.library,
@@ -57,6 +61,22 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: 'favorites',
                 builder: (context, state) => const FavoritesScreen(),
+              ),
+              GoRoute(
+                path: 'playlists',
+                builder: (context, state) => const PlaylistsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'recent',
+                    builder: (context, state) => const RecentlyAddedScreen(),
+                  ),
+                  GoRoute(
+                    path: ':${AppRoutes.playlistParam}',
+                    builder: (context, state) => PlaylistDetailScreen(
+                      playlistId: _idParam(state, AppRoutes.playlistParam),
+                    ),
+                  ),
+                ],
               ),
               GoRoute(
                 path: 'album/:${AppRoutes.albumParam}',

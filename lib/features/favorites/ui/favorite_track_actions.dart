@@ -21,7 +21,8 @@ List<TrackAction> favoriteTrackActions(Ref ref) {
       icon: Icons.favorite_border,
       label: (l10n) => l10n.favoriteAdd,
       isVisible: (track, origin) => !ids.contains(track.id),
-      onSelected: (context, track) => _toggle(context, track.id, track.title),
+      onSelected: (context, track, _) =>
+          _toggle(context, track.id, track.title),
     ),
     TrackAction(
       id: 'favorites.remove',
@@ -29,7 +30,8 @@ List<TrackAction> favoriteTrackActions(Ref ref) {
       icon: Icons.favorite,
       label: (l10n) => l10n.favoriteRemove,
       isVisible: (track, origin) => ids.contains(track.id),
-      onSelected: (context, track) => _toggle(context, track.id, track.title),
+      onSelected: (context, track, _) =>
+          _toggle(context, track.id, track.title),
     ),
   ];
 }

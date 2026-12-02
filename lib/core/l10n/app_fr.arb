@@ -502,5 +502,184 @@
   "playAll": "Tout lire",
   "@playAll": {
     "description": "Lit toute la liste dans l'ordre."
+  },
+  "navPlaylists": "Playlists",
+  "@navPlaylists": {
+    "description": "Destination de navigation vers les playlists."
+  },
+  "playlistsEmpty": "Aucune playlist",
+  "@playlistsEmpty": {
+    "description": "État vide de l'écran Playlists."
+  },
+  "playlistsEmptyBody": "Créez-en une avec « Nouvelle », puis ajoutez-y des morceaux depuis leur menu ⋮.",
+  "@playlistsEmptyBody": {
+    "description": "Explication de l'état vide des playlists."
+  },
+  "playlistNew": "Nouvelle",
+  "@playlistNew": {
+    "description": "Bouton de création de playlist."
+  },
+  "playlistNewTitle": "Nouvelle playlist",
+  "@playlistNewTitle": {
+    "description": "Titre de la boîte de création."
+  },
+  "playlistNameLabel": "Nom",
+  "@playlistNameLabel": {
+    "description": "Champ du nom de playlist."
+  },
+  "playlistCreate": "Créer",
+  "@playlistCreate": {
+    "description": "Valide la création."
+  },
+  "playlistRename": "Renommer",
+  "@playlistRename": {
+    "description": "Action et titre du renommage."
+  },
+  "playlistDelete": "Supprimer",
+  "@playlistDelete": {
+    "description": "Action et bouton de suppression."
+  },
+  "playlistDeleteTitle": "Supprimer « {name} » ?",
+  "@playlistDeleteTitle": {
+    "description": "Titre de la confirmation de suppression.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistDeleteBody": "Les morceaux restent dans votre bibliothèque.",
+  "@playlistDeleteBody": {
+    "description": "Explication de la suppression."
+  },
+  "playlistLabel": "Playlist",
+  "@playlistLabel": {
+    "description": "Surtitre de la carte d'une playlist."
+  },
+  "playlistSystemLabel": "Playlist automatique",
+  "@playlistSystemLabel": {
+    "description": "Surtitre d'une playlist calculée."
+  },
+  "playlistOptions": "Options de la playlist",
+  "@playlistOptions": {
+    "description": "Menu d'une playlist."
+  },
+  "playlistPlay": "Lire « {name} »",
+  "@playlistPlay": {
+    "description": "Bouton de lecture d'une playlist.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recentlyAdded": "Récemment ajoutés",
+  "@recentlyAdded": {
+    "description": "Playlist système des derniers ajouts."
+  },
+  "recentlyAddedEmpty": "Aucun morceau pour l'instant",
+  "@recentlyAddedEmpty": {
+    "description": "État vide des derniers ajouts."
+  },
+  "playlistEmpty": "Playlist vide",
+  "@playlistEmpty": {
+    "description": "État vide d'une playlist."
+  },
+  "playlistEmptyBody": "Ajoutez des morceaux depuis leur menu ⋮, ou sélectionnez-en plusieurs d'un appui long.",
+  "@playlistEmptyBody": {
+    "description": "Explication d'une playlist vide."
+  },
+  "playlistNotFound": "Playlist introuvable",
+  "@playlistNotFound": {
+    "description": "Playlist supprimée ou inexistante."
+  },
+  "playlistError": "Impossible de modifier la playlist.",
+  "@playlistError": {
+    "description": "Échec d'écriture d'une playlist."
+  },
+  "trackActionAddToPlaylist": "Ajouter à une playlist",
+  "@trackActionAddToPlaylist": {
+    "description": "Action de morceau."
+  },
+  "trackActionRemoveFromPlaylist": "Retirer de la playlist",
+  "@trackActionRemoveFromPlaylist": {
+    "description": "Action de morceau dans une playlist."
+  },
+  "playlistTrackRemoved": "« {title} » retiré de la playlist.",
+  "@playlistTrackRemoved": {
+    "description": "Confirmation de retrait.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToPlaylist": "{count, plural, =0{Aucun morceau ajouté à « {name} ».} =1{1 morceau ajouté à « {name} ».} other{{count} morceaux ajoutés à « {name} ».}}",
+  "@addedToPlaylist": {
+    "description": "Confirmation d'ajout à une playlist.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicateTitle": "Déjà dans la playlist",
+  "@duplicateTitle": {
+    "description": "Titre de l'avertissement de doublon."
+  },
+  "duplicateSingleBody": "« {title} » est déjà dans « {name} ». L'ajouter quand même ?",
+  "@duplicateSingleBody": {
+    "description": "Doublon d'un seul morceau.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicateManyBody": "{count, plural, =1{1 morceau sur {total} est déjà dans « {name} ».} other{{count} morceaux sur {total} sont déjà dans « {name} ».}}",
+  "@duplicateManyBody": {
+    "description": "Doublons d'une sélection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicateAddAnyway": "Ajouter quand même",
+  "@duplicateAddAnyway": {
+    "description": "Ajoute les doublons."
+  },
+  "duplicateSkip": "Ignorer les doublons",
+  "@duplicateSkip": {
+    "description": "Ajoute seulement les morceaux absents."
+  },
+  "selectionCount": "{count, plural, =1{1 sélectionné} other{{count} sélectionnés}}",
+  "@selectionCount": {
+    "description": "Barre de sélection multiple.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionClear": "Annuler la sélection",
+  "@selectionClear": {
+    "description": "Quitte la sélection multiple."
+  },
+  "reorderHandle": "Déplacer",
+  "@reorderHandle": {
+    "description": "Poignée de réorganisation."
   }
 }

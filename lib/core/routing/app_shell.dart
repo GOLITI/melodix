@@ -10,15 +10,22 @@ import 'package:melodix/core/widgets/app_bar_button.dart';
 import 'package:melodix/domain/entities/scan.dart';
 import 'package:melodix/features/library/controllers/library_providers.dart';
 import 'package:melodix/features/library/controllers/library_scan_controller.dart';
+import 'package:melodix/features/library/controllers/track_selection_controller.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
+import 'package:melodix/features/library/ui/widgets/selection_bar.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
 import 'package:melodix/features/playback/ui/mini_player.dart';
+import 'package:melodix/features/playlists/ui/add_to_playlist.dart';
 
 /// Coquille de l'accueil : tiroir latéral (ouvert par [AppMenuButton]) et
-/// mini lecteur en bas des écrans de la bibliothèque.
-class AppShell extends ConsumerWidget {
-  const AppShell({required this.child, super.key});
+/// mini lecteur en bas des écrans de la bibliothèque, remplacé par la barre
+/// de sélection pendant une sélection multiple. Changer d'écran ou revenir
+/// en arrière quitte la sélection.
+class AppShell extends ConsumerStatefulWidget {
+  const AppShell({required this.location, required this.child, super.key});
 
+  /// Emplacement courant : un changement vide la sélection.
+  final String location;
   final Widget child;
 
   static final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
@@ -27,8 +34,28 @@ class AppShell extends ConsumerWidget {
   static void openDrawer() => _scaffoldKey.currentState?.openDrawer();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell> {
+  @override
+  void didUpdateWidget(AppShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.location != widget.location) {
+      // Après la construction : modifier un provider pendant le build est
+      // interdit.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          ref.read(trackSelectionProvider.notifier).clear();
+        }
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final selecting = ref.watch(isSelectingProvider);
     ref.listen(skippedTrackProvider, (_, next) {
       if (next case AsyncData(:final value)) {
         ScaffoldMessenger.of(context)
@@ -38,11 +65,27 @@ class AppShell extends ConsumerWidget {
           );
       }
     });
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: const _AppDrawer(),
-      body: child,
-      bottomNavigationBar: const SafeArea(top: false, child: MiniPlayer()),
+    return PopScope(
+      canPop: !selecting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          ref.read(trackSelectionProvider.notifier).clear();
+        }
+      },
+      child: Scaffold(
+        key: AppShell._scaffoldKey,
+        drawer: const _AppDrawer(),
+        body: widget.child,
+        bottomNavigationBar: SafeArea(
+          top: false,
+          child: selecting
+              ? SelectionBar(
+                  onAddToPlaylist: (tracks) =>
+                      addTracksToPlaylist(context, tracks),
+                )
+              : const MiniPlayer(),
+        ),
+      ),
     );
   }
 }
@@ -59,8 +102,8 @@ class AppMenuButton extends StatelessWidget {
   );
 }
 
-/// Tiroir latéral : état de la bibliothèque, favoris, paramètres et
-/// analyse complète. Les sections futures (listes…) s'y ajoutent.
+/// Tiroir latéral : état de la bibliothèque, favoris, playlists,
+/// paramètres et analyse complète.
 class _AppDrawer extends ConsumerWidget {
   const _AppDrawer();
 
@@ -127,6 +170,14 @@ class _AppDrawer extends ConsumerWidget {
               onTap: () {
                 close();
                 unawaited(context.push(AppRoutes.favorites));
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.queue_music),
+              title: Text(l10n.navPlaylists),
+              onTap: () {
+                close();
+                unawaited(context.push(AppRoutes.playlists));
               },
             ),
             ListTile(

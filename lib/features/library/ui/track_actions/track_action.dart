@@ -6,12 +6,21 @@ import 'package:melodix/domain/entities/track.dart';
 /// Écran depuis lequel la feuille d'actions est ouverte : permet de masquer
 /// une action sans objet (« Aller à l'album » depuis cet album).
 final class TrackActionOrigin {
-  const TrackActionOrigin({this.albumId, this.artistId});
+  const TrackActionOrigin({
+    this.albumId,
+    this.artistId,
+    this.playlistId,
+    this.playlistPosition,
+  });
 
   static const TrackActionOrigin library = TrackActionOrigin();
 
   final int? albumId;
   final int? artistId;
+
+  /// Playlist affichée et position de l'entrée (retrait de la playlist).
+  final int? playlistId;
+  final int? playlistPosition;
 }
 
 /// Action proposée dans la feuille d'actions d'un morceau.
@@ -41,7 +50,12 @@ final class TrackAction {
 
   /// Exécutée après la fermeture de la feuille, avec le contexte de l'écran
   /// qui l'a ouverte.
-  final void Function(BuildContext context, Track track) onSelected;
+  final void Function(
+    BuildContext context,
+    Track track,
+    TrackActionOrigin origin,
+  )
+  onSelected;
 
   static bool _alwaysVisible(Track track, TrackActionOrigin origin) => true;
 }

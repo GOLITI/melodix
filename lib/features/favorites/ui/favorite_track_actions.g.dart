@@ -62,4 +62,4 @@ final class FavoriteTrackActionsProvider
 }
 
 String _$favoriteTrackActionsHash() =>
-    r'bce0b4288d83ba59e68544a9685fb6c542fd557d';
+    r'5c35d81ae53026571b99d239b4d1ff9dd353c05c';

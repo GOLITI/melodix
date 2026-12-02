@@ -23,7 +23,7 @@ Future<void> showTrackActionsSheet(
     origin: origin,
     onSelected: (action) {
       Navigator.of(sheetContext).pop();
-      action.onSelected(context, track);
+      action.onSelected(context, track, origin);
     },
   ),
 );

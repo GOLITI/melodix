@@ -2,6 +2,7 @@ import 'package:melodix/features/favorites/ui/favorite_track_actions.dart';
 import 'package:melodix/features/library/ui/track_actions/library_track_actions.dart';
 import 'package:melodix/features/library/ui/track_actions/track_action.dart';
 import 'package:melodix/features/playback/ui/playback_track_actions.dart';
+import 'package:melodix/features/playlists/ui/playlist_track_actions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'track_action_registry.g.dart';
@@ -14,5 +15,6 @@ part 'track_action_registry.g.dart';
 List<TrackAction> trackActions(Ref ref) => [
   ...ref.watch(playbackTrackActionsProvider),
   ...ref.watch(favoriteTrackActionsProvider),
+  ...ref.watch(playlistTrackActionsProvider),
   ...ref.watch(libraryTrackActionsProvider),
 ]..sort((a, b) => a.order.compareTo(b.order));

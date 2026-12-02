@@ -10,7 +10,7 @@ part of 'app_router.dart';
 // ignore_for_file: type=lint, type=warning
 /// Routeur de l'application.
 ///
-/// L'accueil (bibliothèque, favoris et détails) vit dans [AppShell] : tiroir et
+/// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
 /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 
@@ -19,7 +19,7 @@ final appRouterProvider = AppRouterProvider._();
 
 /// Routeur de l'application.
 ///
-/// L'accueil (bibliothèque, favoris et détails) vit dans [AppShell] : tiroir et
+/// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
 /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 
@@ -28,7 +28,7 @@ final class AppRouterProvider
     with $Provider<GoRouter> {
   /// Routeur de l'application.
   ///
-  /// L'accueil (bibliothèque, favoris et détails) vit dans [AppShell] : tiroir et
+  /// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
   /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
   /// écran, avec un bouton de retour.
   AppRouterProvider._()
@@ -64,4 +64,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'b3aec2fd2b6288dae460605015c3fc9405227aaf';
+String _$appRouterHash() => r'eae73c3ba018155d56fb787378849a348b61dfb4';

@@ -39,3 +39,8 @@ final class UnexpectedFailure extends Failure {
 final class PermissionFailure extends Failure {
   const PermissionFailure(super.message);
 }
+
+/// Donnée saisie invalide (par exemple un nom de playlist vide).
+final class ValidationFailure extends Failure {
+  const ValidationFailure(super.message);
+}

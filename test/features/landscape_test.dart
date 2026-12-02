@@ -8,6 +8,7 @@ import 'package:melodix/domain/entities/audio_permission_status.dart';
 import '../helpers/app_harness.dart';
 import '../helpers/favorites_fakes.dart';
 import '../helpers/library_fakes.dart';
+import '../helpers/playlist_fakes.dart';
 
 /// Aucun écran ne déborde en paysage (téléphone tourné : 873 × 360, barres système déduites), même
 /// avec le mini lecteur affiché.
@@ -29,6 +30,10 @@ void main() {
       artists: [buildArtist(trackCount: 30)],
     ),
     favorites: FakeFavoritesRepository(tracks: tracks.take(5).toList()),
+    playlists: FakePlaylistRepository(
+      playlists: [FakePlaylist(1, 'Route', tracks)],
+      recent: tracks,
+    ),
   );
 
   Future<void> pumpLandscape(WidgetTester tester, AppFakes fakes) async {
@@ -63,8 +68,21 @@ void main() {
     await go(tester, AppRoutes.album(1));
     await go(tester, AppRoutes.artist(1));
     await go(tester, AppRoutes.favorites);
+    await go(tester, AppRoutes.playlists);
+    await go(tester, AppRoutes.playlist(1));
+    await go(tester, AppRoutes.recentlyAdded);
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
+  });
+
+  testWidgets('barre de sélection', (tester) async {
+    await pumpLandscape(tester, fakes());
+
+    await tester.longPress(find.widgetWithText(ListTile, 'Morceau 2'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 sélectionné'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('tiroir de navigation', (tester) async {
