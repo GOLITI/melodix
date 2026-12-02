@@ -10,6 +10,7 @@ import 'package:melodix/data/datasources/system/artwork_cache_impl.dart';
 import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.dart';
 import 'package:melodix/data/datasources/system/file_system_audio_scanner.dart';
 import 'package:melodix/data/datasources/system/permission_service_impl.dart';
+import 'package:melodix/data/repositories/favorites_repository_impl.dart';
 import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/settings_repository_impl.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
@@ -17,6 +18,7 @@ import 'package:melodix/domain/repositories/settings_repository.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
 
 import 'fake_settings_repository.dart';
+import 'favorites_fakes.dart';
 import 'library_fakes.dart';
 import 'playback_fakes.dart';
 
@@ -27,10 +29,16 @@ final class AppFakes {
     LibraryRepository? library,
     FakePermissionService? permission,
     FakeAudioScanner? scanner,
-  }) : settings = settings ?? FakeSettingsRepository(),
+    FakeFavoritesRepository? favorites,
+  }) : favorites = favorites ?? FakeFavoritesRepository(),
+       settings = settings ?? FakeSettingsRepository(),
        library = library ?? FakeLibraryRepository(),
        permission = permission ?? FakePermissionService(),
        scanner = scanner ?? FakeAudioScanner() {
+    if (this.library case final FakeLibraryRepository library) {
+      this.favorites.lookup = (id) =>
+          library.tracks.where((track) => track.id == id).firstOrNull;
+    }
     audioHandler = MelodixAudioHandler(
       player: player,
       queue: QueueManager(),
@@ -43,6 +51,7 @@ final class AppFakes {
   final LibraryRepository library;
   final FakePermissionService permission;
   final FakeAudioScanner scanner;
+  final FakeFavoritesRepository favorites;
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
   final FakeArtworkCache artworkCache = FakeArtworkCache();
 
@@ -54,6 +63,7 @@ final class AppFakes {
   List<Override> get overrides => [
     settingsRepositoryProvider.overrideWithValue(settings),
     libraryRepositoryProvider.overrideWithValue(library),
+    favoritesRepositoryProvider.overrideWithValue(favorites),
     permissionServiceProvider.overrideWithValue(permission),
     audioScannerServiceProvider.overrideWithValue(scanner),
     metadataExtractorProvider.overrideWithValue(extractor),

@@ -75,6 +75,15 @@ class MelodixAudioHandler extends BaseAudioHandler {
         await _loadCurrent(autoplay: true);
       });
 
+  /// Remplace la file par [tracks] en mode aléatoire et lit le premier
+  /// morceau tiré.
+  Future<void> playShuffled(List<Track> tracks) => _serial(() async {
+    _queue.replaceShuffled(tracks);
+    await _saveQueue();
+    await _saveState();
+    await _loadCurrent(autoplay: true);
+  });
+
   /// Insère [tracks] après le morceau courant.
   Future<void> playNext(List<Track> tracks) =>
       _serial(() => _insert(() => _queue.playNext(tracks)));

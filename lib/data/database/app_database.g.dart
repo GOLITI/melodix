@@ -3873,6 +3873,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_search_history_searched_at',
     'CREATE INDEX idx_search_history_searched_at ON search_history (searched_at)',
   );
+  late final FavoritesDao favoritesDao = FavoritesDao(this as AppDatabase);
   late final LibraryDao libraryDao = LibraryDao(this as AppDatabase);
   late final PlaybackDao playbackDao = PlaybackDao(this as AppDatabase);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);

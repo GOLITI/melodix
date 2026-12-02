@@ -59,8 +59,8 @@ class AppMenuButton extends StatelessWidget {
   );
 }
 
-/// Tiroir latéral : état de la bibliothèque, paramètres et analyse
-/// complète. Les sections futures (favoris, listes…) s'y ajoutent.
+/// Tiroir latéral : état de la bibliothèque, favoris, paramètres et
+/// analyse complète. Les sections futures (listes…) s'y ajoutent.
 class _AppDrawer extends ConsumerWidget {
   const _AppDrawer();
 
@@ -121,6 +121,14 @@ class _AppDrawer extends ConsumerWidget {
               ),
             ),
             const Divider(indent: 16, endIndent: 16),
+            ListTile(
+              leading: const Icon(Icons.favorite_border),
+              title: Text(l10n.navFavorites),
+              onTap: () {
+                close();
+                unawaited(context.push(AppRoutes.favorites));
+              },
+            ),
             ListTile(
               leading: const Icon(Icons.settings_outlined),
               title: Text(l10n.navSettings),

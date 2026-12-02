@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/core/routing/app_shell.dart';
+import 'package:melodix/features/favorites/ui/favorites_screen.dart';
 import 'package:melodix/features/library/ui/album_detail_screen.dart';
 import 'package:melodix/features/library/ui/artist_detail_screen.dart';
 import 'package:melodix/features/library/ui/library_screen.dart';
@@ -13,7 +14,7 @@ part 'app_router.g.dart';
 
 /// Routeur de l'application.
 ///
-/// L'accueil (bibliothèque et ses détails) vit dans [AppShell] : tiroir et
+/// L'accueil (bibliothèque, favoris et détails) vit dans [AppShell] : tiroir et
 /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 @Riverpod(keepAlive: true)
@@ -53,6 +54,10 @@ GoRouter appRouter(Ref ref) {
             path: AppRoutes.library,
             builder: (context, state) => const LibraryScreen(),
             routes: [
+              GoRoute(
+                path: 'favorites',
+                builder: (context, state) => const FavoritesScreen(),
+              ),
               GoRoute(
                 path: 'album/:${AppRoutes.albumParam}',
                 builder: (context, state) => AlbumDetailScreen(

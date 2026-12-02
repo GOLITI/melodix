@@ -56,6 +56,15 @@ void main() {
     expect(handler.playbackState.value.queueIndex, 1);
   });
 
+  test('lecture aléatoire d’une liste : mode publié, lecture lancée', () async {
+    await handler.playShuffled(tracks);
+
+    expect(handler.info.shuffle, isTrue);
+    expect(handler.info.status, PlaybackStatus.playing);
+    expect(player.loaded, hasLength(1));
+    expect(session.savedTracks, hasLength(4));
+  });
+
   test('pause, lecture et bascule', () async {
     await handler.playTracks(tracks);
 

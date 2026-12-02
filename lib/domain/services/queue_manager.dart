@@ -97,6 +97,16 @@ final class QueueManager {
         : (currentIndex ?? 0).clamp(0, tracks.length - 1);
   }
 
+  /// Remplace la file par [tracks] en mode aléatoire, à partir d'un morceau
+  /// tiré au hasard (« Lecture aléatoire » d'une liste).
+  void replaceShuffled(List<Track> tracks) {
+    _shuffle = true;
+    replace(
+      tracks,
+      startIndex: tracks.isEmpty ? 0 : _random.nextInt(tracks.length),
+    );
+  }
+
   void clear() {
     _original = [];
     _playOrder = [];

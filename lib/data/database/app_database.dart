@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:melodix/data/database/daos/favorites_dao.dart';
 import 'package:melodix/data/database/daos/library_dao.dart';
 import 'package:melodix/data/database/daos/playback_dao.dart';
 import 'package:melodix/data/database/daos/settings_dao.dart';
@@ -34,7 +35,7 @@ part 'app_database.g.dart';
     SearchHistory,
     Settings,
   ],
-  daos: [LibraryDao, PlaybackDao, SettingsDao],
+  daos: [FavoritesDao, LibraryDao, PlaybackDao, SettingsDao],
   include: {'tables/tracks_fts.drift'},
 )
 class AppDatabase extends _$AppDatabase {

@@ -373,4 +373,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get openMenu => 'Ouvrir le menu';
+
+  @override
+  String get navFavorites => 'Favoris';
+
+  @override
+  String get favoriteAdd => 'Ajouter aux favoris';
+
+  @override
+  String get favoriteRemove => 'Retirer des favoris';
+
+  @override
+  String favoriteAdded(String title) {
+    return '« $title » ajouté aux favoris.';
+  }
+
+  @override
+  String favoriteRemoved(String title) {
+    return '« $title » retiré des favoris.';
+  }
+
+  @override
+  String get favoriteError => 'Impossible de modifier les favoris.';
+
+  @override
+  String get favoritesHeroLabel => 'Coup de cœur';
+
+  @override
+  String get favoritesHeroTitle => 'Morceaux favoris';
+
+  @override
+  String get favoritesEmpty => 'Aucun favori';
+
+  @override
+  String get favoritesEmptyBody =>
+      'Touchez ♡ sur un morceau pour le retrouver ici.';
+
+  @override
+  String get playAll => 'Tout lire';
 }

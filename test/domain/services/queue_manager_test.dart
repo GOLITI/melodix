@@ -105,6 +105,24 @@ void main() {
   });
 
   group('aléatoire', () {
+    test('lecture aléatoire d’une liste : départ tiré au hasard', () {
+      queue.replaceShuffled(tracks);
+
+      expect(queue.shuffle, isTrue);
+      expect(queue.currentIndex, 0);
+      expect(ids()..sort(), [1, 2, 3, 4, 5]);
+      expect(ids(), isNot([1, 2, 3, 4, 5]));
+
+      queue.setShuffle(false);
+      expect(ids(), [1, 2, 3, 4, 5]);
+    });
+
+    test('lecture aléatoire d’une liste vide : file vide', () {
+      queue.replaceShuffled(const []);
+
+      expect(queue.isEmpty, isTrue);
+    });
+
     test('sans répétition, morceau courant en tête', () {
       queue
         ..replace(tracks, startIndex: 2)

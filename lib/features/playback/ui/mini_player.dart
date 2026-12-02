@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/core/routing/app_routes.dart';
+import 'package:melodix/features/favorites/ui/favorite_button.dart';
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
@@ -97,7 +98,7 @@ class MiniPlayer extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        FavoriteButton(trackId: track.id),
                         IconButton.filled(
                           style: IconButton.styleFrom(
                             backgroundColor: colors.secondary,

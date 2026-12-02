@@ -1,3 +1,4 @@
+import 'package:melodix/features/favorites/ui/favorite_track_actions.dart';
 import 'package:melodix/features/library/ui/track_actions/library_track_actions.dart';
 import 'package:melodix/features/library/ui/track_actions/track_action.dart';
 import 'package:melodix/features/playback/ui/playback_track_actions.dart';
@@ -12,5 +13,6 @@ part 'track_action_registry.g.dart';
 @Riverpod(keepAlive: true)
 List<TrackAction> trackActions(Ref ref) => [
   ...ref.watch(playbackTrackActionsProvider),
+  ...ref.watch(favoriteTrackActionsProvider),
   ...ref.watch(libraryTrackActionsProvider),
 ]..sort((a, b) => a.order.compareTo(b.order));

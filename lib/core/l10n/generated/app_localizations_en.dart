@@ -371,4 +371,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openMenu => 'Open menu';
+
+  @override
+  String get navFavorites => 'Favorites';
+
+  @override
+  String get favoriteAdd => 'Add to favorites';
+
+  @override
+  String get favoriteRemove => 'Remove from favorites';
+
+  @override
+  String favoriteAdded(String title) {
+    return '“$title” added to favorites.';
+  }
+
+  @override
+  String favoriteRemoved(String title) {
+    return '“$title” removed from favorites.';
+  }
+
+  @override
+  String get favoriteError => 'Could not update favorites.';
+
+  @override
+  String get favoritesHeroLabel => 'Loved';
+
+  @override
+  String get favoritesHeroTitle => 'Favorite tracks';
+
+  @override
+  String get favoritesEmpty => 'No favorites yet';
+
+  @override
+  String get favoritesEmptyBody => 'Tap ♡ on a track to find it here.';
+
+  @override
+  String get playAll => 'Play all';
 }

@@ -6,6 +6,7 @@ import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/domain/entities/audio_permission_status.dart';
 
 import '../helpers/app_harness.dart';
+import '../helpers/favorites_fakes.dart';
 import '../helpers/library_fakes.dart';
 
 /// Aucun écran ne déborde en paysage (téléphone tourné : 873 × 360, barres système déduites), même
@@ -27,6 +28,7 @@ void main() {
       albums: [buildAlbum(trackCount: 30)],
       artists: [buildArtist(trackCount: 30)],
     ),
+    favorites: FakeFavoritesRepository(tracks: tracks.take(5).toList()),
   );
 
   Future<void> pumpLandscape(WidgetTester tester, AppFakes fakes) async {
@@ -55,11 +57,12 @@ void main() {
     }
   });
 
-  testWidgets('détails d’album et d’artiste, paramètres', (tester) async {
+  testWidgets('détails, favoris, paramètres et Now Playing', (tester) async {
     await pumpLandscape(tester, fakes());
 
     await go(tester, AppRoutes.album(1));
     await go(tester, AppRoutes.artist(1));
+    await go(tester, AppRoutes.favorites);
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
   });

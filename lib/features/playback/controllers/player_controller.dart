@@ -23,6 +23,10 @@ class PlayerController extends _$PlayerController {
   Future<void> playTracks(List<Track> tracks, int index) async =>
       (await _handler).playTracks(tracks, startIndex: index);
 
+  /// Lit [tracks] en mode aléatoire.
+  Future<void> playShuffled(List<Track> tracks) async =>
+      (await _handler).playShuffled(tracks);
+
   Future<void> togglePlayPause() async => (await _handler).togglePlayPause();
 
   Future<void> next() async => (await _handler).skipToNext();

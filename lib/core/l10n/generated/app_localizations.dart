@@ -637,6 +637,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ouvrir le menu'**
   String get openMenu;
+
+  /// Destination de navigation vers les favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get navFavorites;
+
+  /// Bouton et action favori.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get favoriteAdd;
+
+  /// Bouton et action favori.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get favoriteRemove;
+
+  /// Confirmation d'ajout aux favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » ajouté aux favoris.'**
+  String favoriteAdded(String title);
+
+  /// Confirmation de retrait des favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » retiré des favoris.'**
+  String favoriteRemoved(String title);
+
+  /// Échec d'écriture d'un favori.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de modifier les favoris.'**
+  String get favoriteError;
+
+  /// Surtitre de la carte des favoris (affiché en majuscules).
+  ///
+  /// In fr, this message translates to:
+  /// **'Coup de cœur'**
+  String get favoritesHeroLabel;
+
+  /// Titre de la carte des favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Morceaux favoris'**
+  String get favoritesHeroTitle;
+
+  /// État vide de l'écran Favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori'**
+  String get favoritesEmpty;
+
+  /// Explication de l'état vide des favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez ♡ sur un morceau pour le retrouver ici.'**
+  String get favoritesEmptyBody;
+
+  /// Lit toute la liste dans l'ordre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout lire'**
+  String get playAll;
 }
 
 class _AppLocalizationsDelegate

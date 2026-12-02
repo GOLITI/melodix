@@ -12,6 +12,7 @@ import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/core/widgets/state_message.dart';
 import 'package:melodix/domain/entities/playback.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/features/favorites/ui/favorite_button.dart';
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
@@ -81,11 +82,18 @@ class _NowPlayingBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          track.title,
-          style: theme.textTheme.headlineSmall,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                track.title,
+                style: theme.textTheme.headlineSmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            FavoriteButton(trackId: track.id, iconSize: 28),
+          ],
         ),
         const SizedBox(height: 4),
         Align(

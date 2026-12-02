@@ -448,5 +448,59 @@
   "openMenu": "Ouvrir le menu",
   "@openMenu": {
     "description": "Bouton d'ouverture du tiroir de navigation."
+  },
+  "navFavorites": "Favoris",
+  "@navFavorites": {
+    "description": "Destination de navigation vers les favoris."
+  },
+  "favoriteAdd": "Ajouter aux favoris",
+  "@favoriteAdd": {
+    "description": "Bouton et action favori."
+  },
+  "favoriteRemove": "Retirer des favoris",
+  "@favoriteRemove": {
+    "description": "Bouton et action favori."
+  },
+  "favoriteAdded": "« {title} » ajouté aux favoris.",
+  "@favoriteAdded": {
+    "description": "Confirmation d'ajout aux favoris.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteRemoved": "« {title} » retiré des favoris.",
+  "@favoriteRemoved": {
+    "description": "Confirmation de retrait des favoris.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteError": "Impossible de modifier les favoris.",
+  "@favoriteError": {
+    "description": "Échec d'écriture d'un favori."
+  },
+  "favoritesHeroLabel": "Coup de cœur",
+  "@favoritesHeroLabel": {
+    "description": "Surtitre de la carte des favoris (affiché en majuscules)."
+  },
+  "favoritesHeroTitle": "Morceaux favoris",
+  "@favoritesHeroTitle": {
+    "description": "Titre de la carte des favoris."
+  },
+  "favoritesEmpty": "Aucun favori",
+  "@favoritesEmpty": {
+    "description": "État vide de l'écran Favoris."
+  },
+  "favoritesEmptyBody": "Touchez ♡ sur un morceau pour le retrouver ici.",
+  "@favoritesEmptyBody": {
+    "description": "Explication de l'état vide des favoris."
+  },
+  "playAll": "Tout lire",
+  "@playAll": {
+    "description": "Lit toute la liste dans l'ordre."
   }
 }

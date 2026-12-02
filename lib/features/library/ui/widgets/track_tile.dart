@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/core/widgets/playing_indicator.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/features/favorites/ui/favorite_button.dart';
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 
@@ -99,6 +100,7 @@ class TrackTile extends StatelessWidget {
               fontFeatures: LibraryFormat.tabularFigures,
             ),
           ),
+          FavoriteButton(trackId: track.id),
           IconButton(
             icon: const Icon(Icons.more_vert),
             tooltip: l10n.moreActions,
