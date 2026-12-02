@@ -110,12 +110,6 @@ abstract class AppLocalizations {
   /// **'Paramètres'**
   String get navSettings;
 
-  /// Titre de la section apparence des paramètres.
-  ///
-  /// In fr, this message translates to:
-  /// **'Apparence'**
-  String get settingsAppearanceSection;
-
   /// Libellé du choix du thème.
   ///
   /// In fr, this message translates to:
@@ -290,12 +284,6 @@ abstract class AppLocalizations {
   /// **'Bibliothèque pas encore analysée'**
   String get scanNever;
 
-  /// Bouton de scan incrémental.
-  ///
-  /// In fr, this message translates to:
-  /// **'Actualiser la bibliothèque'**
-  String get scanRefresh;
-
   /// Action de scan complet.
   ///
   /// In fr, this message translates to:
@@ -313,24 +301,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{1 fichier indisponible} other{{count} fichiers indisponibles}}'**
   String unavailableCount(int count);
-
-  /// Puce des doublons.
-  ///
-  /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 doublon possible} other{{count} doublons possibles}}'**
-  String duplicatesChip(int count);
-
-  /// Titre de la liste des doublons.
-  ///
-  /// In fr, this message translates to:
-  /// **'Doublons possibles'**
-  String get duplicatesTitle;
-
-  /// Explication des doublons.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ces fichiers ont le même titre, le même artiste et la même durée. Rien n\'est supprimé automatiquement.'**
-  String get duplicatesBody;
 
   /// Titre de l'état vide.
   ///
@@ -661,6 +631,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'« {title} » ajouté à la file.'**
   String addedToQueue(String title);
+
+  /// Bouton d'ouverture du tiroir de navigation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le menu'**
+  String get openMenu;
 }
 
 class _AppLocalizationsDelegate

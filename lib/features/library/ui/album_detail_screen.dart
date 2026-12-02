@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/core/theme/app_theme.dart';
+import 'package:melodix/core/widgets/app_bar_button.dart';
 import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/core/widgets/state_message.dart';
 import 'package:melodix/domain/entities/album.dart';
@@ -66,20 +67,20 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     final tracks = ref.watch(albumTracksProvider(widget.albumId));
     if (album.hasError || tracks.hasError) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(leading: const AppBackButton()),
         body: ErrorStateView(onRetry: _retry),
       );
     }
     if (!album.hasValue || !tracks.hasValue) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(leading: const AppBackButton()),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
     final value = album.requireValue;
     if (value == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(leading: const AppBackButton()),
         body: StateMessage(
           icon: Icons.album_outlined,
           title: l10n.albumNotFound,
@@ -91,6 +92,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
         controller: _scrollController,
         slivers: [
           SliverAppBar(
+            leading: const AppBackButton(),
             pinned: true,
             expandedHeight: _expandedHeight,
             title: ValueListenableBuilder(

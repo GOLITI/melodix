@@ -5,7 +5,6 @@ import 'package:melodix/domain/entities/album.dart';
 import 'package:melodix/domain/entities/artist.dart';
 import 'package:melodix/domain/entities/audio_file.dart';
 import 'package:melodix/domain/entities/audio_permission_status.dart';
-import 'package:melodix/domain/entities/duplicate_group.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
@@ -230,13 +229,11 @@ final class FakeLibraryRepository implements LibraryRepository {
     this.tracks = const [],
     this.albums = const [],
     this.artists = const [],
-    this.duplicates = const [],
   });
 
   List<Track> tracks;
   List<Album> albums;
   List<Artist> artists;
-  List<DuplicateGroup> duplicates;
 
   /// Erreur émise par tous les flux.
   Failure? error;
@@ -298,9 +295,6 @@ final class FakeLibraryRepository implements LibraryRepository {
       unavailableCount: tracks.where((track) => !track.isAvailable).length,
     ),
   );
-
-  @override
-  Stream<List<DuplicateGroup>> watchDuplicates() => _emit(duplicates);
 
   @override
   Future<Map<String, IndexedFile>> indexedFiles() async => {};

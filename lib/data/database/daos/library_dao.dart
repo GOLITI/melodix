@@ -8,7 +8,6 @@ import 'package:melodix/data/mappers/library_mappers.dart';
 import 'package:melodix/domain/entities/album.dart';
 import 'package:melodix/domain/entities/artist.dart';
 import 'package:melodix/domain/entities/audio_file.dart';
-import 'package:melodix/domain/entities/duplicate_group.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
@@ -268,55 +267,6 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
           ),
         )
         .watchSingle();
-  }
-
-  /// Durée arrondie à la seconde, clé des doublons logiques.
-  Expression<int> get _durationSeconds =>
-      (tracks.durationMs + const Constant(500)) / const Constant(1000);
-
-  Stream<List<DuplicateGroup>> watchDuplicates() {
-    final keys = selectOnly(tracks)
-      ..addColumns([tracks.titleNormalized])
-      ..where(tracks.isHidden.equals(false))
-      ..groupBy([
-        tracks.titleNormalized,
-        tracks.artistId,
-        _durationSeconds,
-      ], having: tracks.id.count().isBiggerThanValue(1));
-    return keys
-        .map((row) => row.read(tracks.titleNormalized)!)
-        .watch()
-        .asyncMap(_duplicateGroups);
-  }
-
-  Future<List<DuplicateGroup>> _duplicateGroups(List<String> titles) async {
-    if (titles.isEmpty) {
-      return const [];
-    }
-    final groups = <(String, int, int), List<Track>>{};
-    for (final chunk in _chunks(titles.toSet().toList())) {
-      final rows =
-          await (_trackQuery()
-                ..where(tracks.titleNormalized.isIn(chunk))
-                ..orderBy([
-                  OrderingTerm.asc(tracks.titleNormalized),
-                  OrderingTerm.asc(tracks.filePath),
-                ]))
-              .get();
-      for (final row in rows) {
-        final track = row.readTable(tracks);
-        final key = (
-          track.titleNormalized,
-          track.artistId,
-          (track.durationMs + 500) ~/ 1000,
-        );
-        (groups[key] ??= []).add(_readTrack(row));
-      }
-    }
-    return [
-      for (final tracks in groups.values)
-        if (tracks.length > 1) DuplicateGroup(tracks),
-    ];
   }
 
   // -------------------------------------------------------------- Écritures

@@ -2,7 +2,6 @@ import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/settings_repository_impl.dart';
 import 'package:melodix/domain/entities/album.dart';
 import 'package:melodix/domain/entities/artist.dart';
-import 'package:melodix/domain/entities/duplicate_group.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/usecases/watch_last_scan.dart';
@@ -35,10 +34,6 @@ Stream<List<Artist>> libraryArtists(Ref ref) async* {
 @riverpod
 Stream<LibrarySummary> librarySummary(Ref ref) =>
     ref.watch(libraryRepositoryProvider).watchSummary();
-
-@riverpod
-Stream<List<DuplicateGroup>> libraryDuplicates(Ref ref) =>
-    ref.watch(libraryRepositoryProvider).watchDuplicates();
 
 @riverpod
 Stream<DateTime?> lastLibraryScan(Ref ref) =>

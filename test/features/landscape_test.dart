@@ -1,0 +1,90 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:melodix/core/routing/app_router.dart';
+import 'package:melodix/core/routing/app_routes.dart';
+import 'package:melodix/domain/entities/audio_permission_status.dart';
+
+import '../helpers/app_harness.dart';
+import '../helpers/library_fakes.dart';
+
+/// Aucun écran ne déborde en paysage (téléphone tourné : 873 × 360, barres système déduites), même
+/// avec le mini lecteur affiché.
+void main() {
+  final tracks = [
+    for (var id = 1; id <= 30; id++)
+      buildTrack(
+        id: id,
+        title: 'Morceau $id',
+        trackNumber: id,
+        path: '/m/$id.mp3',
+      ),
+  ];
+
+  AppFakes fakes() => AppFakes(
+    library: FakeLibraryRepository(
+      tracks: tracks,
+      albums: [buildAlbum(trackCount: 30)],
+      artists: [buildArtist(trackCount: 30)],
+    ),
+  );
+
+  Future<void> pumpLandscape(WidgetTester tester, AppFakes fakes) async {
+    await pumpMelodixApp(tester, fakes, logicalWidth: 873, logicalHeight: 412);
+    // Mini lecteur visible : le cas le plus contraint.
+    await tester.tap(find.text('Morceau 1'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  }
+
+  Future<void> go(WidgetTester tester, String location) async {
+    ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+        .read(appRouterProvider)
+        .go(location);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull, reason: location);
+  }
+
+  testWidgets('bibliothèque et ses trois onglets', (tester) async {
+    await pumpLandscape(tester, fakes());
+
+    for (final tab in ['Albums', 'Artistes', 'Morceaux']) {
+      await tester.tap(find.text(tab).first);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: tab);
+    }
+  });
+
+  testWidgets('détails d’album et d’artiste, paramètres', (tester) async {
+    await pumpLandscape(tester, fakes());
+
+    await go(tester, AppRoutes.album(1));
+    await go(tester, AppRoutes.artist(1));
+    await go(tester, AppRoutes.settings);
+    await go(tester, AppRoutes.nowPlaying);
+  });
+
+  testWidgets('tiroir de navigation', (tester) async {
+    await pumpLandscape(tester, fakes());
+
+    await tester.tap(find.byTooltip('Ouvrir le menu'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Drawer), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('écran d’autorisation', (tester) async {
+    await pumpMelodixApp(
+      tester,
+      AppFakes(
+        permission: FakePermissionService(status: AudioPermissionStatus.denied),
+      ),
+      logicalWidth: 873,
+      logicalHeight: 360,
+    );
+
+    expect(find.text('Accédez à votre musique'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

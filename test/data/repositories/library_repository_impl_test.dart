@@ -284,44 +284,6 @@ void main() {
     });
   });
 
-  group('doublons logiques', () {
-    test('même titre, artiste et durée à la seconde près', () async {
-      await repository.saveTracks([
-        buildMetadata(
-          '/m/a.mp3',
-          title: 'Été',
-          duration: const Duration(milliseconds: 180400),
-        ),
-        buildMetadata(
-          '/m/copie/a.flac',
-          title: 'ete',
-          duration: const Duration(milliseconds: 179600),
-        ),
-        buildMetadata('/m/b.mp3', title: 'Été', artist: 'Autre'),
-        buildMetadata(
-          '/m/c.mp3',
-          title: 'Été',
-          duration: const Duration(minutes: 4),
-        ),
-      ]);
-
-      final groups = await repository.watchDuplicates().first;
-
-      expect(groups, hasLength(1));
-      expect(groups.single.tracks.map((track) => track.filePath), [
-        '/m/a.mp3',
-        '/m/copie/a.flac',
-      ]);
-      expect(groups.single.first.title, 'Été');
-    });
-
-    test('aucun doublon : liste vide', () async {
-      await repository.saveTracks([buildMetadata('/m/a.mp3')]);
-
-      expect(await repository.watchDuplicates().first, isEmpty);
-    });
-  });
-
   group('erreurs', () {
     late _MockLibraryDao dao;
     late LibraryRepositoryImpl failing;

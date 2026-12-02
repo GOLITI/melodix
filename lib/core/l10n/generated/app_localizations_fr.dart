@@ -16,9 +16,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navSettings => 'Paramètres';
 
   @override
-  String get settingsAppearanceSection => 'Apparence';
-
-  @override
   String get settingsThemeLabel => 'Thème';
 
   @override
@@ -163,9 +160,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanNever => 'Bibliothèque pas encore analysée';
 
   @override
-  String get scanRefresh => 'Actualiser la bibliothèque';
-
-  @override
   String get scanFull => 'Analyse complète';
 
   @override
@@ -186,28 +180,6 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String duplicatesChip(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString doublons possibles',
-      one: '1 doublon possible',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get duplicatesTitle => 'Doublons possibles';
-
-  @override
-  String get duplicatesBody =>
-      'Ces fichiers ont le même titre, le même artiste et la même durée. Rien n\'est supprimé automatiquement.';
 
   @override
   String get emptyLibraryTitle => 'Aucune musique trouvée';
@@ -398,4 +370,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String addedToQueue(String title) {
     return '« $title » ajouté à la file.';
   }
+
+  @override
+  String get openMenu => 'Ouvrir le menu';
 }

@@ -33,9 +33,11 @@ void main() {
       AppFakes(settings: repository),
       logicalWidth: logicalWidth,
     );
+    await tester.tap(find.byTooltip('Ouvrir le menu'));
+    await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(Drawer),
         matching: find.text('Paramètres'),
       ),
     );
@@ -45,18 +47,23 @@ void main() {
   ThemeMode currentThemeMode(WidgetTester tester) =>
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
 
-  testWidgets('la barre de navigation mène aux paramètres', (tester) async {
+  testWidgets('le tiroir ouvre les paramètres, la flèche y ramène', (
+    tester,
+  ) async {
     final repository = FakeSettingsRepository();
     addTearDown(repository.dispose);
 
     await openSettings(tester, repository);
 
-    expect(find.text('Apparence'), findsOneWidget);
+    expect(find.text('Thème'), findsOneWidget);
+    expect(find.text('Apparence'), findsNothing);
+    expect(find.byTooltip('Ouvrir le menu'), findsNothing);
     expect(currentThemeMode(tester), ThemeMode.system);
 
-    await tester.tap(find.text('Bibliothèque').last);
+    await tester.tap(find.byTooltip('Retour'));
     await tester.pumpAndSettle();
-    expect(find.text('Apparence'), findsNothing);
+    expect(find.text('Thème'), findsNothing);
+    expect(find.text('Melodix'), findsOneWidget);
   });
 
   testWidgets('les libellés du thème s’affichent en entier (360 points)', (
@@ -125,7 +132,7 @@ void main() {
     await tester.tap(find.text('Réessayer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Apparence'), findsOneWidget);
+    expect(find.text('Thème'), findsOneWidget);
     expect(currentThemeMode(tester), ThemeMode.dark);
   });
 }

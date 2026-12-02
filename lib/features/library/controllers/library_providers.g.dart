@@ -179,47 +179,6 @@ final class LibrarySummaryProvider
 
 String _$librarySummaryHash() => r'5646f4bcaf02a46a6a2cb720f4084d7c149b1d96';
 
-@ProviderFor(libraryDuplicates)
-final libraryDuplicatesProvider = LibraryDuplicatesProvider._();
-
-final class LibraryDuplicatesProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<DuplicateGroup>>,
-          List<DuplicateGroup>,
-          Stream<List<DuplicateGroup>>
-        >
-    with
-        $FutureModifier<List<DuplicateGroup>>,
-        $StreamProvider<List<DuplicateGroup>> {
-  LibraryDuplicatesProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'libraryDuplicatesProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$libraryDuplicatesHash();
-
-  @$internal
-  @override
-  $StreamProviderElement<List<DuplicateGroup>> $createElement(
-    $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
-
-  @override
-  Stream<List<DuplicateGroup>> create(Ref ref) {
-    return libraryDuplicates(ref);
-  }
-}
-
-String _$libraryDuplicatesHash() => r'e14f64b85773f014f93303bf94b68606ba9b4644';
-
 @ProviderFor(lastLibraryScan)
 final lastLibraryScanProvider = LastLibraryScanProvider._();
 

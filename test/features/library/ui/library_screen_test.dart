@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/errors/failure.dart';
 import 'package:melodix/domain/entities/audio_permission_status.dart';
-import 'package:melodix/domain/entities/duplicate_group.dart';
 import 'package:melodix/domain/entities/setting_keys.dart';
 
 import '../../../helpers/app_harness.dart';
@@ -36,6 +35,9 @@ void main() {
 
       expect(find.text('Accédez à votre musique'), findsOneWidget);
       expect(find.textContaining('rien n\'est envoyé'), findsOneWidget);
+      // Écran d'autorisation sans en-tête (ni menu, ni titre).
+      expect(find.byTooltip('Ouvrir le menu'), findsNothing);
+      expect(find.text('Melodix'), findsNothing);
 
       await tester.tap(find.text('Autoriser l\'accès'));
       await tester.pumpAndSettle();
@@ -185,8 +187,13 @@ void main() {
       expect(find.text('Artiste inconnu • Album inconnu'), findsOneWidget);
       expect(find.text('3:07'), findsWidgets);
       expect(find.text('3 morceaux'), findsWidgets);
-      expect(find.text('1 fichier indisponible'), findsOneWidget);
       expect(find.byIcon(Icons.link_off), findsWidgets);
+      expect(find.text('Melodix'), findsOneWidget);
+
+      // Le tiroir résume la bibliothèque.
+      await tester.tap(find.byTooltip('Ouvrir le menu'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 fichier indisponible'), findsOneWidget);
       expect(find.textContaining('Dernière analyse'), findsOneWidget);
     });
   });
@@ -205,7 +212,7 @@ void main() {
       expect(find.text('Random Access Memories'), findsWidgets);
       expect(find.textContaining('2 morceaux'), findsOneWidget);
 
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byTooltip('Retour'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Artistes'));
       await tester.pumpAndSettle();
@@ -236,48 +243,33 @@ void main() {
       expect(await settings.read(SettingKeys.trackSort), 'duration:desc');
     });
 
-    testWidgets('analyse complète depuis le menu', (tester) async {
+    testWidgets('analyse complète depuis le tiroir', (tester) async {
       final fakes = AppFakes(library: sampleLibrary());
       await pumpMelodixApp(tester, fakes);
 
-      await tester.tap(
-        find.byWidgetPredicate((widget) => widget is PopupMenuButton),
-      );
+      await tester.tap(find.byTooltip('Ouvrir le menu'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Analyse complète'));
       await tester.pumpAndSettle();
 
       expect(fakes.scanner.calls, 2);
+      expect(find.byType(Drawer), findsNothing);
     });
 
-    testWidgets('actualiser depuis la carte d’état relance un scan', (
+    testWidgets('paramètres depuis le tiroir, retour à l’accueil', (
       tester,
     ) async {
-      final fakes = AppFakes(library: sampleLibrary());
-      await pumpMelodixApp(tester, fakes);
+      await pumpMelodixApp(tester, AppFakes(library: sampleLibrary()));
 
-      await tester.tap(find.byTooltip('Actualiser la bibliothèque'));
+      await tester.tap(find.byTooltip('Ouvrir le menu'));
       await tester.pumpAndSettle();
-
-      expect(fakes.scanner.calls, 2);
-    });
-
-    testWidgets('doublons signalés et listés sans suppression', (tester) async {
-      final library = sampleLibrary()
-        ..duplicates = [
-          DuplicateGroup([
-            buildTrack(id: 10, title: 'Get Lucky', path: '/m/a/Get Lucky.mp3'),
-            buildTrack(id: 11, title: 'Get Lucky', path: '/m/b/Get Lucky.flac'),
-          ]),
-        ];
-      await pumpMelodixApp(tester, AppFakes(library: library));
-
-      await tester.tap(find.text('1 doublon possible'));
+      await tester.tap(find.text('Paramètres'));
       await tester.pumpAndSettle();
+      expect(find.text('Thème'), findsOneWidget);
 
-      expect(find.text('Doublons possibles'), findsOneWidget);
-      expect(find.text('Get Lucky.mp3'), findsOneWidget);
-      expect(find.text('Get Lucky.flac'), findsOneWidget);
+      await tester.tap(find.byTooltip('Retour'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get Lucky'), findsOneWidget);
     });
   });
 }

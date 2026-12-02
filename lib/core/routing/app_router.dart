@@ -11,15 +11,17 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
 
-/// Routeur de l'application. L'ordre des branches suit celui des
-/// destinations de [AppShell].
+/// Routeur de l'application.
+///
+/// L'accueil (bibliothèque et ses détails) vit dans [AppShell] : tiroir et
+/// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+/// écran, avec un bouton de retour.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.library,
     routes: [
-      // Hors de la coquille : plein écran, sans barre de navigation.
       GoRoute(
         path: AppRoutes.nowPlaying,
         parentNavigatorKey: _rootNavigatorKey,
@@ -39,37 +41,29 @@ GoRouter appRouter(Ref ref) {
               ),
         ),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) =>
-            AppShell(navigationShell: navigationShell),
-        branches: [
-          StatefulShellBranch(
+      GoRoute(
+        path: AppRoutes.settings,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      ShellRoute(
+        builder: (context, state, child) => AppShell(child: child),
+        routes: [
+          GoRoute(
+            path: AppRoutes.library,
+            builder: (context, state) => const LibraryScreen(),
             routes: [
               GoRoute(
-                path: AppRoutes.library,
-                builder: (context, state) => const LibraryScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'album/:${AppRoutes.albumParam}',
-                    builder: (context, state) => AlbumDetailScreen(
-                      albumId: _idParam(state, AppRoutes.albumParam),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'artist/:${AppRoutes.artistParam}',
-                    builder: (context, state) => ArtistDetailScreen(
-                      artistId: _idParam(state, AppRoutes.artistParam),
-                    ),
-                  ),
-                ],
+                path: 'album/:${AppRoutes.albumParam}',
+                builder: (context, state) => AlbumDetailScreen(
+                  albumId: _idParam(state, AppRoutes.albumParam),
+                ),
               ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
               GoRoute(
-                path: AppRoutes.settings,
-                builder: (context, state) => const SettingsScreen(),
+                path: 'artist/:${AppRoutes.artistParam}',
+                builder: (context, state) => ArtistDetailScreen(
+                  artistId: _idParam(state, AppRoutes.artistParam),
+                ),
               ),
             ],
           ),

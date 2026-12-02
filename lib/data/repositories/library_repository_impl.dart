@@ -4,7 +4,6 @@ import 'package:melodix/data/repositories/failure_guard.dart';
 import 'package:melodix/domain/entities/album.dart';
 import 'package:melodix/domain/entities/artist.dart';
 import 'package:melodix/domain/entities/audio_file.dart';
-import 'package:melodix/domain/entities/duplicate_group.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
@@ -59,10 +58,6 @@ final class LibraryRepositoryImpl implements LibraryRepository {
   @override
   Stream<LibrarySummary> watchSummary() =>
       guardFailureStream(_readError, _dao.watchSummary());
-
-  @override
-  Stream<List<DuplicateGroup>> watchDuplicates() =>
-      guardFailureStream(_readError, _dao.watchDuplicates());
 
   @override
   Future<Map<String, IndexedFile>> indexedFiles() =>

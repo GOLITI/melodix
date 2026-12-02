@@ -2,7 +2,6 @@
   "@@locale": "en",
   "appTitle": "Melodix",
   "navSettings": "Settings",
-  "settingsAppearanceSection": "Appearance",
   "settingsThemeLabel": "Theme",
   "themeSystem": "System",
   "themeLight": "Light",
@@ -32,13 +31,9 @@
   "scanFailed": "The library scan failed.",
   "scanLastAt": "Last scan: {date}",
   "scanNever": "Library not scanned yet",
-  "scanRefresh": "Refresh library",
   "scanFull": "Full scan",
   "scanFullHint": "Rereads every file and removes missing ones.",
   "unavailableCount": "{count, plural, =1{1 unavailable file} other{{count} unavailable files}}",
-  "duplicatesChip": "{count, plural, =1{1 possible duplicate} other{{count} possible duplicates}}",
-  "duplicatesTitle": "Possible duplicates",
-  "duplicatesBody": "These files share the same title, artist and duration. Nothing is deleted automatically.",
   "emptyLibraryTitle": "No music found",
   "emptyLibraryBody": "Copy audio files to your device (for example to the Music or Download folder), then pull down to refresh. Files shorter than {seconds} seconds are ignored.",
   "sortTooltip": "Sort",
@@ -93,5 +88,6 @@
   "trackActionPlayNext": "Play next",
   "trackActionAddToQueue": "Add to queue",
   "addedPlayNext": "“{title}” will play next.",
-  "addedToQueue": "“{title}” added to the queue."
+  "addedToQueue": "“{title}” added to the queue.",
+  "openMenu": "Open menu"
 }

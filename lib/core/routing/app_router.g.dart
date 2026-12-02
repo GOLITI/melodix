@@ -8,20 +8,29 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Routeur de l'application. L'ordre des branches suit celui des
-/// destinations de [AppShell].
+/// Routeur de l'application.
+///
+/// L'accueil (bibliothèque et ses détails) vit dans [AppShell] : tiroir et
+/// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+/// écran, avec un bouton de retour.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
 
-/// Routeur de l'application. L'ordre des branches suit celui des
-/// destinations de [AppShell].
+/// Routeur de l'application.
+///
+/// L'accueil (bibliothèque et ses détails) vit dans [AppShell] : tiroir et
+/// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+/// écran, avec un bouton de retour.
 
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
-  /// Routeur de l'application. L'ordre des branches suit celui des
-  /// destinations de [AppShell].
+  /// Routeur de l'application.
+  ///
+  /// L'accueil (bibliothèque et ses détails) vit dans [AppShell] : tiroir et
+  /// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+  /// écran, avec un bouton de retour.
   AppRouterProvider._()
     : super(
         from: null,
@@ -55,4 +64,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'619aa53f1edbbee9b3f99d45e6de204cc0219550';
+String _$appRouterHash() => r'990106360b39ea7d693dce984aa6692238c14be7';

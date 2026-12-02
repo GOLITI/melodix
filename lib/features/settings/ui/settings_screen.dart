@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
+import 'package:melodix/core/widgets/app_bar_button.dart';
 import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/features/settings/controllers/theme_controller.dart';
 import 'package:melodix/features/settings/ui/theme_selector.dart';
@@ -17,7 +18,10 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navSettings)),
+      appBar: AppBar(
+        leading: const AppBackButton(),
+        title: Text(l10n.navSettings),
+      ),
       body: AsyncValueView(
         value: ref.watch(themeControllerProvider),
         onRetry: () => ref.invalidate(themeControllerProvider),
@@ -26,13 +30,8 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             Semantics(
               header: true,
-              child: Text(
-                l10n.settingsAppearanceSection,
-                style: textTheme.titleSmall,
-              ),
+              child: Text(l10n.settingsThemeLabel, style: textTheme.titleSmall),
             ),
-            const SizedBox(height: 16),
-            Text(l10n.settingsThemeLabel, style: textTheme.bodyLarge),
             const SizedBox(height: 8),
             ThemeSelector(
               selected: preference,

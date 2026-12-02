@@ -8,10 +8,6 @@
   "@navSettings": {
     "description": "Destination de navigation vers les paramètres."
   },
-  "settingsAppearanceSection": "Apparence",
-  "@settingsAppearanceSection": {
-    "description": "Titre de la section apparence des paramètres."
-  },
   "settingsThemeLabel": "Thème",
   "@settingsThemeLabel": {
     "description": "Libellé du choix du thème."
@@ -174,10 +170,6 @@
   "@scanNever": {
     "description": "Aucun scan réalisé."
   },
-  "scanRefresh": "Actualiser la bibliothèque",
-  "@scanRefresh": {
-    "description": "Bouton de scan incrémental."
-  },
   "scanFull": "Analyse complète",
   "@scanFull": {
     "description": "Action de scan complet."
@@ -195,24 +187,6 @@
         "format": "decimalPattern"
       }
     }
-  },
-  "duplicatesChip": "{count, plural, =1{1 doublon possible} other{{count} doublons possibles}}",
-  "@duplicatesChip": {
-    "description": "Puce des doublons.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "duplicatesTitle": "Doublons possibles",
-  "@duplicatesTitle": {
-    "description": "Titre de la liste des doublons."
-  },
-  "duplicatesBody": "Ces fichiers ont le même titre, le même artiste et la même durée. Rien n'est supprimé automatiquement.",
-  "@duplicatesBody": {
-    "description": "Explication des doublons."
   },
   "emptyLibraryTitle": "Aucune musique trouvée",
   "@emptyLibraryTitle": {
@@ -470,5 +444,9 @@
         "type": "String"
       }
     }
+  },
+  "openMenu": "Ouvrir le menu",
+  "@openMenu": {
+    "description": "Bouton d'ouverture du tiroir de navigation."
   }
 }

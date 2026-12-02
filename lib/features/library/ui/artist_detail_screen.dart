@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/core/routing/app_routes.dart';
+import 'package:melodix/core/widgets/app_bar_button.dart';
 import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/core/widgets/state_message.dart';
 import 'package:melodix/domain/entities/album.dart';
@@ -36,7 +37,7 @@ class ArtistDetailScreen extends ConsumerWidget {
     final values = [artist, albums, tracks];
     if (values.any((value) => value.hasError)) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(leading: const AppBackButton()),
         body: ErrorStateView(
           onRetry: () => ref
             ..invalidate(artistDetailProvider(artistId))
@@ -47,14 +48,14 @@ class ArtistDetailScreen extends ConsumerWidget {
     }
     if (values.any((value) => !value.hasValue)) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(leading: const AppBackButton()),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
     final value = artist.requireValue;
     if (value == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(leading: const AppBackButton()),
         body: StateMessage(
           icon: Icons.person_outline,
           title: l10n.artistNotFound,
@@ -69,6 +70,7 @@ class ArtistDetailScreen extends ConsumerWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar.medium(
+            leading: const AppBackButton(),
             title: Text(LibraryFormat.artist(value.name, l10n)),
           ),
           SliverToBoxAdapter(child: _ArtistHeader(artist: value)),

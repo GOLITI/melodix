@@ -1,7 +1,6 @@
 import 'package:melodix/domain/entities/album.dart';
 import 'package:melodix/domain/entities/artist.dart';
 import 'package:melodix/domain/entities/audio_file.dart';
-import 'package:melodix/domain/entities/duplicate_group.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
@@ -34,8 +33,6 @@ abstract interface class LibraryRepository {
   Stream<List<Track>> watchArtistTracks(int artistId);
 
   Stream<LibrarySummary> watchSummary();
-
-  Stream<List<DuplicateGroup>> watchDuplicates();
 
   /// Fichiers déjà indexés, par chemin.
   Future<Map<String, IndexedFile>> indexedFiles();

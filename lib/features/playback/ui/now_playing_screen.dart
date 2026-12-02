@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/core/theme/app_theme.dart';
+import 'package:melodix/core/widgets/app_bar_button.dart';
 import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/core/widgets/state_message.dart';
 import 'package:melodix/domain/entities/playback.dart';
@@ -26,9 +27,9 @@ class NowPlayingScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
+        leading: AppBarButton(
+          icon: Icons.keyboard_arrow_down,
           tooltip: l10n.playerClose,
-          icon: const Icon(Icons.keyboard_arrow_down),
           onPressed: () => context.pop(),
         ),
         title: Text(l10n.nowPlayingTitle),
