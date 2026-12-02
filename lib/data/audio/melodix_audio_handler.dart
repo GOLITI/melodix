@@ -166,6 +166,59 @@ class MelodixAudioHandler extends BaseAudioHandler {
     await _loadCurrent(autoplay: true);
   });
 
+  // ------------------------------------------------------ Édition de la file
+  //
+  // Le morceau courant n'est jamais rechargé : la lecture continue sans
+  // interruption. L'état est publié avant l'enregistrement, pour un écran
+  // de file réactif.
+
+  /// Retire le morceau en position [index]. Le morceau courant ne peut pas
+  /// être retiré.
+  @override
+  Future<void> removeQueueItemAt(int index) => _serial(() async {
+    if (index < 0 ||
+        index >= _queue.tracks.length ||
+        index == _queue.currentIndex) {
+      return;
+    }
+    _queue.removeAt(index);
+    await _commitQueue();
+  });
+
+  /// Déplace le morceau en position [from] vers [to].
+  Future<void> moveQueueItem(int from, int to) => _serial(() async {
+    final length = _queue.tracks.length;
+    if (from == to || from < 0 || to < 0 || from >= length || to >= length) {
+      return;
+    }
+    _queue.move(from, to);
+    await _commitQueue();
+  });
+
+  /// Réinsère [track] en position [index] (annulation d'une suppression).
+  Future<void> insertQueueTrack(int index, Track track) => _serial(() async {
+    final wasEmpty = _queue.isEmpty;
+    _queue.insertAt(index.clamp(0, _queue.tracks.length), track);
+    if (wasEmpty) {
+      await _saveQueue();
+      await _loadCurrent(autoplay: false);
+      return;
+    }
+    await _commitQueue();
+  });
+
+  /// Retire les morceaux après le morceau courant.
+  Future<void> clearUpcoming() => _serial(() async {
+    _queue.clearUpcoming();
+    await _commitQueue();
+  });
+
+  Future<void> _commitQueue() async {
+    _publish();
+    await _saveQueue();
+    await _saveState();
+  }
+
   Future<void> setShuffle(bool enabled) => _serial(() async {
     _queue.setShuffle(enabled);
     await _saveQueue();
@@ -365,6 +418,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
     final next = PlaybackInfo(
       status: status ?? _info.status,
       queue: queueChanged ? tracks : _info.queue,
+      entryIds: _queue.entryIds,
       currentIndex: _queue.currentIndex,
       duration: duration ?? _info.duration,
       shuffle: _queue.shuffle,

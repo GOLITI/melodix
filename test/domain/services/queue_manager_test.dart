@@ -238,6 +238,68 @@ void main() {
     });
   });
 
+  group('édition de la file (F5)', () {
+    setUp(() => queue.replace(tracks, startIndex: 1));
+
+    test('identifiants d’entrée stables, distincts pour un doublon', () {
+      final before = queue.entryIds;
+      queue
+        ..addToEnd([tracks.first])
+        ..move(4, 2);
+
+      expect(queue.entryIds.toSet(), hasLength(6));
+      expect(queue.entryIds.toSet().containsAll(before), isTrue);
+    });
+
+    test('insertion à une position : le morceau courant ne change pas', () {
+      final removed = queue.tracks[3];
+      queue
+        ..removeAt(3)
+        ..insertAt(3, removed);
+
+      expect(ids(), [1, 2, 3, 4, 5]);
+      expect(queue.current!.id, 2);
+
+      queue.insertAt(0, tracks.last);
+      expect(ids(), [5, 1, 2, 3, 4, 5]);
+      expect(queue.current!.id, 2);
+      expect(queue.currentIndex, 2);
+      expect(() => queue.insertAt(99, tracks.first), throwsRangeError);
+    });
+
+    test('insertion en aléatoire : l’ordre d’origine garde le morceau', () {
+      queue
+        ..setShuffle(true)
+        ..insertAt(1, tracks.first)
+        ..setShuffle(false);
+
+      expect(ids(), hasLength(6));
+      expect(queue.current!.id, 2);
+    });
+
+    test('insertion dans une file vide : elle devient la file', () {
+      queue
+        ..clear()
+        ..insertAt(0, tracks.first);
+
+      expect(ids(), [1]);
+      expect(queue.current!.id, 1);
+    });
+
+    test('vider la suite : le morceau courant et l’historique restent', () {
+      queue.clearUpcoming();
+
+      expect(ids(), [1, 2]);
+      expect(queue.current!.id, 2);
+      expect(queue.next(), isFalse);
+
+      queue
+        ..clear()
+        ..clearUpcoming();
+      expect(queue.isEmpty, isTrue);
+    });
+  });
+
   group('suppression', () {
     setUp(() => queue.replace(tracks, startIndex: 2));
 
@@ -406,5 +468,27 @@ void main() {
       info.copyWith(shuffle: true, repeatMode: PlaybackRepeat.one).repeatMode,
       PlaybackRepeat.one,
     );
+  });
+
+  group('durée restante', () {
+    test('fin du morceau courant puis morceaux à suivre', () {
+      final info = PlaybackInfo(
+        queue: tracks.take(3).toList(),
+        currentIndex: 1,
+        duration: const Duration(minutes: 3),
+      );
+
+      expect(info.upcoming.map((track) => track.id), [3]);
+      expect(
+        info.remaining(const Duration(minutes: 1)),
+        const Duration(minutes: 5, seconds: 7),
+      );
+      expect(
+        info.remaining(const Duration(minutes: 9)),
+        const Duration(minutes: 3, seconds: 7),
+      );
+      expect(PlaybackInfo.empty.remaining(Duration.zero), Duration.zero);
+      expect(PlaybackInfo.empty.upcoming, isEmpty);
+    });
   });
 }

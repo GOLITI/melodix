@@ -73,6 +73,7 @@ void main() {
     await go(tester, AppRoutes.recentlyAdded);
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
+    await go(tester, AppRoutes.queue);
   });
 
   testWidgets('barre de sélection', (tester) async {

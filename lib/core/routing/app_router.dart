@@ -10,6 +10,7 @@ import 'package:melodix/features/playback/ui/now_playing_screen.dart';
 import 'package:melodix/features/playlists/ui/playlist_detail_screen.dart';
 import 'package:melodix/features/playlists/ui/playlists_screen.dart';
 import 'package:melodix/features/playlists/ui/recently_added_screen.dart';
+import 'package:melodix/features/queue/ui/queue_screen.dart';
 import 'package:melodix/features/settings/ui/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -18,7 +19,7 @@ part 'app_router.g.dart';
 /// Routeur de l'application.
 ///
 /// L'accueil (bibliothèque, favoris, playlists et détails) vit dans [AppShell] : tiroir et
-/// mini lecteur. Paramètres et Now Playing s'ouvrent par-dessus, en plein
+/// mini lecteur. Paramètres, Now Playing et la file s'ouvrent par-dessus, en plein
 /// écran, avec un bouton de retour.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
@@ -44,6 +45,11 @@ GoRouter appRouter(Ref ref) {
                 child: child,
               ),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.queue,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const QueueScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,

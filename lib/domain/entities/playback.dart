@@ -27,6 +27,7 @@ final class PlaybackInfo {
   const PlaybackInfo({
     this.status = PlaybackStatus.idle,
     this.queue = const [],
+    this.entryIds = const [],
     this.currentIndex,
     this.duration,
     this.shuffle = false,
@@ -39,6 +40,9 @@ final class PlaybackInfo {
 
   /// File dans l'ordre de lecture.
   final List<Track> queue;
+
+  /// Identifiant stable de chaque entrée de [queue] (même longueur).
+  final List<int> entryIds;
   final int? currentIndex;
 
   /// Durée du morceau courant, connue une fois le fichier chargé.
@@ -53,6 +57,28 @@ final class PlaybackInfo {
 
   bool get isPlaying => status == PlaybackStatus.playing;
 
+  /// Morceaux après le morceau courant.
+  List<Track> get upcoming {
+    final index = currentIndex;
+    return index == null || index >= queue.length
+        ? const []
+        : queue.sublist(index + 1);
+  }
+
+  /// Durée restante de la file : fin du morceau courant (à [position]) puis
+  /// les morceaux à suivre.
+  Duration remaining(Duration position) {
+    final track = currentTrack;
+    if (track == null) {
+      return Duration.zero;
+    }
+    final left = (duration ?? track.duration) - position;
+    return upcoming.fold(
+      left.isNegative ? Duration.zero : left,
+      (sum, next) => sum + next.duration,
+    );
+  }
+
   PlaybackInfo copyWith({
     PlaybackStatus? status,
     Duration? duration,
@@ -61,6 +87,7 @@ final class PlaybackInfo {
   }) => PlaybackInfo(
     status: status ?? this.status,
     queue: queue,
+    entryIds: entryIds,
     currentIndex: currentIndex,
     duration: duration ?? this.duration,
     shuffle: shuffle ?? this.shuffle,
@@ -75,6 +102,7 @@ final class PlaybackInfo {
       other.duration == duration &&
       other.shuffle == shuffle &&
       other.repeatMode == repeatMode &&
+      _sameIds(other.entryIds, entryIds) &&
       _sameTracks(other.queue, queue);
 
   @override
@@ -85,7 +113,23 @@ final class PlaybackInfo {
     shuffle,
     repeatMode,
     Object.hashAll(queue.map((track) => track.id)),
+    Object.hashAll(entryIds),
   );
+
+  static bool _sameIds(List<int> a, List<int> b) {
+    if (identical(a, b)) {
+      return true;
+    }
+    if (a.length != b.length) {
+      return false;
+    }
+    for (var index = 0; index < a.length; index++) {
+      if (a[index] != b[index]) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   static bool _sameTracks(List<Track> a, List<Track> b) {
     if (identical(a, b)) {

@@ -32,6 +32,10 @@ final class QueueManager {
   /// change, même si le même morceau figure deux fois dans la file.
   int? get currentEntryId => _currentEntry?.id;
 
+  /// Identifiant stable de chaque entrée, dans l'ordre de lecture (clé
+  /// d'affichage : un même morceau peut figurer plusieurs fois).
+  List<int> get entryIds => [for (final entry in _playOrder) entry.id];
+
   bool get isEmpty => _playOrder.isEmpty;
 
   bool get shuffle => _shuffle;
@@ -230,6 +234,40 @@ final class QueueManager {
     } else if (current >= _playOrder.length) {
       _currentIndex = 0;
     }
+  }
+
+  /// Insère [track] à la position [index] de l'ordre de lecture (annulation
+  /// d'une suppression) ; le morceau courant ne change pas.
+  void insertAt(int index, Track track) {
+    if (_playOrder.isEmpty) {
+      replace([track]);
+      return;
+    }
+    RangeError.checkValueInInterval(index, 0, _playOrder.length, 'index');
+    final current = _currentEntry;
+    final entry = _Entry(_nextEntryId++, track);
+    _playOrder.insert(index, entry);
+    if (_shuffle) {
+      _original.add(entry);
+    } else {
+      _original = List.of(_playOrder);
+    }
+    _currentIndex = current == null ? null : _playOrder.indexOf(current);
+  }
+
+  /// Retire les morceaux après le morceau courant (« Vider la suite ») ; le
+  /// morceau courant continue.
+  void clearUpcoming() {
+    final current = _currentIndex;
+    if (current == null) {
+      return;
+    }
+    final removed = _playOrder.sublist(current + 1).toSet();
+    _playOrder = _playOrder.sublist(0, current + 1);
+    _original = [
+      for (final entry in _original)
+        if (!removed.contains(entry)) entry,
+    ];
   }
 
   /// Déplace un morceau de [from] à [to] dans l'ordre de lecture ; le

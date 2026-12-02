@@ -35,6 +35,16 @@ class NowPlayingScreen extends ConsumerWidget {
         ),
         title: Text(l10n.nowPlayingTitle),
         centerTitle: true,
+        actions: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: AppBarButton(
+              icon: Icons.queue_music,
+              tooltip: l10n.queueTitle,
+              onPressed: () => unawaited(context.push(AppRoutes.queue)),
+            ),
+          ),
+        ],
       ),
       body: AsyncValueView(
         value: ref.watch(playerControllerProvider),

@@ -87,6 +87,9 @@ final class FakeAudioPlayer implements AudioPlayerPort {
 final class FakePlaybackSessionRepository implements PlaybackSessionRepository {
   PlaybackSession? stored;
   List<Track> savedTracks = const [];
+
+  /// Nombre d'enregistrements de la file.
+  int saveQueueCalls = 0;
   List<int> savedPositions = const [];
   int? savedIndex;
   Duration savedPosition = Duration.zero;
@@ -112,6 +115,7 @@ final class FakePlaybackSessionRepository implements PlaybackSessionRepository {
     if (failure != null) {
       throw failure;
     }
+    saveQueueCalls++;
     savedTracks = tracks;
     savedPositions = originalPositions;
   }

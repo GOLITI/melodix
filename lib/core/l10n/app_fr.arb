@@ -681,5 +681,130 @@
   "reorderHandle": "Déplacer",
   "@reorderHandle": {
     "description": "Poignée de réorganisation."
+  },
+  "queueTitle": "File d'attente",
+  "@queueTitle": {
+    "description": "Titre de l'écran de file et bouton d'accès."
+  },
+  "queueNowPlaying": "En cours",
+  "@queueNowPlaying": {
+    "description": "Section du morceau courant."
+  },
+  "queueUpNext": "À suivre",
+  "@queueUpNext": {
+    "description": "Section des morceaux suivants."
+  },
+  "queueRemaining": "{count, plural, =0{Aucun titre restant} =1{1 titre restant} other{{count} titres restants}} • {duration}",
+  "@queueRemaining": {
+    "description": "Morceaux à suivre et durée restante.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "queuePlayingLabel": "Lecture",
+  "@queuePlayingLabel": {
+    "description": "Libellé du morceau en cours."
+  },
+  "queueCurrentSubtitle": "En cours • {artist}",
+  "@queueCurrentSubtitle": {
+    "description": "Sous-titre du morceau en cours.",
+    "placeholders": {
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "queueEmpty": "File d'attente vide",
+  "@queueEmpty": {
+    "description": "File sans morceau."
+  },
+  "queueEmptyBody": "Lancez un morceau, un album ou une playlist pour la remplir.",
+  "@queueEmptyBody": {
+    "description": "Explication de la file vide."
+  },
+  "queueUpNextEmpty": "Rien à suivre",
+  "@queueUpNextEmpty": {
+    "description": "Aucun morceau après le courant."
+  },
+  "queueUpNextEmptyBody": "Ajoutez des morceaux avec « Lire ensuite » ou « Ajouter à la fin ».",
+  "@queueUpNextEmptyBody": {
+    "description": "Explication de la suite vide."
+  },
+  "queueRemove": "Retirer de la file",
+  "@queueRemove": {
+    "description": "Bouton de retrait."
+  },
+  "queueRemoved": "« {title} » retiré de la file.",
+  "@queueRemoved": {
+    "description": "Confirmation de retrait.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Annuler",
+  "@undo": {
+    "description": "Annule la dernière action."
+  },
+  "queueClear": "Vider la suite",
+  "@queueClear": {
+    "description": "Retire les morceaux à suivre."
+  },
+  "queueClearTitle": "Vider la suite ?",
+  "@queueClearTitle": {
+    "description": "Titre de la confirmation."
+  },
+  "queueClearBody": "Les morceaux à suivre seront retirés. Le morceau en cours continue.",
+  "@queueClearBody": {
+    "description": "Explication du vidage."
+  },
+  "queueClearConfirm": "Vider",
+  "@queueClearConfirm": {
+    "description": "Confirme le vidage."
+  },
+  "queueSaveAsPlaylist": "Enregistrer comme playlist",
+  "@queueSaveAsPlaylist": {
+    "description": "Enregistre la file."
+  },
+  "queueSaved": "File enregistrée dans « {name} ».",
+  "@queueSaved": {
+    "description": "Confirmation d'enregistrement.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueOptions": "Options de la file",
+  "@queueOptions": {
+    "description": "Menu de la file."
+  },
+  "collectionPlayNext": "{count, plural, =1{1 morceau sera lu ensuite.} other{{count} morceaux seront lus ensuite.}}",
+  "@collectionPlayNext": {
+    "description": "Confirmation de « Lire ensuite » pour une collection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionAddedToQueue": "{count, plural, =1{1 morceau ajouté à la file.} other{{count} morceaux ajoutés à la file.}}",
+  "@collectionAddedToQueue": {
+    "description": "Confirmation d'ajout à la file pour une collection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionQueueOptions": "Options de file",
+  "@collectionQueueOptions": {
+    "description": "Menu « Lire ensuite / Ajouter à la fin » d'un album ou d'un artiste."
   }
 }

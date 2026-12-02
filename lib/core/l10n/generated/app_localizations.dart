@@ -901,6 +901,144 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Déplacer'**
   String get reorderHandle;
+
+  /// Titre de l'écran de file et bouton d'accès.
+  ///
+  /// In fr, this message translates to:
+  /// **'File d\'attente'**
+  String get queueTitle;
+
+  /// Section du morceau courant.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get queueNowPlaying;
+
+  /// Section des morceaux suivants.
+  ///
+  /// In fr, this message translates to:
+  /// **'À suivre'**
+  String get queueUpNext;
+
+  /// Morceaux à suivre et durée restante.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun titre restant} =1{1 titre restant} other{{count} titres restants}} • {duration}'**
+  String queueRemaining(int count, String duration);
+
+  /// Libellé du morceau en cours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get queuePlayingLabel;
+
+  /// Sous-titre du morceau en cours.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours • {artist}'**
+  String queueCurrentSubtitle(String artist);
+
+  /// File sans morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'File d\'attente vide'**
+  String get queueEmpty;
+
+  /// Explication de la file vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancez un morceau, un album ou une playlist pour la remplir.'**
+  String get queueEmptyBody;
+
+  /// Aucun morceau après le courant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à suivre'**
+  String get queueUpNextEmpty;
+
+  /// Explication de la suite vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez des morceaux avec « Lire ensuite » ou « Ajouter à la fin ».'**
+  String get queueUpNextEmptyBody;
+
+  /// Bouton de retrait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la file'**
+  String get queueRemove;
+
+  /// Confirmation de retrait.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » retiré de la file.'**
+  String queueRemoved(String title);
+
+  /// Annule la dernière action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get undo;
+
+  /// Retire les morceaux à suivre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vider la suite'**
+  String get queueClear;
+
+  /// Titre de la confirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vider la suite ?'**
+  String get queueClearTitle;
+
+  /// Explication du vidage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les morceaux à suivre seront retirés. Le morceau en cours continue.'**
+  String get queueClearBody;
+
+  /// Confirme le vidage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vider'**
+  String get queueClearConfirm;
+
+  /// Enregistre la file.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer comme playlist'**
+  String get queueSaveAsPlaylist;
+
+  /// Confirmation d'enregistrement.
+  ///
+  /// In fr, this message translates to:
+  /// **'File enregistrée dans « {name} ».'**
+  String queueSaved(String name);
+
+  /// Menu de la file.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de la file'**
+  String get queueOptions;
+
+  /// Confirmation de « Lire ensuite » pour une collection.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau sera lu ensuite.} other{{count} morceaux seront lus ensuite.}}'**
+  String collectionPlayNext(int count);
+
+  /// Confirmation d'ajout à la file pour une collection.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau ajouté à la file.} other{{count} morceaux ajoutés à la file.}}'**
+  String collectionAddedToQueue(int count);
+
+  /// Menu « Lire ensuite / Ajouter à la fin » d'un album ou d'un artiste.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de file'**
+  String get collectionQueueOptions;
 }
 
 class _AppLocalizationsDelegate

@@ -542,4 +542,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reorderHandle => 'Move';
+
+  @override
+  String get queueTitle => 'Queue';
+
+  @override
+  String get queueNowPlaying => 'Now playing';
+
+  @override
+  String get queueUpNext => 'Up next';
+
+  @override
+  String queueRemaining(int count, String duration) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks left',
+      one: '1 track left',
+      zero: 'No tracks left',
+    );
+    return '$_temp0 • $duration';
+  }
+
+  @override
+  String get queuePlayingLabel => 'Playing';
+
+  @override
+  String queueCurrentSubtitle(String artist) {
+    return 'Now playing • $artist';
+  }
+
+  @override
+  String get queueEmpty => 'Queue is empty';
+
+  @override
+  String get queueEmptyBody =>
+      'Play a track, an album or a playlist to fill it.';
+
+  @override
+  String get queueUpNextEmpty => 'Nothing up next';
+
+  @override
+  String get queueUpNextEmptyBody =>
+      'Add tracks with “Play next” or “Add to queue”.';
+
+  @override
+  String get queueRemove => 'Remove from queue';
+
+  @override
+  String queueRemoved(String title) {
+    return '“$title” removed from the queue.';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get queueClear => 'Clear up next';
+
+  @override
+  String get queueClearTitle => 'Clear up next?';
+
+  @override
+  String get queueClearBody =>
+      'Upcoming tracks will be removed. The current track keeps playing.';
+
+  @override
+  String get queueClearConfirm => 'Clear';
+
+  @override
+  String get queueSaveAsPlaylist => 'Save as playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'Queue saved to “$name”.';
+  }
+
+  @override
+  String get queueOptions => 'Queue options';
+
+  @override
+  String collectionPlayNext(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks will play next.',
+      one: '1 track will play next.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionAddedToQueue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks added to the queue.',
+      one: '1 track added to the queue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionQueueOptions => 'Queue options';
 }

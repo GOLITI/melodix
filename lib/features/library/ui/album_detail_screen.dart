@@ -19,6 +19,7 @@ import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/track_tile.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
+import 'package:melodix/features/queue/ui/collection_queue_menu.dart';
 
 /// Détail d'un album : grande pochette, informations, pistes groupées par
 /// disque. Le titre n'apparaît dans la barre qu'une fois la pochette
@@ -93,6 +94,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
         slivers: [
           SliverAppBar(
             leading: const AppBackButton(),
+            actions: [CollectionQueueMenu(tracks: tracks.requireValue)],
             pinned: true,
             expandedHeight: _expandedHeight,
             title: ValueListenableBuilder(

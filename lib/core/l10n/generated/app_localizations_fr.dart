@@ -546,4 +546,107 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reorderHandle => 'Déplacer';
+
+  @override
+  String get queueTitle => 'File d\'attente';
+
+  @override
+  String get queueNowPlaying => 'En cours';
+
+  @override
+  String get queueUpNext => 'À suivre';
+
+  @override
+  String queueRemaining(int count, String duration) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres restants',
+      one: '1 titre restant',
+      zero: 'Aucun titre restant',
+    );
+    return '$_temp0 • $duration';
+  }
+
+  @override
+  String get queuePlayingLabel => 'Lecture';
+
+  @override
+  String queueCurrentSubtitle(String artist) {
+    return 'En cours • $artist';
+  }
+
+  @override
+  String get queueEmpty => 'File d\'attente vide';
+
+  @override
+  String get queueEmptyBody =>
+      'Lancez un morceau, un album ou une playlist pour la remplir.';
+
+  @override
+  String get queueUpNextEmpty => 'Rien à suivre';
+
+  @override
+  String get queueUpNextEmptyBody =>
+      'Ajoutez des morceaux avec « Lire ensuite » ou « Ajouter à la fin ».';
+
+  @override
+  String get queueRemove => 'Retirer de la file';
+
+  @override
+  String queueRemoved(String title) {
+    return '« $title » retiré de la file.';
+  }
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get queueClear => 'Vider la suite';
+
+  @override
+  String get queueClearTitle => 'Vider la suite ?';
+
+  @override
+  String get queueClearBody =>
+      'Les morceaux à suivre seront retirés. Le morceau en cours continue.';
+
+  @override
+  String get queueClearConfirm => 'Vider';
+
+  @override
+  String get queueSaveAsPlaylist => 'Enregistrer comme playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'File enregistrée dans « $name ».';
+  }
+
+  @override
+  String get queueOptions => 'Options de la file';
+
+  @override
+  String collectionPlayNext(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux seront lus ensuite.',
+      one: '1 morceau sera lu ensuite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionAddedToQueue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux ajoutés à la file.',
+      one: '1 morceau ajouté à la file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionQueueOptions => 'Options de file';
 }

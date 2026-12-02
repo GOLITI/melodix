@@ -46,11 +46,35 @@ class PlayerController extends _$PlayerController {
     await (await _handler).setRepeat(mode.next);
   }
 
-  Future<void> playNext(Track track) async =>
-      (await _handler).playNext([track]);
+  Future<void> playNext(Track track) => playNextAll([track]);
 
-  Future<void> addToEnd(Track track) async =>
-      (await _handler).addToEnd([track]);
+  Future<void> addToEnd(Track track) => addAllToEnd([track]);
+
+  /// Insère [tracks] après le morceau courant (album, artiste, playlist).
+  Future<void> playNextAll(List<Track> tracks) async =>
+      (await _handler).playNext(tracks);
+
+  /// Ajoute [tracks] à la fin de la file.
+  Future<void> addAllToEnd(List<Track> tracks) async =>
+      (await _handler).addToEnd(tracks);
+
+  /// Saute au morceau en position [index] de la file.
+  Future<void> skipTo(int index) async =>
+      (await _handler).skipToQueueItem(index);
+
+  /// Retire le morceau en position [index] (jamais le morceau courant).
+  Future<void> removeAt(int index) async =>
+      (await _handler).removeQueueItemAt(index);
+
+  Future<void> move(int from, int to) async =>
+      (await _handler).moveQueueItem(from, to);
+
+  /// Réinsère [track] en position [index] (annulation d'une suppression).
+  Future<void> insertAt(int index, Track track) async =>
+      (await _handler).insertQueueTrack(index, track);
+
+  /// Vide la suite ; le morceau courant continue.
+  Future<void> clearUpcoming() async => (await _handler).clearUpcoming();
 }
 
 /// Position du morceau courant (diffusée à part : elle change en continu).

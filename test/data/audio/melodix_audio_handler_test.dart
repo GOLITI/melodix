@@ -179,6 +179,43 @@ void main() {
     expect(player.loaded, ['/m/9.mp3']);
   });
 
+  test('édition de la file sans recharger le morceau courant', () async {
+    await handler.playTracks(tracks, startIndex: 1);
+    final saves = session.saveQueueCalls;
+
+    await handler.moveQueueItem(3, 2);
+    expect(handler.info.queue.map((track) => track.id), [1, 2, 4, 3]);
+
+    await handler.removeQueueItemAt(3);
+    expect(handler.info.queue.map((track) => track.id), [1, 2, 4]);
+
+    await handler.insertQueueTrack(3, tracks[2]);
+    expect(handler.info.queue.map((track) => track.id), [1, 2, 4, 3]);
+    expect(handler.info.entryIds.toSet(), hasLength(4));
+
+    // Le morceau courant ne peut pas être retiré ; index invalides ignorés.
+    await handler.removeQueueItemAt(1);
+    await handler.removeQueueItemAt(9);
+    await handler.moveQueueItem(0, 9);
+    expect(handler.info.queue, hasLength(4));
+
+    await handler.clearUpcoming();
+    expect(handler.info.queue.map((track) => track.id), [1, 2]);
+
+    expect(currentId(), 2);
+    expect(handler.info.status, PlaybackStatus.playing);
+    expect(player.loaded, ['/m/2.mp3']);
+    expect(session.saveQueueCalls, greaterThan(saves));
+    expect(session.savedTracks.map((track) => track.id), [1, 2]);
+  });
+
+  test('réinsertion dans une file vide : chargée en pause', () async {
+    await handler.insertQueueTrack(0, tracks.first);
+
+    expect(currentId(), 1);
+    expect(handler.info.status, PlaybackStatus.paused);
+  });
+
   test('déplacement dans le morceau et arrêt', () async {
     await handler.playTracks(tracks);
 

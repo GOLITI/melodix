@@ -19,6 +19,7 @@ import 'package:melodix/features/library/ui/widgets/artist_avatar.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/track_tile.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
+import 'package:melodix/features/queue/ui/collection_queue_menu.dart';
 
 /// Détail d'un artiste : carrousel de ses albums puis tous ses morceaux.
 class ArtistDetailScreen extends ConsumerWidget {
@@ -72,6 +73,7 @@ class ArtistDetailScreen extends ConsumerWidget {
           SliverAppBar.medium(
             leading: const AppBackButton(),
             title: Text(LibraryFormat.artist(value.name, l10n)),
+            actions: [CollectionQueueMenu(tracks: trackList)],
           ),
           SliverToBoxAdapter(child: _ArtistHeader(artist: value)),
           SliverToBoxAdapter(child: _Section(title: l10n.libraryTabAlbums)),

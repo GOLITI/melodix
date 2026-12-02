@@ -3,6 +3,7 @@ abstract final class AppRoutes {
   static const String library = '/library';
   static const String settings = '/settings';
   static const String nowPlaying = '/now-playing';
+  static const String queue = '/queue';
   static const String favorites = '$library/favorites';
   static const String playlists = '$library/playlists';
   static const String recentlyAdded = '$playlists/recent';
