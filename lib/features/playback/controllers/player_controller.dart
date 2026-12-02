@@ -63,6 +63,11 @@ Stream<Track> skippedTrack(Ref ref) async* {
   yield* handler.skippedTracks;
 }
 
+/// Vrai pendant la lecture (anime l'indicateur du morceau courant).
+@riverpod
+bool isPlaying(Ref ref) =>
+    ref.watch(playerControllerProvider).value?.isPlaying ?? false;
+
 /// Identifiant du morceau en cours, pour le mettre en évidence dans les
 /// listes. Riverpod ne notifie les listes que si cet identifiant change.
 @riverpod

@@ -52,6 +52,7 @@ final class ScanReport {
     required this.markedUnavailable,
     required this.removed,
     required this.skippedTooShort,
+    required this.skippedDuplicates,
     required this.failed,
     required this.elapsed,
   });
@@ -62,6 +63,10 @@ final class ScanReport {
   final int markedUnavailable;
   final int removed;
   final int skippedTooShort;
+
+  /// Doublons logiques ignorés (même titre, artiste et durée qu'un morceau
+  /// déjà indexé). Les fichiers restent sur l'appareil.
+  final int skippedDuplicates;
 
   /// Fichiers illisibles ou au format non reconnu.
   final int failed;

@@ -64,6 +64,7 @@ class ArtistDetailScreen extends ConsumerWidget {
     final trackList = tracks.requireValue;
     final origin = TrackActionOrigin(artistId: artistId);
     final currentId = ref.watch(currentTrackIdProvider);
+    final playing = ref.watch(isPlayingProvider);
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -85,6 +86,7 @@ class ArtistDetailScreen extends ConsumerWidget {
                 key: ValueKey(track.id),
                 track: track,
                 isCurrent: track.id == currentId,
+                isPlaying: playing,
                 onTap: () => unawaited(
                   ref
                       .read(playerControllerProvider.notifier)

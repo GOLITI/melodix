@@ -17,6 +17,7 @@ class MelodixApp extends ConsumerWidget {
         ref.watch(themeControllerProvider).value ?? ThemePreference.system;
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: preference.themeMode,

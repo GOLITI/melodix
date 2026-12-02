@@ -13,6 +13,7 @@ import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/library_summary.dart';
 import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/entities/track_metadata.dart';
+import 'package:melodix/domain/services/duplicate_key.dart';
 import 'package:melodix/domain/services/text_normalizer.dart';
 
 part 'library_dao.g.dart';
@@ -340,6 +341,34 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
           isAvailable: row.read(tracks.isAvailable)!,
         ),
     };
+  }
+
+  Future<Map<String, List<String>>> logicalKeys() async {
+    final query =
+        selectOnly(tracks).join([
+            innerJoin(
+              artists,
+              artists.id.equalsExp(tracks.artistId),
+              useColumns: false,
+            ),
+          ])
+          ..addColumns([
+            tracks.titleNormalized,
+            artists.nameNormalized,
+            tracks.durationMs,
+            tracks.filePath,
+          ])
+          ..where(tracks.isHidden.equals(false));
+    final groups = <String, List<String>>{};
+    for (final row in await query.get()) {
+      final key = logicalTrackKey(
+        title: row.read(tracks.titleNormalized)!,
+        artist: row.read(artists.nameNormalized)!,
+        duration: Duration(milliseconds: row.read(tracks.durationMs)!),
+      );
+      (groups[key] ??= []).add(row.read(tracks.filePath)!);
+    }
+    return groups;
   }
 
   /// Crée ou met à jour les morceaux (clé : chemin) dans une transaction.

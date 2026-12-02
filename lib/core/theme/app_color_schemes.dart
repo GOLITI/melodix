@@ -67,8 +67,10 @@ abstract final class AppColorSchemes {
     onPrimaryFixedVariant: Color(0xFF4D3D76),
     secondary: Color(0xFFFFB954),
     onSecondary: Color(0xFF452B00),
-    secondaryContainer: Color(0xFFC3841B),
-    onSecondaryContainer: Color(0xFF3C2500),
+    // Ambre unique dans toute l'application (celui du lecteur Stitch) :
+    // navigation, carte de scan, sélecteurs, puces.
+    secondaryContainer: Color(0xFFFFB954),
+    onSecondaryContainer: Color(0xFF452B00),
     secondaryFixed: Color(0xFFFFDDB4),
     secondaryFixedDim: Color(0xFFFFB954),
     onSecondaryFixed: Color(0xFF291800),

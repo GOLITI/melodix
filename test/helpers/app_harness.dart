@@ -70,8 +70,15 @@ Future<void> pumpMelodixApp(
   bool settle = true,
   double logicalWidth = 412,
 }) async {
-  tester.platformDispatcher.localesTestValue = const [Locale('fr', 'FR')];
+  tester.platformDispatcher
+    ..localesTestValue = const [Locale('fr', 'FR')]
+    // Animations en boucle (indicateur de lecture) figées : sinon
+    // pumpAndSettle ne se termine jamais.
+    ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+      disableAnimations: true,
+    );
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   // Écran de téléphone (412 × 915 points logiques par défaut).
   tester.view
     ..physicalSize = Size(logicalWidth * 3, 2745)

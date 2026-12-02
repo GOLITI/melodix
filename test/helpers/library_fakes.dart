@@ -306,6 +306,9 @@ final class FakeLibraryRepository implements LibraryRepository {
   Future<Map<String, IndexedFile>> indexedFiles() async => {};
 
   @override
+  Future<Map<String, List<String>>> logicalKeys() async => {};
+
+  @override
   Future<void> saveTracks(List<TrackMetadata> tracks) async =>
       saved.addAll(tracks);
 

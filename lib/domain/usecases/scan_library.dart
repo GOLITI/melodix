@@ -6,6 +6,7 @@ import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:melodix/domain/repositories/settings_repository.dart';
 import 'package:melodix/domain/services/artwork_cache.dart';
 import 'package:melodix/domain/services/audio_scanner_service.dart';
+import 'package:melodix/domain/services/duplicate_key.dart';
 import 'package:melodix/domain/services/metadata_extractor.dart';
 
 /// Scanne les fichiers audio de l'appareil et met la bibliothèque à jour.
@@ -14,6 +15,11 @@ import 'package:melodix/domain/services/metadata_extractor.dart';
 /// fichiers à lire est recalculée à chaque scan (comparaison chemin, taille
 /// et date de modification) : un scan interrompu reprend donc là où il
 /// s'était arrêté, sans doublon ni donnée partielle.
+///
+/// Doublons logiques (même titre, artiste et durée) : un seul fichier est
+/// indexé, le premier indexé ou, à défaut, le premier par ordre de chemin.
+/// Les autres sont ignorés, jamais supprimés de l'appareil ; si le fichier
+/// conservé disparaît, un autre prend sa place au scan suivant.
 final class ScanLibrary {
   const ScanLibrary({
     required this._library,
@@ -47,6 +53,7 @@ final class ScanLibrary {
     final minDuration = await _minDuration();
     final files = await _scanner.listAudioFiles();
     final indexed = await _library.indexedFiles();
+    final indexedKeys = await _library.logicalKeys();
 
     final presentPaths = <String>{};
     final toRead = <AudioFileStamp>[];
@@ -62,11 +69,25 @@ final class ScanLibrary {
         toRead.add(file);
       }
     }
+    toRead.sort((a, b) => a.path.compareTo(b.path));
+
+    // Fichier conservé pour chaque clé de doublon ; les autres versions
+    // déjà indexées et toujours présentes seront retirées de la base.
+    final owners = <String, String>{};
+    final duplicatePaths = <String>{};
+    for (final MapEntry(key: key, value: paths) in indexedKeys.entries) {
+      final present = paths.where(presentPaths.contains).toList()..sort();
+      if (present.isNotEmpty) {
+        owners[key] = present.first;
+        duplicatePaths.addAll(present.skip(1));
+      }
+    }
 
     var added = 0;
     var updated = 0;
     var removed = 0;
     var skippedTooShort = 0;
+    var skippedDuplicates = 0;
     var failed = 0;
     yield ScanRunning(ScanPhase.reading, total: toRead.length);
 
@@ -85,6 +106,12 @@ final class ScanLibrary {
             skippedTooShort++;
             if (indexed.containsKey(metadata.filePath)) {
               tooShortIndexed.add(metadata.filePath);
+            }
+          case ExtractionSucceeded(:final metadata)
+              when _isDuplicate(metadata, owners):
+            skippedDuplicates++;
+            if (indexed.containsKey(metadata.filePath)) {
+              duplicatePaths.add(metadata.filePath);
             }
           case ExtractionSucceeded(:final metadata):
             toSave.add(metadata);
@@ -110,6 +137,9 @@ final class ScanLibrary {
     }
 
     yield const ScanRunning(ScanPhase.finishing);
+    if (duplicatePaths.isNotEmpty) {
+      removed += await _library.deleteTracks(duplicatePaths);
+    }
     final missing = indexed.entries
         .where((entry) => !presentPaths.contains(entry.key))
         .toList();
@@ -143,10 +173,23 @@ final class ScanLibrary {
         markedUnavailable: newlyMissing.length,
         removed: removed,
         skippedTooShort: skippedTooShort,
+        skippedDuplicates: skippedDuplicates,
         failed: failed,
         elapsed: stopwatch.elapsed,
       ),
     );
+  }
+
+  /// Vrai si un autre fichier porte déjà la clé de doublon de [metadata] ;
+  /// sinon [metadata] devient le fichier conservé pour cette clé.
+  static bool _isDuplicate(TrackMetadata metadata, Map<String, String> owners) {
+    final key = logicalTrackKey(
+      title: metadata.title,
+      artist: metadata.artistName,
+      duration: metadata.duration,
+    );
+    return owners.putIfAbsent(key, () => metadata.filePath) !=
+        metadata.filePath;
   }
 
   Future<Duration> _minDuration() async {

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
+import 'package:melodix/core/widgets/playing_indicator.dart';
 import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
@@ -14,6 +15,7 @@ class TrackTile extends StatelessWidget {
     required this.onShowActions,
     this.onTap,
     this.isCurrent = false,
+    this.isPlaying = false,
     this.subtitle,
     this.leading,
     super.key,
@@ -28,8 +30,11 @@ class TrackTile extends StatelessWidget {
   /// Appui sur la ligne ; à défaut, ouvre la feuille d'actions.
   final VoidCallback? onTap;
 
-  /// Morceau en cours de lecture.
+  /// Morceau courant du lecteur.
   final bool isCurrent;
+
+  /// Lecture en cours (anime l'indicateur du morceau courant).
+  final bool isPlaying;
 
   /// Remplace le sous-titre « artiste • album ».
   final String? subtitle;
@@ -51,8 +56,8 @@ class TrackTile extends StatelessWidget {
       title: Row(
         children: [
           if (isCurrent) ...[
-            Icon(Icons.equalizer, size: 18, color: colors.secondary),
-            const SizedBox(width: 4),
+            PlayingIndicator(animating: isPlaying, size: 14),
+            const SizedBox(width: 6),
           ],
           Expanded(
             child: Text(

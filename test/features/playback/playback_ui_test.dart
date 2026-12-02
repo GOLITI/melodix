@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:melodix/core/widgets/playing_indicator.dart';
 import 'package:melodix/domain/entities/playback.dart';
 import 'package:melodix/features/playback/ui/mini_player.dart';
 import 'package:melodix/features/playback/ui/now_playing_screen.dart';
@@ -56,7 +57,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byIcon(Icons.equalizer), findsOneWidget);
+      expect(find.byType(PlayingIndicator), findsOneWidget);
 
       await tester.tap(
         find.descendant(

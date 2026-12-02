@@ -139,6 +139,51 @@ final class SkippedTrackProvider
 
 String _$skippedTrackHash() => r'8e418af7d3af40ec2d7739147c69f5a9117036ea';
 
+/// Vrai pendant la lecture (anime l'indicateur du morceau courant).
+
+@ProviderFor(isPlaying)
+final isPlayingProvider = IsPlayingProvider._();
+
+/// Vrai pendant la lecture (anime l'indicateur du morceau courant).
+
+final class IsPlayingProvider extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Vrai pendant la lecture (anime l'indicateur du morceau courant).
+  IsPlayingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'isPlayingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$isPlayingHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return isPlaying(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$isPlayingHash() => r'b1e9932490cdf7bc6dadd2c942d1893e4b88995d';
+
 /// Identifiant du morceau en cours, pour le mettre en évidence dans les
 /// listes. Riverpod ne notifie les listes que si cet identifiant change.
 

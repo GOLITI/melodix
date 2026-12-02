@@ -273,6 +273,63 @@ void main() {
     );
   });
 
+  group('doublons logiques', () {
+    void sameSong(String path) => extractor.byPath[path] = buildMetadata(
+      path,
+      title: 'Get Lucky',
+      artist: 'Daft Punk',
+      duration: const Duration(minutes: 6, milliseconds: 200),
+    );
+
+    test('un seul fichier indexé, les autres ignorés', () async {
+      scanner.files.addAll([stamp('/music/copie/a.flac')]);
+      sameSong('/music/a.mp3');
+      sameSong('/music/copie/a.flac');
+
+      final report = await run(ScanMode.incremental);
+
+      expect(report.skippedDuplicates, 1);
+      expect(await indexedPaths(), [
+        '/music/a.mp3',
+        '/music/b.mp3',
+        '/music/c.mp3',
+      ]);
+    });
+
+    test('un doublon déjà en base est retiré au scan suivant', () async {
+      await library.saveTracks([
+        buildMetadata('/music/a.mp3', title: 'Get Lucky', artist: 'Daft Punk'),
+        buildMetadata('/music/b.mp3', title: 'Get Lucky', artist: 'Daft Punk'),
+      ]);
+
+      final report = await run(ScanMode.incremental);
+
+      expect(report.removed, 1);
+      expect(await indexedPaths(), ['/music/a.mp3', '/music/c.mp3']);
+    });
+
+    test(
+      'si le fichier conservé disparaît, l’autre version le remplace',
+      () async {
+        scanner.files.add(stamp('/music/copie/a.flac'));
+        sameSong('/music/a.mp3');
+        sameSong('/music/copie/a.flac');
+        await run(ScanMode.incremental);
+
+        scanner.files.removeWhere((file) => file.path == '/music/a.mp3');
+        await run(ScanMode.incremental);
+        final report = await run(ScanMode.full);
+
+        expect(report.skippedDuplicates, 0);
+        expect(await indexedPaths(), [
+          '/music/b.mp3',
+          '/music/c.mp3',
+          '/music/copie/a.flac',
+        ]);
+      },
+    );
+  });
+
   test(
     '10 000 morceaux indexés en moins de 60 secondes (hors lecture disque)',
     () async {

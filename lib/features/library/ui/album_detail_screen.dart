@@ -145,6 +145,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
         tracks.map((track) => track.discNumber ?? 1).toSet().length > 1;
     final origin = TrackActionOrigin(albumId: album.id);
     final currentId = ref.watch(currentTrackIdProvider);
+    final playing = ref.watch(isPlayingProvider);
     final rows = <Widget>[];
     int? currentDisc;
     for (final (index, track) in tracks.indexed) {
@@ -171,6 +172,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
           key: ValueKey(track.id),
           track: track,
           isCurrent: track.id == currentId,
+          isPlaying: playing,
           onTap: () => unawaited(
             ref
                 .read(playerControllerProvider.notifier)

@@ -69,6 +69,10 @@ final class LibraryRepositoryImpl implements LibraryRepository {
       guardFailure(_readError, _dao.indexedFiles);
 
   @override
+  Future<Map<String, List<String>>> logicalKeys() =>
+      guardFailure(_readError, _dao.logicalKeys);
+
+  @override
   Future<void> saveTracks(List<TrackMetadata> tracks) =>
       guardFailure(_writeError, () => _dao.saveTracks(tracks, now: _clock()));
 

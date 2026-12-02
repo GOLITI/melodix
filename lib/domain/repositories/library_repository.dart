@@ -40,6 +40,10 @@ abstract interface class LibraryRepository {
   /// Fichiers déjà indexés, par chemin.
   Future<Map<String, IndexedFile>> indexedFiles();
 
+  /// Chemins des morceaux indexés, regroupés par clé de doublon logique
+  /// (voir `logicalTrackKey`).
+  Future<Map<String, List<String>>> logicalKeys();
+
   /// Crée ou met à jour les morceaux (clé : chemin du fichier) dans une
   /// seule transaction. Un morceau enregistré redevient disponible.
   Future<void> saveTracks(List<TrackMetadata> tracks);

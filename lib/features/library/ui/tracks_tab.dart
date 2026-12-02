@@ -52,6 +52,7 @@ class _TracksTabState extends ConsumerState<TracksTab> {
     final sort =
         ref.watch(trackSortControllerProvider).value ?? DefaultSorts.tracks;
     final currentId = ref.watch(currentTrackIdProvider);
+    final playing = ref.watch(isPlayingProvider);
     return AsyncValueView(
       value: ref.watch(libraryTracksProvider),
       onRetry: () => ref.invalidate(libraryTracksProvider),
@@ -97,6 +98,7 @@ class _TracksTabState extends ConsumerState<TracksTab> {
                             key: ValueKey(track.id),
                             track: track,
                             isCurrent: track.id == currentId,
+                            isPlaying: playing,
                             onTap: () => unawaited(
                               ref
                                   .read(playerControllerProvider.notifier)
