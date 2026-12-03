@@ -25,8 +25,10 @@ import 'package:melodix/features/playlists/ui/playlist_dialogs.dart';
 class QueueScreen extends ConsumerStatefulWidget {
   const QueueScreen({super.key});
 
-  /// Hauteur d'une ligne de la suite, marge comprise.
-  static const double rowExtent = 68;
+  /// Hauteur d'une ligne de la suite, marge comprise : 68 points, plus la
+  /// place prise par le titre et l'artiste quand le texte est agrandi.
+  static double rowExtentOf(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(40) + 28;
 
   @override
   ConsumerState<QueueScreen> createState() => _QueueScreenState();
@@ -218,7 +220,7 @@ class _QueueList extends ConsumerWidget {
           )
         else
           SliverReorderableList(
-            itemExtent: QueueScreen.rowExtent,
+            itemExtent: QueueScreen.rowExtentOf(context),
             itemCount: rows.length,
             onReorderItem: (from, to) =>
                 unawaited(controller.move(rows[from], rows[to])),
@@ -487,7 +489,7 @@ class _RowFrame extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       child: SizedBox(
-        height: QueueScreen.rowExtent - 4,
+        height: QueueScreen.rowExtentOf(context) - 4,
         child: Material(
           color: color,
           borderRadius: BorderRadius.circular(AppRadius.small),

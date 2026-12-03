@@ -140,7 +140,15 @@ class _AppDrawer extends ConsumerWidget {
                         excludeFromSemantics: true,
                       ),
                       const SizedBox(width: 12),
-                      Text(l10n.appTitle, style: theme.textTheme.titleLarge),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            l10n.appTitle,
+                            style: theme.textTheme.titleLarge,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),

@@ -298,7 +298,7 @@ class _Results extends ConsumerWidget {
                     crossAxisCount: columns,
                     mainAxisSpacing: spacing,
                     crossAxisSpacing: spacing,
-                    mainAxisExtent: tileWidth + AlbumCard.textHeight,
+                    mainAxisExtent: tileWidth + AlbumCard.textHeightOf(context),
                   ),
                   itemCount: results.albums.length,
                   itemBuilder: (context, index) {

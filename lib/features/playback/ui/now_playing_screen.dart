@@ -115,25 +115,33 @@ class _NowPlayingBody extends StatelessWidget {
             FavoriteButton(trackId: track.id, iconSize: 28),
           ],
         ),
-        const SizedBox(height: 4),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: InkWell(
             borderRadius: BorderRadius.circular(8),
             onTap: () =>
                 unawaited(context.push(AppRoutes.album(track.albumId))),
-            child: Text(
-              '${LibraryFormat.artist(track.artistName, l10n)} • '
-              '${LibraryFormat.album(track.albumTitle, l10n)}',
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            child: ConstrainedBox(
+              // Cible tactile minimale de 48 points.
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(
+                  '${LibraryFormat.artist(track.artistName, l10n)} • '
+                  '${LibraryFormat.album(track.albumTitle, l10n)}',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         Wrap(
           spacing: 8,
           runSpacing: 8,

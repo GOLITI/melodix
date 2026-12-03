@@ -43,7 +43,10 @@ class ThemeSelector extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6),
         iconSize: 16,
         textStyle: Theme.of(context).textTheme.labelMedium,
-        visualDensity: VisualDensity.compact,
+        // Compact en largeur seulement : cible tactile de 48 points.
+        visualDensity: const VisualDensity(
+          horizontal: VisualDensity.minimumDensity,
+        ),
       ),
       selected: {selected},
       onSelectionChanged: (selection) => onSelected(selection.single),

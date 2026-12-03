@@ -288,9 +288,11 @@ class _TopSection extends ConsumerWidget {
           alignment: AlignmentDirectional.centerEnd,
           child: SegmentedButton<TopMetric>(
             showSelectedIcon: false,
+            // Compact en largeur seulement : cible tactile de 48 points.
             style: const ButtonStyle(
-              visualDensity: VisualDensity.compact,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: VisualDensity(
+                horizontal: VisualDensity.minimumDensity,
+              ),
             ),
             segments: [
               ButtonSegment(

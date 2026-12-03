@@ -42,7 +42,6 @@ class PlaylistsScreen extends ConsumerWidget {
                 foregroundColor: colors.onPrimaryContainer,
                 minimumSize: const Size(0, 36),
                 padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 16, 0),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 textStyle: Theme.of(context).textTheme.labelLarge,
               ),
               onPressed: () => unawaited(createPlaylist(context)),

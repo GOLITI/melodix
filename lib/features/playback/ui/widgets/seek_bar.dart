@@ -81,20 +81,42 @@ class _SeekBarState extends ConsumerState<SeekBar> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                SeekBar.format(elapsed),
-                style: timeStyle?.copyWith(color: colors.secondary),
-              ),
-              InkWell(
-                onTap: () => setState(() => _showRemaining = !_showRemaining),
-                borderRadius: BorderRadius.circular(8),
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
                   child: Text(
-                    _showRemaining
-                        ? '-${SeekBar.format(widget.duration - elapsed)}'
-                        : SeekBar.format(widget.duration),
-                    style: timeStyle?.copyWith(color: colors.onSurface),
+                    SeekBar.format(elapsed),
+                    style: timeStyle?.copyWith(color: colors.secondary),
+                  ),
+                ),
+              ),
+              Flexible(
+                child: InkWell(
+                  onTap: () => setState(() => _showRemaining = !_showRemaining),
+                  borderRadius: BorderRadius.circular(8),
+                  child: ConstrainedBox(
+                    // Cible tactile minimale de 48 points.
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        widthFactor: 1,
+                        heightFactor: 1,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            _showRemaining
+                                ? '-${SeekBar.format(widget.duration - elapsed)}'
+                                : SeekBar.format(widget.duration),
+                            style: timeStyle?.copyWith(color: colors.onSurface),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

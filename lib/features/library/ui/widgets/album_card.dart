@@ -15,8 +15,10 @@ class AlbumCard extends StatelessWidget {
     super.key,
   });
 
-  /// Hauteur occupée sous la pochette par les deux lignes de texte.
-  static const double textHeight = 52;
+  /// Hauteur occupée sous la pochette par les deux lignes de texte :
+  /// 52 points, plus la place prise par le texte agrandi.
+  static double textHeightOf(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(44) + 8;
 
   final Album album;
   final VoidCallback onTap;

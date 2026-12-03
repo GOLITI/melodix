@@ -1,0 +1,34 @@
+Melodix is a simple, fast music player for the audio files stored on your phone. No ads, no account, no subscription: your music stays with you.
+
+🎵 YOUR LIBRARY, NEATLY ORGANIZED
+• Automatic scan of your audio files, with titles, artists, albums and artwork
+• Tracks, Albums and Artists tabs, with sorting and filters
+• Instant search, even across thousands of tracks
+• Excluded folders and a minimum duration to skip ringtones and voice notes
+• Hidden tracks you can bring back at any time
+
+▶️ PLAYBACK THAT KEEPS GOING
+• Background playback, even with the screen off
+• Controls from the notification, the lock screen and Bluetooth headphones
+• Editable queue: reorder, play next, add to the end
+• Shuffle and repeat
+• Resume right where you left off
+
+❤️ YOUR FAVORITES AND PLAYLISTS
+• Favorites in one tap
+• Playlists to create, rename and reorder
+• Automatic playlists: recently added, recently played, most played
+• Multiple selection and swipe actions
+
+🎚️ SOUND THE WAY YOU LIKE IT
+• Equalizer with ready-made presets (Bass Boost, Electronic, Rock, Acoustic, Vocal, Classical) or your own settings
+• Sleep timer with a gradual volume fade, or stop at the end of the track
+
+📊 YOUR LISTENING HABITS
+• Day-by-day listening history
+• Daily, weekly, monthly, yearly or all-time stats: listening time, favorite tracks, artists and albums
+
+🔒 PRIVACY FIRST
+Melodix collects no data and does not request internet access. Your library, playlists and stats stay on your phone only.
+
+Light or dark theme, in English and French.

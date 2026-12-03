@@ -1,0 +1,34 @@
+Melodix est un lecteur de musique simple et rapide pour les fichiers audio enregistrés sur votre téléphone. Pas de publicité, pas de compte, pas d'abonnement : votre musique reste chez vous.
+
+🎵 VOTRE BIBLIOTHÈQUE, BIEN RANGÉE
+• Analyse automatique de vos fichiers audio, avec titres, artistes, albums et pochettes
+• Onglets Morceaux, Albums et Artistes, avec tri et filtres
+• Recherche instantanée, même avec des milliers de morceaux
+• Dossiers à exclure et durée minimale pour ignorer sonneries et notes vocales
+• Morceaux masqués, que vous pouvez faire réapparaître à tout moment
+
+▶️ UNE LECTURE QUI NE S'ARRÊTE PAS
+• Lecture en arrière-plan, écran éteint compris
+• Commandes depuis la notification, l'écran verrouillé et les écouteurs Bluetooth
+• File d'attente modifiable : réorganiser, lire ensuite, ajouter à la fin
+• Lecture aléatoire et répétition
+• Reprise là où vous vous étiez arrêté
+
+❤️ VOS FAVORIS ET VOS PLAYLISTS
+• Favoris en un geste
+• Playlists à créer, renommer et réorganiser
+• Playlists automatiques : ajouts récents, écoutés récemment, les plus écoutés
+• Sélection multiple et actions par glissement
+
+🎚️ UN SON À VOTRE GOÛT
+• Égaliseur avec profils prêts à l'emploi (Bass Boost, Électro, Rock, Acoustique, Vocal, Classique) ou réglage personnalisé
+• Minuteur de sommeil avec baisse progressive du volume, ou arrêt à la fin du morceau
+
+📊 VOS HABITUDES D'ÉCOUTE
+• Historique d'écoute jour par jour
+• Statistiques par jour, semaine, mois, année ou depuis le début : temps d'écoute, morceaux, artistes et albums préférés
+
+🔒 RESPECT DE LA VIE PRIVÉE
+Melodix ne collecte aucune donnée et ne demande pas l'accès à Internet. Votre bibliothèque, vos playlists et vos statistiques restent uniquement sur votre téléphone.
+
+Thème clair ou sombre, en français et en anglais.

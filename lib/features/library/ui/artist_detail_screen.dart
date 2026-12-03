@@ -162,7 +162,7 @@ class _AlbumCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: ArtistDetailScreen._albumWidth + AlbumCard.textHeight,
+    height: ArtistDetailScreen._albumWidth + AlbumCard.textHeightOf(context),
     child: ListView.separated(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 16),

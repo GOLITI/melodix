@@ -86,7 +86,7 @@ class AlbumsTab extends ConsumerWidget {
       (available / (_maxTileWidth + _spacing)).ceil(),
     );
     final tileWidth = (available - _spacing * (columns - 1)) / columns;
-    final rowExtent = tileWidth + AlbumCard.textHeight;
+    final rowExtent = tileWidth + AlbumCard.textHeightOf(context);
     return GridView.builder(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(_padding, 8, _padding, 24),
