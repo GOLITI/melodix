@@ -189,6 +189,14 @@ class _AppDrawer extends ConsumerWidget {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.insights),
+              title: Text(l10n.navStats),
+              onTap: () {
+                close();
+                unawaited(context.push(AppRoutes.stats));
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.settings_outlined),
               title: Text(l10n.navSettings),
               onTap: () {

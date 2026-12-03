@@ -792,4 +792,72 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get navStats => 'Statistiques';
+
+  @override
+  String get statsPeriodDay => 'Jour';
+
+  @override
+  String get statsPeriodWeek => 'Semaine';
+
+  @override
+  String get statsPeriodMonth => 'Mois';
+
+  @override
+  String get statsPeriodYear => 'Année';
+
+  @override
+  String get statsPeriodAll => 'Tout';
+
+  @override
+  String get statsThisWeek => 'Cette semaine';
+
+  @override
+  String get statsLastWeek => 'La semaine dernière';
+
+  @override
+  String statsWeekOf(String date) {
+    return 'Semaine du $date';
+  }
+
+  @override
+  String get statsThisMonth => 'Ce mois-ci';
+
+  @override
+  String get statsThisYear => 'Cette année';
+
+  @override
+  String get statsAllTime => 'Depuis le début';
+
+  @override
+  String get statsPrevious => 'Période précédente';
+
+  @override
+  String get statsNext => 'Période suivante';
+
+  @override
+  String get statsListened => 'Temps d\'écoute';
+
+  @override
+  String get statsPlays => 'Écoutes';
+
+  @override
+  String get statsByDuration => 'Durée';
+
+  @override
+  String get statsTop => 'Classement';
+
+  @override
+  String get statsEmpty => 'Aucune écoute sur cette période';
+
+  @override
+  String get statsEmptyBody =>
+      'Écoutez au moins 30 secondes d\'un morceau : vos statistiques apparaîtront ici.';
+
+  @override
+  String statsChartValue(String label, int minutes) {
+    return '$label : $minutes min';
+  }
 }

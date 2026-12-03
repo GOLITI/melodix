@@ -1279,6 +1279,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{1 écoute} other{{count} écoutes}}'**
   String playCount(int count);
+
+  /// Entrée du tiroir et titre de l'écran Statistiques.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get navStats;
+
+  /// Puce de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour'**
+  String get statsPeriodDay;
+
+  /// Puce de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine'**
+  String get statsPeriodWeek;
+
+  /// Puce de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois'**
+  String get statsPeriodMonth;
+
+  /// Puce de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get statsPeriodYear;
+
+  /// Puce de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get statsPeriodAll;
+
+  /// Titre de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine'**
+  String get statsThisWeek;
+
+  /// Titre de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'La semaine dernière'**
+  String get statsLastWeek;
+
+  /// Titre d'une semaine passée.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine du {date}'**
+  String statsWeekOf(String date);
+
+  /// Titre de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois-ci'**
+  String get statsThisMonth;
+
+  /// Titre de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette année'**
+  String get statsThisYear;
+
+  /// Titre de période.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis le début'**
+  String get statsAllTime;
+
+  /// Infobulle ◀.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période précédente'**
+  String get statsPrevious;
+
+  /// Infobulle ▶.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période suivante'**
+  String get statsNext;
+
+  /// Carte de résumé et titre du graphique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps d\'écoute'**
+  String get statsListened;
+
+  /// Carte de résumé et critère du classement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écoutes'**
+  String get statsPlays;
+
+  /// Critère du classement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get statsByDuration;
+
+  /// Titre de la section des classements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classement'**
+  String get statsTop;
+
+  /// État vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune écoute sur cette période'**
+  String get statsEmpty;
+
+  /// État vide : explication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écoutez au moins 30 secondes d\'un morceau : vos statistiques apparaîtront ici.'**
+  String get statsEmptyBody;
+
+  /// Infobulle d'une barre du graphique.
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} : {minutes} min'**
+  String statsChartValue(String label, int minutes);
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/routing/app_router.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/domain/entities/audio_permission_status.dart';
+import 'package:melodix/domain/entities/listening_stats.dart';
 import 'package:melodix/domain/entities/play_history.dart';
 
 import '../helpers/app_harness.dart';
@@ -11,6 +12,7 @@ import '../helpers/favorites_fakes.dart';
 import '../helpers/history_fakes.dart';
 import '../helpers/library_fakes.dart';
 import '../helpers/playlist_fakes.dart';
+import '../helpers/stats_fakes.dart';
 
 /// Aucun écran ne déborde en paysage (téléphone tourné : 873 × 360, barres système déduites), même
 /// avec le mini lecteur affiché.
@@ -35,6 +37,28 @@ void main() {
     playlists: FakePlaylistRepository(
       playlists: [FakePlaylist(1, 'Route', tracks)],
       recent: tracks,
+    ),
+    stats: FakeStatsRepository(
+      summary: (window) => ListeningSummary.fromBuckets(
+        window,
+        listened: const Duration(hours: 2),
+        plays: 30,
+        listenedByBucket: {
+          for (final start in window.bucketStarts)
+            start: const Duration(minutes: 10),
+        },
+      ),
+      top: (category, metric) => [
+        for (final track in tracks.take(10))
+          TopItem(
+            id: track.id,
+            title: track.title,
+            subtitle: track.artistName,
+            plays: 3,
+            listened: const Duration(minutes: 9),
+            track: track,
+          ),
+      ],
     ),
     history: FakeHistoryRepository(
       entries: [
@@ -88,6 +112,7 @@ void main() {
     await go(tester, AppRoutes.recentlyPlayed);
     await go(tester, AppRoutes.mostPlayed);
     await go(tester, AppRoutes.history);
+    await go(tester, AppRoutes.stats);
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
     await go(tester, AppRoutes.queue);

@@ -789,4 +789,72 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get navStats => 'Statistics';
+
+  @override
+  String get statsPeriodDay => 'Day';
+
+  @override
+  String get statsPeriodWeek => 'Week';
+
+  @override
+  String get statsPeriodMonth => 'Month';
+
+  @override
+  String get statsPeriodYear => 'Year';
+
+  @override
+  String get statsPeriodAll => 'All';
+
+  @override
+  String get statsThisWeek => 'This week';
+
+  @override
+  String get statsLastWeek => 'Last week';
+
+  @override
+  String statsWeekOf(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get statsThisMonth => 'This month';
+
+  @override
+  String get statsThisYear => 'This year';
+
+  @override
+  String get statsAllTime => 'All time';
+
+  @override
+  String get statsPrevious => 'Previous period';
+
+  @override
+  String get statsNext => 'Next period';
+
+  @override
+  String get statsListened => 'Listening time';
+
+  @override
+  String get statsPlays => 'Plays';
+
+  @override
+  String get statsByDuration => 'Time';
+
+  @override
+  String get statsTop => 'Top';
+
+  @override
+  String get statsEmpty => 'No listens in this period';
+
+  @override
+  String get statsEmptyBody =>
+      'Play a track for at least 30 seconds: your statistics will appear here.';
+
+  @override
+  String statsChartValue(String label, int minutes) {
+    return '$label: $minutes min';
+  }
 }

@@ -7,6 +7,7 @@ import 'package:melodix/data/database/daos/playback_dao.dart';
 import 'package:melodix/data/database/daos/playlist_dao.dart';
 import 'package:melodix/data/database/daos/search_dao.dart';
 import 'package:melodix/data/database/daos/settings_dao.dart';
+import 'package:melodix/data/database/daos/stats_dao.dart';
 import 'package:melodix/data/database/tables/albums.dart';
 import 'package:melodix/data/database/tables/artists.dart';
 import 'package:melodix/data/database/tables/favorites.dart';
@@ -46,6 +47,7 @@ part 'app_database.g.dart';
     PlaylistDao,
     SearchDao,
     SettingsDao,
+    StatsDao,
   ],
   include: {'tables/tracks_fts.drift'},
 )

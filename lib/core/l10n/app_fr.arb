@@ -1001,5 +1001,102 @@
         "type": "int"
       }
     }
+  },
+  "navStats": "Statistiques",
+  "@navStats": {
+    "description": "Entrée du tiroir et titre de l'écran Statistiques."
+  },
+  "statsPeriodDay": "Jour",
+  "@statsPeriodDay": {
+    "description": "Puce de période."
+  },
+  "statsPeriodWeek": "Semaine",
+  "@statsPeriodWeek": {
+    "description": "Puce de période."
+  },
+  "statsPeriodMonth": "Mois",
+  "@statsPeriodMonth": {
+    "description": "Puce de période."
+  },
+  "statsPeriodYear": "Année",
+  "@statsPeriodYear": {
+    "description": "Puce de période."
+  },
+  "statsPeriodAll": "Tout",
+  "@statsPeriodAll": {
+    "description": "Puce de période."
+  },
+  "statsThisWeek": "Cette semaine",
+  "@statsThisWeek": {
+    "description": "Titre de période."
+  },
+  "statsLastWeek": "La semaine dernière",
+  "@statsLastWeek": {
+    "description": "Titre de période."
+  },
+  "statsWeekOf": "Semaine du {date}",
+  "@statsWeekOf": {
+    "description": "Titre d'une semaine passée.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statsThisMonth": "Ce mois-ci",
+  "@statsThisMonth": {
+    "description": "Titre de période."
+  },
+  "statsThisYear": "Cette année",
+  "@statsThisYear": {
+    "description": "Titre de période."
+  },
+  "statsAllTime": "Depuis le début",
+  "@statsAllTime": {
+    "description": "Titre de période."
+  },
+  "statsPrevious": "Période précédente",
+  "@statsPrevious": {
+    "description": "Infobulle ◀."
+  },
+  "statsNext": "Période suivante",
+  "@statsNext": {
+    "description": "Infobulle ▶."
+  },
+  "statsListened": "Temps d'écoute",
+  "@statsListened": {
+    "description": "Carte de résumé et titre du graphique."
+  },
+  "statsPlays": "Écoutes",
+  "@statsPlays": {
+    "description": "Carte de résumé et critère du classement."
+  },
+  "statsByDuration": "Durée",
+  "@statsByDuration": {
+    "description": "Critère du classement."
+  },
+  "statsTop": "Classement",
+  "@statsTop": {
+    "description": "Titre de la section des classements."
+  },
+  "statsEmpty": "Aucune écoute sur cette période",
+  "@statsEmpty": {
+    "description": "État vide."
+  },
+  "statsEmptyBody": "Écoutez au moins 30 secondes d'un morceau : vos statistiques apparaîtront ici.",
+  "@statsEmptyBody": {
+    "description": "État vide : explication."
+  },
+  "statsChartValue": "{label} : {minutes} min",
+  "@statsChartValue": {
+    "description": "Infobulle d'une barre du graphique.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

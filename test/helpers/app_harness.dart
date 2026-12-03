@@ -16,9 +16,11 @@ import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/playlist_repository_impl.dart';
 import 'package:melodix/data/repositories/search_repository_impl.dart';
 import 'package:melodix/data/repositories/settings_repository_impl.dart';
+import 'package:melodix/data/repositories/stats_repository_impl.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:melodix/domain/repositories/settings_repository.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
+import 'package:melodix/features/stats/controllers/stats_controllers.dart';
 
 import 'fake_settings_repository.dart';
 import 'favorites_fakes.dart';
@@ -27,6 +29,7 @@ import 'library_fakes.dart';
 import 'playback_fakes.dart';
 import 'playlist_fakes.dart';
 import 'search_fakes.dart';
+import 'stats_fakes.dart';
 
 /// Dépendances simulées de l'application pour les tests de widgets.
 final class AppFakes {
@@ -39,7 +42,9 @@ final class AppFakes {
     FakePlaylistRepository? playlists,
     FakeSearchRepository? search,
     FakeHistoryRepository? history,
-  }) : history = history ?? FakeHistoryRepository(),
+    FakeStatsRepository? stats,
+  }) : stats = stats ?? FakeStatsRepository(),
+       history = history ?? FakeHistoryRepository(),
        search = search ?? FakeSearchRepository(),
        favorites = favorites ?? FakeFavoritesRepository(),
        playlists = playlists ?? FakePlaylistRepository(),
@@ -71,8 +76,9 @@ final class AppFakes {
   final FakePlaylistRepository playlists;
   final FakeSearchRepository search;
   final FakeHistoryRepository history;
+  final FakeStatsRepository stats;
 
-  /// Horloge du lecteur (comptage des écoutes).
+  /// Horloge du lecteur (comptage des écoutes) et des statistiques.
   DateTime now = DateTime(2026, 12, 3, 10);
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
   final FakeArtworkCache artworkCache = FakeArtworkCache();
@@ -89,6 +95,8 @@ final class AppFakes {
     playlistRepositoryProvider.overrideWithValue(playlists),
     searchRepositoryProvider.overrideWithValue(search),
     historyRepositoryProvider.overrideWithValue(history),
+    statsRepositoryProvider.overrideWithValue(stats),
+    statsClockProvider.overrideWithValue(() => now),
     permissionServiceProvider.overrideWithValue(permission),
     audioScannerServiceProvider.overrideWithValue(scanner),
     metadataExtractorProvider.overrideWithValue(extractor),
