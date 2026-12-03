@@ -512,18 +512,6 @@ abstract class AppLocalizations {
   /// **'Retour'**
   String get back;
 
-  /// Libellé d'accessibilité de l'index.
-  ///
-  /// In fr, this message translates to:
-  /// **'Index alphabétique'**
-  String get alphabetIndex;
-
-  /// Titre de l'écran du lecteur.
-  ///
-  /// In fr, this message translates to:
-  /// **'En cours de lecture'**
-  String get nowPlayingTitle;
-
   /// Lecteur sans morceau.
   ///
   /// In fr, this message translates to:
@@ -1549,6 +1537,150 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible de supprimer ce fichier.'**
   String get deleteError;
+
+  /// Titre de la carte égaliseur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Égaliseur'**
+  String get equalizerTitle;
+
+  /// Interrupteur principal de l'égaliseur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Égaliseur activé'**
+  String get equalizerEnabled;
+
+  /// Plateforme sans égaliseur (iOS).
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'égaliseur n\'est pas disponible sur cet appareil.'**
+  String get equalizerUnsupported;
+
+  /// Titre des profils prédéfinis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profils sonores'**
+  String get equalizerPresets;
+
+  /// Profil : réglages manuels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisé'**
+  String get equalizerPresetCustom;
+
+  /// Profil : basses renforcées.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bass Boost'**
+  String get equalizerPresetBassBoost;
+
+  /// Profil électro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Électro'**
+  String get equalizerPresetElectro;
+
+  /// Profil rock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rock'**
+  String get equalizerPresetRock;
+
+  /// Profil acoustique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acoustique'**
+  String get equalizerPresetAcoustic;
+
+  /// Profil voix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocal'**
+  String get equalizerPresetVocal;
+
+  /// Profil classique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classique'**
+  String get equalizerPresetClassical;
+
+  /// Remet toutes les bandes à 0 dB.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettre à 0 dB'**
+  String get equalizerReset;
+
+  /// Égaliseur en échec.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglage de l\'égaliseur non appliqué.'**
+  String get equalizerError;
+
+  /// Titre de la carte minuteur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minuteur de sommeil'**
+  String get sleepTimerTitle;
+
+  /// Explication, minuteur inactif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez quand arrêter la lecture. Le volume baisse doucement avant l\'arrêt.'**
+  String get sleepTimerOffBody;
+
+  /// Puce : arrêt à la fin du morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin du morceau'**
+  String get sleepTimerEndOfTrack;
+
+  /// Puce : durée au choix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisé'**
+  String get sleepTimerCustom;
+
+  /// Compte à rebours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêt de la lecture dans {time}'**
+  String sleepTimerRemaining(String time);
+
+  /// Minuteur fin du morceau actif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêt de la lecture à la fin du morceau'**
+  String get sleepTimerEndOfTrackActive;
+
+  /// Bouton d'annulation du minuteur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le minuteur'**
+  String get sleepTimerCancel;
+
+  /// Titre du choix de durée personnalisée.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée du minuteur'**
+  String get sleepTimerCustomTitle;
+
+  /// Démarre le minuteur personnalisé.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer'**
+  String get sleepTimerStart;
+
+  /// Pastille du lecteur (lecteur d'écran).
+  ///
+  /// In fr, this message translates to:
+  /// **'Minuteur de sommeil : {time}'**
+  String sleepTimerBadge(String time);
+
+  /// Section Audio des paramètres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Audio'**
+  String get settingsAudioLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -13,8 +13,13 @@ import 'package:melodix/domain/services/audio_player_port.dart';
 ///
 /// `just_audio` gère aussi la session audio : pause au débranchement du
 /// casque, pause puis reprise lors d'un appel, baisse de volume temporaire.
+///
+/// [androidEffects] (égaliseur) sont branchés sur la sortie audio.
 final class JustAudioPlayer implements AudioPlayerPort {
-  JustAudioPlayer() : _player = AudioPlayer();
+  JustAudioPlayer({List<AndroidAudioEffect> androidEffects = const []})
+    : _player = AudioPlayer(
+        audioPipeline: AudioPipeline(androidAudioEffects: androidEffects),
+      );
 
   final AudioPlayer _player;
 
@@ -68,6 +73,9 @@ final class JustAudioPlayer implements AudioPlayerPort {
 
   @override
   Future<void> seek(Duration position) => _player.seek(position);
+
+  @override
+  Future<void> setVolume(double volume) => _player.setVolume(volume);
 
   @override
   Future<void> dispose() => _player.dispose();

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,14 +8,12 @@ import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/core/widgets/state_message.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/scan.dart';
-import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/entities/track_filter.dart';
 import 'package:melodix/features/library/controllers/library_providers.dart';
 import 'package:melodix/features/library/controllers/library_scan_controller.dart';
 import 'package:melodix/features/library/controllers/library_sort_controllers.dart';
 import 'package:melodix/features/library/controllers/track_filter_controller.dart';
 import 'package:melodix/features/library/ui/track_actions/track_actions_sheet.dart';
-import 'package:melodix/features/library/ui/widgets/alphabet_index.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/library_state_views.dart';
 import 'package:melodix/features/library/ui/widgets/list_header.dart';
@@ -26,32 +23,12 @@ import 'package:melodix/features/library/ui/widgets/track_tile.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
 
 /// Onglet des morceaux : liste paresseuse à hauteur fixe (60 FPS sur de
-/// grandes bibliothèques), tri, index alphabétique, tirer pour actualiser.
-class TracksTab extends ConsumerStatefulWidget {
+/// grandes bibliothèques), tri, tirer pour actualiser.
+class TracksTab extends ConsumerWidget {
   const TracksTab({super.key});
 
   @override
-  ConsumerState<TracksTab> createState() => _TracksTabState();
-}
-
-class _TracksTabState extends ConsumerState<TracksTab> {
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  void _jumpTo(int index) {
-    final position = _scrollController.position;
-    _scrollController.jumpTo(
-      math.min(index * TrackTile.extent, position.maxScrollExtent),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final sort =
         ref.watch(trackSortControllerProvider).value ?? DefaultSorts.tracks;
@@ -108,33 +85,26 @@ class _TracksTabState extends ConsumerState<TracksTab> {
                     )
                   : tracks.isEmpty
                   ? const EmptyLibraryView()
-                  : AlphabetIndexOverlay(
-                      enabled: _indexedFields.contains(sort.field),
-                      labels: [for (final track in tracks) _label(track, sort)],
-                      onJumpTo: _jumpTo,
-                      child: ListView.builder(
-                        controller: _scrollController,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        itemExtent: TrackTile.extent,
-                        itemCount: tracks.length,
-                        itemBuilder: (context, index) {
-                          final track = tracks[index];
-                          return TrackTile(
-                            key: ValueKey(track.id),
-                            track: track,
-                            isCurrent: track.id == currentId,
-                            isPlaying: playing,
-                            onTap: () => unawaited(
-                              ref
-                                  .read(playerControllerProvider.notifier)
-                                  .playTracks(tracks, index),
-                            ),
-                            onShowActions: () => unawaited(
-                              showTrackActionsSheet(context, track),
-                            ),
-                          );
-                        },
-                      ),
+                  : ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      itemExtent: TrackTile.extent,
+                      itemCount: tracks.length,
+                      itemBuilder: (context, index) {
+                        final track = tracks[index];
+                        return TrackTile(
+                          key: ValueKey(track.id),
+                          track: track,
+                          isCurrent: track.id == currentId,
+                          isPlaying: playing,
+                          onTap: () => unawaited(
+                            ref
+                                .read(playerControllerProvider.notifier)
+                                .playTracks(tracks, index),
+                          ),
+                          onShowActions: () =>
+                              unawaited(showTrackActionsSheet(context, track)),
+                        );
+                      },
                     ),
             ),
           ),
@@ -142,17 +112,4 @@ class _TracksTabState extends ConsumerState<TracksTab> {
       ),
     );
   }
-
-  static const Set<TrackSortField> _indexedFields = {
-    TrackSortField.title,
-    TrackSortField.artist,
-    TrackSortField.album,
-  };
-
-  static String _label(Track track, LibrarySort<TrackSortField> sort) =>
-      switch (sort.field) {
-        TrackSortField.artist => track.artistName,
-        TrackSortField.album => track.albumTitle,
-        _ => track.title,
-      };
 }

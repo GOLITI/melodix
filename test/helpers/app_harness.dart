@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/app.dart';
 import 'package:melodix/core/utils/provider_retry.dart';
 import 'package:melodix/data/audio/audio_handler_provider.dart';
+import 'package:melodix/data/audio/equalizer_port_impl.dart';
 import 'package:melodix/data/audio/melodix_audio_handler.dart';
 import 'package:melodix/data/datasources/system/artwork_cache_impl.dart';
 import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.dart';
@@ -24,6 +25,7 @@ import 'package:melodix/domain/repositories/settings_repository.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
 import 'package:melodix/features/stats/controllers/stats_controllers.dart';
 
+import 'equalizer_fakes.dart';
 import 'fake_settings_repository.dart';
 import 'favorites_fakes.dart';
 import 'history_fakes.dart';
@@ -46,7 +48,10 @@ final class AppFakes {
     FakeSearchRepository? search,
     FakeHistoryRepository? history,
     FakeStatsRepository? stats,
-  }) : stats = stats ?? FakeStatsRepository(),
+    FakeEqualizerPort? equalizer,
+  }) : equalizer =
+           equalizer ?? FakeEqualizerPort(spec: FakeEqualizerPort.fiveBands),
+       stats = stats ?? FakeStatsRepository(),
        history = history ?? FakeHistoryRepository(),
        search = search ?? FakeSearchRepository(),
        favorites = favorites ?? FakeFavoritesRepository(),
@@ -81,6 +86,9 @@ final class AppFakes {
   final FakeHistoryRepository history;
   final FakeStatsRepository stats;
 
+  /// Égaliseur simulé (5 bandes connues par défaut).
+  final FakeEqualizerPort equalizer;
+
   /// Horloge du lecteur (comptage des écoutes) et des statistiques.
   DateTime now = DateTime(2026, 12, 3, 10);
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
@@ -108,6 +116,7 @@ final class AppFakes {
     artworkCacheProvider.overrideWithValue(artworkCache),
     fileShareProvider.overrideWithValue(share),
     fileDeletionProvider.overrideWithValue(deletion),
+    equalizerPortProvider.overrideWithValue(equalizer),
     audioHandlerProvider.overrideWith((ref) async => audioHandler),
   ];
 }

@@ -5,58 +5,12 @@ import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/features/library/ui/track_actions/track_action.dart';
 import 'package:melodix/features/library/ui/track_actions/track_action_registry.dart';
 import 'package:melodix/features/library/ui/track_actions/track_actions_sheet.dart';
-import 'package:melodix/features/library/ui/widgets/alphabet_index.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 
 import '../../../helpers/app_harness.dart';
 import '../../../helpers/library_fakes.dart';
 
 void main() {
-  group('AlphabetIndexOverlay.firstIndexFor', () {
-    const labels = ['2Pac', 'Abba', 'Alpha', 'Daft Punk', 'Émile', 'Zaz'];
-
-    test('premier élément de la lettre, sinon lettre suivante', () {
-      expect(AlphabetIndexOverlay.firstIndexFor('#', labels), 0);
-      expect(AlphabetIndexOverlay.firstIndexFor('A', labels), 1);
-      expect(AlphabetIndexOverlay.firstIndexFor('B', labels), 3);
-      expect(AlphabetIndexOverlay.firstIndexFor('E', labels), 4);
-      expect(AlphabetIndexOverlay.firstIndexFor('Z', labels), 5);
-      expect(AlphabetIndexOverlay.firstIndexFor('A', const []), isNull);
-      expect(AlphabetIndexOverlay.firstIndexFor('Z', const ['Abba', 'Bob']), 1);
-    });
-  });
-
-  testWidgets('index alphabétique : glisser fait défiler la liste', (
-    tester,
-  ) async {
-    final tracks = [
-      for (var i = 0; i < 60; i++)
-        buildTrack(
-          id: i + 1,
-          title: '${String.fromCharCode(65 + i ~/ 3)} morceau $i',
-        ),
-    ];
-    await pumpMelodixApp(
-      tester,
-      AppFakes(library: FakeLibraryRepository(tracks: tracks)),
-    );
-    expect(find.text('A morceau 0'), findsOneWidget);
-
-    final z = find.text('T');
-    expect(z, findsOneWidget);
-    final gesture = await tester.startGesture(tester.getCenter(find.text('A')));
-    await tester.pump();
-    await gesture.moveTo(tester.getCenter(z));
-    await tester.pump();
-
-    expect(find.text('T'), findsNWidgets(2));
-    await gesture.up();
-    await tester.pumpAndSettle();
-
-    expect(find.text('A morceau 0'), findsNothing);
-    expect(find.text('T morceau 57'), findsOneWidget);
-  });
-
   testWidgets('feuille d’actions : actions triées et extensibles', (
     tester,
   ) async {

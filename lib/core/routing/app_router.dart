@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/core/routing/app_shell.dart';
+import 'package:melodix/features/audio_effects/ui/equalizer_screen.dart';
 import 'package:melodix/features/favorites/ui/favorites_screen.dart';
 import 'package:melodix/features/history/ui/history_screen.dart';
 import 'package:melodix/features/history/ui/listening_playlists_screens.dart';
@@ -55,6 +56,11 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.queue,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const QueueScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.equalizer,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const EqualizerScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,

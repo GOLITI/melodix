@@ -30,6 +30,11 @@ final class PlaybackFailure extends Failure {
   const PlaybackFailure(super.message);
 }
 
+/// Échec d'un effet audio de l'appareil (égaliseur).
+final class AudioEffectFailure extends Failure {
+  const AudioEffectFailure(super.message);
+}
+
 /// Erreur imprévue (bug), convertie pour ne jamais bloquer l'interface.
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure(super.message);

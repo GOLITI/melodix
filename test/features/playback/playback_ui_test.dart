@@ -104,7 +104,7 @@ void main() {
       await openNowPlaying(tester);
 
       expect(find.byType(NowPlayingScreen), findsOneWidget);
-      expect(find.text('En cours de lecture'), findsOneWidget);
+      expect(find.text('En cours de lecture'), findsNothing);
       expect(find.text('Daft Punk • Album'), findsOneWidget);
       expect(find.text('MP3 · 320 kbit/s'), findsOneWidget);
       expect(find.text('00:00'), findsOneWidget);

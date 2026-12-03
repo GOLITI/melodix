@@ -69,8 +69,6 @@
   "albumNotFound": "This album is no longer in the library.",
   "artistNotFound": "This artist is no longer in the library.",
   "back": "Back",
-  "alphabetIndex": "Alphabetical index",
-  "nowPlayingTitle": "Now playing",
   "nothingPlaying": "Nothing playing",
   "nothingPlayingBody": "Pick a song from your library.",
   "playerPlay": "Play",
@@ -241,5 +239,45 @@
   "deleteConfirm": "Delete",
   "deletedTrack": "“{title}” deleted.",
   "deletedTracks": "{count, plural, =1{1 track deleted.} other{{count} tracks deleted.}}",
-  "deleteError": "This file can't be deleted."
+  "deleteError": "This file can't be deleted.",
+  "equalizerTitle": "Equalizer",
+  "equalizerEnabled": "Equalizer on",
+  "equalizerUnsupported": "The equalizer isn't available on this device.",
+  "equalizerPresets": "Sound profiles",
+  "equalizerPresetCustom": "Custom",
+  "equalizerPresetBassBoost": "Bass Boost",
+  "equalizerPresetElectro": "Electronic",
+  "equalizerPresetRock": "Rock",
+  "equalizerPresetAcoustic": "Acoustic",
+  "equalizerPresetVocal": "Vocal",
+  "equalizerPresetClassical": "Classical",
+  "equalizerReset": "Reset to 0 dB",
+  "equalizerError": "Equalizer setting not applied.",
+  "sleepTimerTitle": "Sleep timer",
+  "sleepTimerOffBody": "Choose when to stop playback. The volume fades out gently before it stops.",
+  "sleepTimerEndOfTrack": "End of track",
+  "sleepTimerCustom": "Custom",
+  "sleepTimerRemaining": "Playback stops in {time}",
+  "@sleepTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "24:18"
+      }
+    }
+  },
+  "sleepTimerEndOfTrackActive": "Playback stops at the end of the track",
+  "sleepTimerCancel": "Cancel timer",
+  "sleepTimerCustomTitle": "Timer duration",
+  "sleepTimerStart": "Start",
+  "sleepTimerBadge": "Sleep timer: {time}",
+  "@sleepTimerBadge": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "24:18"
+      }
+    }
+  },
+  "settingsAudioLabel": "Audio"
 }

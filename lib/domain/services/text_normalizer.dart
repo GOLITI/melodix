@@ -9,7 +9,7 @@ String normalizeText(String input) {
   return buffer.toString().trim().replaceAll(_whitespace, ' ');
 }
 
-/// Première lettre d'un libellé pour l'index alphabétique : `A` à `Z`, ou
+/// Première lettre d'un libellé (initiale de l'avatar d'un artiste) : `A` à `Z`, ou
 /// `#` pour un chiffre, un symbole ou un libellé vide.
 String indexLetterOf(String label) {
   final normalized = normalizeText(label);

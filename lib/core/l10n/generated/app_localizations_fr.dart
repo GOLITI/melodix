@@ -304,12 +304,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get back => 'Retour';
 
   @override
-  String get alphabetIndex => 'Index alphabétique';
-
-  @override
-  String get nowPlayingTitle => 'En cours de lecture';
-
-  @override
   String get nothingPlaying => 'Rien en cours de lecture';
 
   @override
@@ -992,4 +986,83 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteError => 'Impossible de supprimer ce fichier.';
+
+  @override
+  String get equalizerTitle => 'Égaliseur';
+
+  @override
+  String get equalizerEnabled => 'Égaliseur activé';
+
+  @override
+  String get equalizerUnsupported =>
+      'L\'égaliseur n\'est pas disponible sur cet appareil.';
+
+  @override
+  String get equalizerPresets => 'Profils sonores';
+
+  @override
+  String get equalizerPresetCustom => 'Personnalisé';
+
+  @override
+  String get equalizerPresetBassBoost => 'Bass Boost';
+
+  @override
+  String get equalizerPresetElectro => 'Électro';
+
+  @override
+  String get equalizerPresetRock => 'Rock';
+
+  @override
+  String get equalizerPresetAcoustic => 'Acoustique';
+
+  @override
+  String get equalizerPresetVocal => 'Vocal';
+
+  @override
+  String get equalizerPresetClassical => 'Classique';
+
+  @override
+  String get equalizerReset => 'Remettre à 0 dB';
+
+  @override
+  String get equalizerError => 'Réglage de l\'égaliseur non appliqué.';
+
+  @override
+  String get sleepTimerTitle => 'Minuteur de sommeil';
+
+  @override
+  String get sleepTimerOffBody =>
+      'Choisissez quand arrêter la lecture. Le volume baisse doucement avant l\'arrêt.';
+
+  @override
+  String get sleepTimerEndOfTrack => 'Fin du morceau';
+
+  @override
+  String get sleepTimerCustom => 'Personnalisé';
+
+  @override
+  String sleepTimerRemaining(String time) {
+    return 'Arrêt de la lecture dans $time';
+  }
+
+  @override
+  String get sleepTimerEndOfTrackActive =>
+      'Arrêt de la lecture à la fin du morceau';
+
+  @override
+  String get sleepTimerCancel => 'Annuler le minuteur';
+
+  @override
+  String get sleepTimerCustomTitle => 'Durée du minuteur';
+
+  @override
+  String get sleepTimerStart => 'Démarrer';
+
+  @override
+  String sleepTimerBadge(String time) {
+    return 'Minuteur de sommeil : $time';
+  }
+
+  @override
+  String get settingsAudioLabel => 'Audio';
 }

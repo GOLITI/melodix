@@ -11,7 +11,7 @@ import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/features/settings/controllers/theme_controller.dart';
 import 'package:melodix/features/settings/ui/theme_selector.dart';
 
-/// Écran des paramètres : apparence, morceaux masqués.
+/// Écran des paramètres : apparence, morceaux masqués, égaliseur.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -55,6 +55,18 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(l10n.hiddenTracksTitle),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => unawaited(context.push(AppRoutes.hiddenTracks)),
+            ),
+            const SizedBox(height: 24),
+            Semantics(
+              header: true,
+              child: Text(l10n.settingsAudioLabel, style: textTheme.titleSmall),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.graphic_eq),
+              title: Text(l10n.equalizerTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => unawaited(context.push(AppRoutes.equalizer)),
             ),
           ],
         ),

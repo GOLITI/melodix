@@ -76,6 +76,16 @@ final class FakeAudioPlayer implements AudioPlayerPort {
   @override
   Future<void> seek(Duration position) async => currentPosition = position;
 
+  /// Volume courant et volumes demandés, dans l'ordre.
+  double volume = 1;
+  final List<double> volumes = [];
+
+  @override
+  Future<void> setVolume(double volume) async {
+    this.volume = volume;
+    volumes.add(volume);
+  }
+
   @override
   Future<void> dispose() async {
     await _states.close();

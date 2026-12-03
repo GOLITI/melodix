@@ -12,6 +12,8 @@ import 'package:melodix/core/widgets/async_value_view.dart';
 import 'package:melodix/core/widgets/state_message.dart';
 import 'package:melodix/domain/entities/playback.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/features/audio_effects/ui/sleep_timer_badge.dart';
+import 'package:melodix/features/audio_effects/ui/sleep_timer_sheet.dart';
 import 'package:melodix/features/favorites/ui/favorite_button.dart';
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
@@ -33,9 +35,17 @@ class NowPlayingScreen extends ConsumerWidget {
           tooltip: l10n.playerClose,
           onPressed: () => context.pop(),
         ),
-        title: Text(l10n.nowPlayingTitle),
-        centerTitle: true,
         actions: [
+          AppBarButton(
+            icon: Icons.bedtime_outlined,
+            tooltip: l10n.sleepTimerTitle,
+            onPressed: () => unawaited(showSleepTimerSheet(context)),
+          ),
+          AppBarButton(
+            icon: Icons.graphic_eq,
+            tooltip: l10n.equalizerTitle,
+            onPressed: () => unawaited(context.push(AppRoutes.equalizer)),
+          ),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: AppBarButton(
@@ -124,23 +134,31 @@ class _NowPlayingBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(AppRadius.small),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(
-                quality,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.secondary,
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(AppRadius.small),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                child: Text(
+                  quality,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.secondary,
+                  ),
                 ),
               ),
             ),
-          ),
+            const SleepTimerBadge(),
+          ],
         ),
         const SizedBox(height: 16),
         SeekBar(duration: info.duration ?? track.duration),

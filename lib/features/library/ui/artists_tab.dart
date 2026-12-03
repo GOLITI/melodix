@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,7 +13,6 @@ import 'package:melodix/domain/entities/scan.dart';
 import 'package:melodix/features/library/controllers/library_providers.dart';
 import 'package:melodix/features/library/controllers/library_scan_controller.dart';
 import 'package:melodix/features/library/controllers/library_sort_controllers.dart';
-import 'package:melodix/features/library/ui/widgets/alphabet_index.dart';
 import 'package:melodix/features/library/ui/widgets/artist_avatar.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/library_state_views.dart';
@@ -22,26 +20,13 @@ import 'package:melodix/features/library/ui/widgets/list_header.dart';
 import 'package:melodix/features/library/ui/widgets/sort_sheet.dart';
 
 /// Onglet des artistes.
-class ArtistsTab extends ConsumerStatefulWidget {
+class ArtistsTab extends ConsumerWidget {
   const ArtistsTab({super.key});
 
-  @override
-  ConsumerState<ArtistsTab> createState() => _ArtistsTabState();
-}
-
-class _ArtistsTabState extends ConsumerState<ArtistsTab> {
   static const double _itemExtent = 72;
 
-  final ScrollController _scrollController = ScrollController();
-
   @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final sort =
         ref.watch(artistSortControllerProvider).value ?? DefaultSorts.artists;
@@ -75,24 +60,13 @@ class _ArtistsTabState extends ConsumerState<ArtistsTab> {
                   .scan(ScanMode.incremental),
               child: artists.isEmpty
                   ? const EmptyLibraryView()
-                  : AlphabetIndexOverlay(
-                      enabled: sort.field == ArtistSortField.name,
-                      labels: [for (final artist in artists) artist.name],
-                      onJumpTo: (index) => _scrollController.jumpTo(
-                        math.min(
-                          index * _itemExtent,
-                          _scrollController.position.maxScrollExtent,
-                        ),
-                      ),
-                      child: ListView.builder(
-                        controller: _scrollController,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        itemExtent: _itemExtent,
-                        itemCount: artists.length,
-                        itemBuilder: (context, index) => _ArtistTile(
-                          key: ValueKey(artists[index].id),
-                          artist: artists[index],
-                        ),
+                  : ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      itemExtent: _itemExtent,
+                      itemCount: artists.length,
+                      itemBuilder: (context, index) => _ArtistTile(
+                        key: ValueKey(artists[index].id),
+                        artist: artists[index],
                       ),
                     ),
             ),

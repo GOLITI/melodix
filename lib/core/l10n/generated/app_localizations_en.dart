@@ -304,12 +304,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get alphabetIndex => 'Alphabetical index';
-
-  @override
-  String get nowPlayingTitle => 'Now playing';
-
-  @override
   String get nothingPlaying => 'Nothing playing';
 
   @override
@@ -989,4 +983,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteError => 'This file can\'t be deleted.';
+
+  @override
+  String get equalizerTitle => 'Equalizer';
+
+  @override
+  String get equalizerEnabled => 'Equalizer on';
+
+  @override
+  String get equalizerUnsupported =>
+      'The equalizer isn\'t available on this device.';
+
+  @override
+  String get equalizerPresets => 'Sound profiles';
+
+  @override
+  String get equalizerPresetCustom => 'Custom';
+
+  @override
+  String get equalizerPresetBassBoost => 'Bass Boost';
+
+  @override
+  String get equalizerPresetElectro => 'Electronic';
+
+  @override
+  String get equalizerPresetRock => 'Rock';
+
+  @override
+  String get equalizerPresetAcoustic => 'Acoustic';
+
+  @override
+  String get equalizerPresetVocal => 'Vocal';
+
+  @override
+  String get equalizerPresetClassical => 'Classical';
+
+  @override
+  String get equalizerReset => 'Reset to 0 dB';
+
+  @override
+  String get equalizerError => 'Equalizer setting not applied.';
+
+  @override
+  String get sleepTimerTitle => 'Sleep timer';
+
+  @override
+  String get sleepTimerOffBody =>
+      'Choose when to stop playback. The volume fades out gently before it stops.';
+
+  @override
+  String get sleepTimerEndOfTrack => 'End of track';
+
+  @override
+  String get sleepTimerCustom => 'Custom';
+
+  @override
+  String sleepTimerRemaining(String time) {
+    return 'Playback stops in $time';
+  }
+
+  @override
+  String get sleepTimerEndOfTrackActive =>
+      'Playback stops at the end of the track';
+
+  @override
+  String get sleepTimerCancel => 'Cancel timer';
+
+  @override
+  String get sleepTimerCustomTitle => 'Timer duration';
+
+  @override
+  String get sleepTimerStart => 'Start';
+
+  @override
+  String sleepTimerBadge(String time) {
+    return 'Sleep timer: $time';
+  }
+
+  @override
+  String get settingsAudioLabel => 'Audio';
 }

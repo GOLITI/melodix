@@ -12,7 +12,8 @@ part of 'audio_handler_provider.dart';
 /// (service de premier plan, notification, écran verrouillé, Bluetooth).
 ///
 /// Initialisé une fois au démarrage (`main.dart`), puis restauré dans
-/// l'état de la session précédente. Remplacé dans les tests.
+/// l'état de la session précédente, égaliseur compris. Remplacé dans les
+/// tests.
 
 @ProviderFor(audioHandler)
 final audioHandlerProvider = AudioHandlerProvider._();
@@ -21,7 +22,8 @@ final audioHandlerProvider = AudioHandlerProvider._();
 /// (service de premier plan, notification, écran verrouillé, Bluetooth).
 ///
 /// Initialisé une fois au démarrage (`main.dart`), puis restauré dans
-/// l'état de la session précédente. Remplacé dans les tests.
+/// l'état de la session précédente, égaliseur compris. Remplacé dans les
+/// tests.
 
 final class AudioHandlerProvider
     extends
@@ -37,7 +39,8 @@ final class AudioHandlerProvider
   /// (service de premier plan, notification, écran verrouillé, Bluetooth).
   ///
   /// Initialisé une fois au démarrage (`main.dart`), puis restauré dans
-  /// l'état de la session précédente. Remplacé dans les tests.
+  /// l'état de la session précédente, égaliseur compris. Remplacé dans les
+  /// tests.
   AudioHandlerProvider._()
     : super(
         from: null,
@@ -64,4 +67,4 @@ final class AudioHandlerProvider
   }
 }
 
-String _$audioHandlerHash() => r'661f664d5207f10b3d1b35360d76238a676f12f7';
+String _$audioHandlerHash() => r'093af646228f55a6c5d554c3b8273366d75a9bf9';

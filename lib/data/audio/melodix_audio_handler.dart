@@ -6,6 +6,7 @@ import 'package:melodix/core/errors/failure.dart';
 import 'package:melodix/core/utils/app_logger.dart';
 import 'package:melodix/domain/entities/play_history.dart';
 import 'package:melodix/domain/entities/playback.dart';
+import 'package:melodix/domain/entities/sleep_timer.dart';
 import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/repositories/history_repository.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
@@ -13,6 +14,7 @@ import 'package:melodix/domain/repositories/playback_session_repository.dart';
 import 'package:melodix/domain/services/audio_player_port.dart';
 import 'package:melodix/domain/services/listen_tracker.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
+import 'package:melodix/domain/services/sleep_timer.dart';
 
 /// Pont entre le système (notification, écran verrouillé, boutons des
 /// écouteurs et du Bluetooth), la file ([QueueManager]) et le moteur audio.
@@ -24,6 +26,9 @@ import 'package:melodix/domain/services/queue_manager.dart';
 ///
 /// Chaque écoute comptée ([ListenTracker]) est enregistrée dans
 /// l'historique ; une écriture en échec n'interrompt jamais la lecture.
+///
+/// Le minuteur de sommeil ([SleepTimer]) vit ici, dans le service de
+/// lecture : il continue en arrière-plan et écran éteint.
 class MelodixAudioHandler extends BaseAudioHandler {
   MelodixAudioHandler({
     required this._player,
@@ -34,6 +39,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
     DateTime Function() clock = DateTime.now,
   }) {
     _listens = ListenTracker(onEvent: _onListen, clock: clock);
+    _sleep = SleepTimer(clock: clock);
     _subscriptions
       ..add(_player.stateStream.listen(_onEngineState))
       ..add(_player.positionStream.listen(_onPosition));
@@ -42,17 +48,23 @@ class MelodixAudioHandler extends BaseAudioHandler {
   /// Écart de position au-delà duquel la session est réenregistrée.
   static const Duration saveInterval = Duration(seconds: 5);
 
+  /// Intervalle de vérification du minuteur de sommeil (échéance, volume).
+  static const Duration sleepTick = Duration(milliseconds: 250);
+
   final AudioPlayerPort _player;
   final QueueManager _queue;
   final PlaybackSessionRepository _session;
   final LibraryRepository _library;
   final HistoryRepository _history;
   late final ListenTracker _listens;
+  late final SleepTimer _sleep;
 
   final List<StreamSubscription<Object?>> _subscriptions = [];
   final StreamController<PlaybackInfo> _infoChanges =
       StreamController.broadcast();
   final StreamController<Track> _skipped = StreamController.broadcast();
+  final StreamController<SleepTimerStatus> _sleepChanges =
+      StreamController.broadcast();
 
   PlaybackInfo _info = PlaybackInfo.empty;
   EngineState _engine = const EngineState(PlayerPhase.idle, playing: false);
@@ -61,6 +73,9 @@ class MelodixAudioHandler extends BaseAudioHandler {
   Future<void> _historyWrites = Future.value();
   int? _listenEntryId;
   bool _loading = false;
+  Timer? _sleepTicker;
+  SleepTimerStatus _sleepStatus = const SleepTimerOff();
+  double _volume = 1;
 
   PlaybackInfo get info => _info;
 
@@ -77,6 +92,16 @@ class MelodixAudioHandler extends BaseAudioHandler {
 
   /// Morceaux sautés car absents ou illisibles.
   Stream<Track> get skippedTracks => _skipped.stream;
+
+  SleepTimerStatus get sleepTimer => _sleepStatus;
+
+  /// État courant du minuteur de sommeil puis chacun de ses changements
+  /// (le temps restant change chaque seconde).
+  Stream<SleepTimerStatus> get sleepTimerStream => Stream.multi((controller) {
+    controller.add(_sleepStatus);
+    final subscription = _sleepChanges.stream.listen(controller.add);
+    controller.onCancel = subscription.cancel;
+  });
 
   /// Se termine quand les écritures d'historique en cours sont faites.
   Future<void> get historyWrites => _historyWrites;
@@ -283,6 +308,85 @@ class MelodixAudioHandler extends BaseAudioHandler {
         AudioServiceRepeatMode.group => PlaybackRepeat.all,
       });
 
+  // -------------------------------------------------- Minuteur de sommeil
+
+  /// Met la lecture en pause dans [duration], après une baisse progressive
+  /// du volume. Remplace le minuteur en cours.
+  Future<void> startSleepTimer(Duration duration) => _serial(() async {
+    _sleep.start(duration);
+    await _startSleepTicker();
+  });
+
+  /// Met la lecture en pause à la fin du morceau en cours.
+  Future<void> startSleepTimerAtEndOfTrack() => _serial(() async {
+    _sleep.startEndOfTrack();
+    await _startSleepTicker();
+  });
+
+  /// Annule le minuteur ; le volume est rétabli.
+  Future<void> cancelSleepTimer() => _serial(_endSleepTimer);
+
+  Future<void> _startSleepTicker() async {
+    _sleepTicker ??= Timer.periodic(sleepTick, (_) => _onSleepTick());
+    await _applySleepVolume();
+    _publishSleep();
+  }
+
+  Future<void> _endSleepTimer() async {
+    _sleep.cancel();
+    _sleepTicker?.cancel();
+    _sleepTicker = null;
+    await _setVolume(1);
+    _publishSleep();
+  }
+
+  void _onSleepTick() {
+    if (_sleep.isDue) {
+      _sleepTicker?.cancel();
+      _sleepTicker = null;
+      unawaited(_serial(_onSleepTimerDue));
+      return;
+    }
+    unawaited(_applySleepVolume());
+    _publishSleep();
+  }
+
+  Future<void> _onSleepTimerDue() async {
+    // Annulé ou relancé entre-temps : rien à faire.
+    if (!_sleep.isDue) {
+      return;
+    }
+    await _player.pause();
+    await _saveState();
+    await _endSleepTimer();
+  }
+
+  Future<void> _applySleepVolume() {
+    final duration = _info.duration;
+    return _setVolume(
+      _sleep.volume(
+        trackRemaining: duration == null ? null : duration - _player.position,
+      ),
+    );
+  }
+
+  Future<void> _setVolume(double volume) async {
+    if (volume == _volume) {
+      return;
+    }
+    _volume = volume;
+    await _player.setVolume(volume);
+  }
+
+  void _publishSleep() {
+    final status = _sleep.status;
+    if (status == _sleepStatus) {
+      return;
+    }
+    _sleepStatus = status;
+    _sleepChanges.add(status);
+  }
+
   /// Restaure la session enregistrée, en pause, à la position enregistrée.
   Future<void> restoreSession() => _serial(() async {
     final PlaybackSession? session;
@@ -306,6 +410,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
   });
 
   Future<void> dispose() async {
+    _sleepTicker?.cancel();
     _listens.finish();
     await _historyWrites;
     for (final subscription in _subscriptions) {
@@ -314,6 +419,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
     await _player.dispose();
     await _infoChanges.close();
     await _skipped.close();
+    await _sleepChanges.close();
   }
 
   // --------------------------------------------------------------- Interne
@@ -412,12 +518,20 @@ class MelodixAudioHandler extends BaseAudioHandler {
       return;
     }
     _listens.finish(completed: true);
+    // Minuteur « fin du morceau » : le morceau suivant est chargé en pause.
+    final stopHere = _sleep.isEndOfTrack;
+    if (stopHere) {
+      await _player.pause();
+    }
     if (_queue.next(userInitiated: false)) {
-      await _loadCurrent(autoplay: true);
+      await _loadCurrent(autoplay: !stopHere);
     } else {
       await _player.pause();
       _publish(status: PlaybackStatus.completed);
       await _saveState();
+    }
+    if (stopHere) {
+      await _endSleepTimer();
     }
   }
 

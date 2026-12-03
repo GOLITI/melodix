@@ -22,4 +22,7 @@ abstract final class SettingKeys {
   static const String playbackPositionMs = 'playback_position_ms';
   static const String playbackShuffle = 'playback_shuffle';
   static const String playbackRepeatMode = 'playback_repeat_mode';
+
+  /// Réglages de l'égaliseur (JSON versionné, voir `EqualizerSettings`).
+  static const String equalizer = 'audio_equalizer';
 }

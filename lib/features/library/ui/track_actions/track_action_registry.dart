@@ -1,3 +1,4 @@
+import 'package:melodix/features/audio_effects/ui/audio_effects_track_actions.dart';
 import 'package:melodix/features/favorites/ui/favorite_track_actions.dart';
 import 'package:melodix/features/library/ui/track_actions/library_track_actions.dart';
 import 'package:melodix/features/library/ui/track_actions/track_action.dart';
@@ -14,6 +15,7 @@ part 'track_action_registry.g.dart';
 @Riverpod(keepAlive: true)
 List<TrackAction> trackActions(Ref ref) => [
   ...ref.watch(playbackTrackActionsProvider),
+  ...ref.watch(audioEffectsTrackActionsProvider),
   ...ref.watch(favoriteTrackActionsProvider),
   ...ref.watch(playlistTrackActionsProvider),
   ...ref.watch(libraryTrackActionsProvider),

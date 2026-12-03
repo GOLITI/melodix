@@ -45,5 +45,8 @@ abstract interface class AudioPlayerPort {
 
   Future<void> seek(Duration position);
 
+  /// Volume de lecture, de 0 (muet) à 1 (plein).
+  Future<void> setVolume(double volume);
+
   Future<void> dispose();
 }

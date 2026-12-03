@@ -350,14 +350,6 @@
   "@back": {
     "description": "Bouton de retour."
   },
-  "alphabetIndex": "Index alphabétique",
-  "@alphabetIndex": {
-    "description": "Libellé d'accessibilité de l'index."
-  },
-  "nowPlayingTitle": "En cours de lecture",
-  "@nowPlayingTitle": {
-    "description": "Titre de l'écran du lecteur."
-  },
   "nothingPlaying": "Rien en cours de lecture",
   "@nothingPlaying": {
     "description": "Lecteur sans morceau."
@@ -1249,5 +1241,113 @@
   "deleteError": "Impossible de supprimer ce fichier.",
   "@deleteError": {
     "description": "Suppression en échec."
+  },
+  "equalizerTitle": "Égaliseur",
+  "@equalizerTitle": {
+    "description": "Titre de la carte égaliseur."
+  },
+  "equalizerEnabled": "Égaliseur activé",
+  "@equalizerEnabled": {
+    "description": "Interrupteur principal de l'égaliseur."
+  },
+  "equalizerUnsupported": "L'égaliseur n'est pas disponible sur cet appareil.",
+  "@equalizerUnsupported": {
+    "description": "Plateforme sans égaliseur (iOS)."
+  },
+  "equalizerPresets": "Profils sonores",
+  "@equalizerPresets": {
+    "description": "Titre des profils prédéfinis."
+  },
+  "equalizerPresetCustom": "Personnalisé",
+  "@equalizerPresetCustom": {
+    "description": "Profil : réglages manuels."
+  },
+  "equalizerPresetBassBoost": "Bass Boost",
+  "@equalizerPresetBassBoost": {
+    "description": "Profil : basses renforcées."
+  },
+  "equalizerPresetElectro": "Électro",
+  "@equalizerPresetElectro": {
+    "description": "Profil électro."
+  },
+  "equalizerPresetRock": "Rock",
+  "@equalizerPresetRock": {
+    "description": "Profil rock."
+  },
+  "equalizerPresetAcoustic": "Acoustique",
+  "@equalizerPresetAcoustic": {
+    "description": "Profil acoustique."
+  },
+  "equalizerPresetVocal": "Vocal",
+  "@equalizerPresetVocal": {
+    "description": "Profil voix."
+  },
+  "equalizerPresetClassical": "Classique",
+  "@equalizerPresetClassical": {
+    "description": "Profil classique."
+  },
+  "equalizerReset": "Remettre à 0 dB",
+  "@equalizerReset": {
+    "description": "Remet toutes les bandes à 0 dB."
+  },
+  "equalizerError": "Réglage de l'égaliseur non appliqué.",
+  "@equalizerError": {
+    "description": "Égaliseur en échec."
+  },
+  "sleepTimerTitle": "Minuteur de sommeil",
+  "@sleepTimerTitle": {
+    "description": "Titre de la carte minuteur."
+  },
+  "sleepTimerOffBody": "Choisissez quand arrêter la lecture. Le volume baisse doucement avant l'arrêt.",
+  "@sleepTimerOffBody": {
+    "description": "Explication, minuteur inactif."
+  },
+  "sleepTimerEndOfTrack": "Fin du morceau",
+  "@sleepTimerEndOfTrack": {
+    "description": "Puce : arrêt à la fin du morceau."
+  },
+  "sleepTimerCustom": "Personnalisé",
+  "@sleepTimerCustom": {
+    "description": "Puce : durée au choix."
+  },
+  "sleepTimerRemaining": "Arrêt de la lecture dans {time}",
+  "@sleepTimerRemaining": {
+    "description": "Compte à rebours.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "24:18"
+      }
+    }
+  },
+  "sleepTimerEndOfTrackActive": "Arrêt de la lecture à la fin du morceau",
+  "@sleepTimerEndOfTrackActive": {
+    "description": "Minuteur fin du morceau actif."
+  },
+  "sleepTimerCancel": "Annuler le minuteur",
+  "@sleepTimerCancel": {
+    "description": "Bouton d'annulation du minuteur."
+  },
+  "sleepTimerCustomTitle": "Durée du minuteur",
+  "@sleepTimerCustomTitle": {
+    "description": "Titre du choix de durée personnalisée."
+  },
+  "sleepTimerStart": "Démarrer",
+  "@sleepTimerStart": {
+    "description": "Démarre le minuteur personnalisé."
+  },
+  "sleepTimerBadge": "Minuteur de sommeil : {time}",
+  "@sleepTimerBadge": {
+    "description": "Pastille du lecteur (lecteur d'écran).",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "24:18"
+      }
+    }
+  },
+  "settingsAudioLabel": "Audio",
+  "@settingsAudioLabel": {
+    "description": "Section Audio des paramètres."
   }
 }
