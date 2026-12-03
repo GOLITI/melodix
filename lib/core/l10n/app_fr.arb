@@ -1098,5 +1098,156 @@
         "type": "int"
       }
     }
+  },
+  "trackActionShare": "Partager",
+  "@trackActionShare": {
+    "description": "Action : partager le fichier audio."
+  },
+  "trackActionHide": "Masquer de la bibliothèque",
+  "@trackActionHide": {
+    "description": "Action : masquer le morceau."
+  },
+  "hiddenTrack": "« {title} » masqué.",
+  "@hiddenTrack": {
+    "description": "Après masquage d'un morceau.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenTracks": "{count, plural, =1{1 morceau masqué.} other{{count} morceaux masqués.}}",
+  "@hiddenTracks": {
+    "description": "Après masquage d'une sélection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareError": "Impossible de partager ce fichier.",
+  "@shareError": {
+    "description": "Partage en échec (fichier absent)."
+  },
+  "addedPlayNextCount": "{count, plural, =1{1 morceau sera lu ensuite.} other{{count} morceaux seront lus ensuite.}}",
+  "@addedPlayNextCount": {
+    "description": "Sélection lue ensuite.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addedToQueueCount": "{count, plural, =1{1 morceau ajouté à la file.} other{{count} morceaux ajoutés à la file.}}",
+  "@addedToQueueCount": {
+    "description": "Sélection ajoutée à la file.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesAddedCount": "{count, plural, =1{1 morceau ajouté aux favoris.} other{{count} morceaux ajoutés aux favoris.}}",
+  "@favoritesAddedCount": {
+    "description": "Sélection ajoutée aux favoris.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesRemovedCount": "{count, plural, =1{1 morceau retiré des favoris.} other{{count} morceaux retirés des favoris.}}",
+  "@favoritesRemovedCount": {
+    "description": "Sélection retirée des favoris.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionFavorites": "Favoris",
+  "@selectionFavorites": {
+    "description": "Infobulle : bascule favoris de la sélection."
+  },
+  "hiddenTracksTitle": "Morceaux masqués",
+  "@hiddenTracksTitle": {
+    "description": "Titre de l'écran et entrée des paramètres."
+  },
+  "hiddenTracksEmpty": "Aucun morceau masqué",
+  "@hiddenTracksEmpty": {
+    "description": "État vide."
+  },
+  "hiddenTracksEmptyBody": "Les morceaux masqués depuis le menu ⋮ d'un morceau apparaissent ici.",
+  "@hiddenTracksEmptyBody": {
+    "description": "État vide : explication."
+  },
+  "unhide": "Réafficher",
+  "@unhide": {
+    "description": "Bouton : réafficher un morceau masqué."
+  },
+  "unhiddenTrack": "« {title} » réaffiché.",
+  "@unhiddenTrack": {
+    "description": "Après réaffichage.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLibraryLabel": "Bibliothèque",
+  "@settingsLibraryLabel": {
+    "description": "Section des paramètres."
+  },
+  "trackActionDelete": "Supprimer",
+  "@trackActionDelete": {
+    "description": "Action : supprimer définitivement le fichier."
+  },
+  "deleteTrackTitle": "Supprimer définitivement « {title} » ?",
+  "@deleteTrackTitle": {
+    "description": "Confirmation de suppression d'un morceau.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTracksTitle": "Supprimer définitivement {count} morceaux ?",
+  "@deleteTracksTitle": {
+    "description": "Confirmation de suppression d'une sélection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteTracksBody": "Les fichiers seront effacés du téléphone, avec leurs écoutes. Cette action est irréversible.",
+  "@deleteTracksBody": {
+    "description": "Texte de la confirmation de suppression."
+  },
+  "deleteConfirm": "Supprimer",
+  "@deleteConfirm": {
+    "description": "Bouton de confirmation de suppression."
+  },
+  "deletedTrack": "« {title} » supprimé.",
+  "@deletedTrack": {
+    "description": "Après suppression d'un morceau.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedTracks": "{count, plural, =1{1 morceau supprimé.} other{{count} morceaux supprimés.}}",
+  "@deletedTracks": {
+    "description": "Après suppression d'une sélection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteError": "Impossible de supprimer ce fichier.",
+  "@deleteError": {
+    "description": "Suppression en échec."
   }
 }

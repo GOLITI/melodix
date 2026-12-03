@@ -303,6 +303,24 @@ void main() {
   group('suppression', () {
     setUp(() => queue.replace(tracks, startIndex: 2));
 
+    test('morceaux supprimés : toutes leurs entrées retirées', () {
+      queue.addToEnd([tracks[0]]);
+
+      expect(queue.removeTracks({1, 5}), isFalse);
+      expect(ids(), [2, 3, 4]);
+      expect(queue.current!.id, 3);
+    });
+
+    test('morceau courant supprimé : le suivant restant devient courant', () {
+      expect(queue.removeTracks({3, 4}), isTrue);
+      expect(ids(), [1, 2, 5]);
+      expect(queue.current!.id, 5);
+
+      expect(queue.removeTracks({1, 2, 5}), isTrue);
+      expect(queue.isEmpty, isTrue);
+      expect(queue.current, isNull);
+    });
+
     test('avant le morceau courant', () {
       queue.removeAt(0);
 

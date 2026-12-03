@@ -224,6 +224,7 @@ class _HistoryList extends ConsumerWidget {
                 confirmDismiss: (_) => onDelete(entry),
                 child: TrackTile(
                   track: track,
+                  swipeable: false,
                   isCurrent: track.id == currentId,
                   isPlaying: playing,
                   subtitle:

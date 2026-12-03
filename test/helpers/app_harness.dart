@@ -8,6 +8,8 @@ import 'package:melodix/data/audio/audio_handler_provider.dart';
 import 'package:melodix/data/audio/melodix_audio_handler.dart';
 import 'package:melodix/data/datasources/system/artwork_cache_impl.dart';
 import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.dart';
+import 'package:melodix/data/datasources/system/file_deletion_impl.dart';
+import 'package:melodix/data/datasources/system/file_share_impl.dart';
 import 'package:melodix/data/datasources/system/file_system_audio_scanner.dart';
 import 'package:melodix/data/datasources/system/permission_service_impl.dart';
 import 'package:melodix/data/repositories/favorites_repository_impl.dart';
@@ -29,6 +31,7 @@ import 'library_fakes.dart';
 import 'playback_fakes.dart';
 import 'playlist_fakes.dart';
 import 'search_fakes.dart';
+import 'share_fakes.dart';
 import 'stats_fakes.dart';
 
 /// Dépendances simulées de l'application pour les tests de widgets.
@@ -82,6 +85,8 @@ final class AppFakes {
   DateTime now = DateTime(2026, 12, 3, 10);
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
   final FakeArtworkCache artworkCache = FakeArtworkCache();
+  final FakeFileShare share = FakeFileShare();
+  final FakeFileDeletion deletion = FakeFileDeletion();
 
   /// Lecteur réel branché sur un moteur audio simulé.
   final FakeAudioPlayer player = FakeAudioPlayer();
@@ -101,6 +106,8 @@ final class AppFakes {
     audioScannerServiceProvider.overrideWithValue(scanner),
     metadataExtractorProvider.overrideWithValue(extractor),
     artworkCacheProvider.overrideWithValue(artworkCache),
+    fileShareProvider.overrideWithValue(share),
+    fileDeletionProvider.overrideWithValue(deletion),
     audioHandlerProvider.overrideWith((ref) async => audioHandler),
   ];
 }

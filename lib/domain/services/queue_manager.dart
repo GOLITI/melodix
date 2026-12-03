@@ -236,6 +236,19 @@ final class QueueManager {
     }
   }
 
+  /// Retire toutes les entrées des morceaux [trackIds] (morceaux
+  /// supprimés). Retourne vrai si le morceau courant en faisait partie : le
+  /// suivant restant devient courant.
+  bool removeTracks(Set<int> trackIds) {
+    final currentRemoved = trackIds.contains(current?.id);
+    for (var index = _playOrder.length - 1; index >= 0; index--) {
+      if (trackIds.contains(_playOrder[index].track.id)) {
+        removeAt(index);
+      }
+    }
+    return currentRemoved;
+  }
+
   /// Insère [track] à la position [index] de l'ordre de lecture (annulation
   /// d'une suppression) ; le morceau courant ne change pas.
   void insertAt(int index, Track track) {

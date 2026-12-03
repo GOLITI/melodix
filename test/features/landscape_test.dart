@@ -6,6 +6,7 @@ import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/domain/entities/audio_permission_status.dart';
 import 'package:melodix/domain/entities/listening_stats.dart';
 import 'package:melodix/domain/entities/play_history.dart';
+import 'package:melodix/features/library/ui/widgets/selection_bar.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/favorites_fakes.dart';
@@ -113,6 +114,7 @@ void main() {
     await go(tester, AppRoutes.mostPlayed);
     await go(tester, AppRoutes.history);
     await go(tester, AppRoutes.stats);
+    await go(tester, AppRoutes.hiddenTracks);
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
     await go(tester, AppRoutes.queue);
@@ -125,7 +127,10 @@ void main() {
     await tester.longPress(find.widgetWithText(ListTile, 'Morceau 2'));
     await tester.pumpAndSettle();
 
-    expect(find.text('1 sélectionné'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(SelectionBar), matching: find.text('1')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

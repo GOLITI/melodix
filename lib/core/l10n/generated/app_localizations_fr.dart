@@ -860,4 +860,136 @@ class AppLocalizationsFr extends AppLocalizations {
   String statsChartValue(String label, int minutes) {
     return '$label : $minutes min';
   }
+
+  @override
+  String get trackActionShare => 'Partager';
+
+  @override
+  String get trackActionHide => 'Masquer de la bibliothèque';
+
+  @override
+  String hiddenTrack(String title) {
+    return '« $title » masqué.';
+  }
+
+  @override
+  String hiddenTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux masqués.',
+      one: '1 morceau masqué.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareError => 'Impossible de partager ce fichier.';
+
+  @override
+  String addedPlayNextCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux seront lus ensuite.',
+      one: '1 morceau sera lu ensuite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addedToQueueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux ajoutés à la file.',
+      one: '1 morceau ajouté à la file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoritesAddedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux ajoutés aux favoris.',
+      one: '1 morceau ajouté aux favoris.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoritesRemovedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux retirés des favoris.',
+      one: '1 morceau retiré des favoris.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selectionFavorites => 'Favoris';
+
+  @override
+  String get hiddenTracksTitle => 'Morceaux masqués';
+
+  @override
+  String get hiddenTracksEmpty => 'Aucun morceau masqué';
+
+  @override
+  String get hiddenTracksEmptyBody =>
+      'Les morceaux masqués depuis le menu ⋮ d\'un morceau apparaissent ici.';
+
+  @override
+  String get unhide => 'Réafficher';
+
+  @override
+  String unhiddenTrack(String title) {
+    return '« $title » réaffiché.';
+  }
+
+  @override
+  String get settingsLibraryLabel => 'Bibliothèque';
+
+  @override
+  String get trackActionDelete => 'Supprimer';
+
+  @override
+  String deleteTrackTitle(String title) {
+    return 'Supprimer définitivement « $title » ?';
+  }
+
+  @override
+  String deleteTracksTitle(int count) {
+    return 'Supprimer définitivement $count morceaux ?';
+  }
+
+  @override
+  String get deleteTracksBody =>
+      'Les fichiers seront effacés du téléphone, avec leurs écoutes. Cette action est irréversible.';
+
+  @override
+  String get deleteConfirm => 'Supprimer';
+
+  @override
+  String deletedTrack(String title) {
+    return '« $title » supprimé.';
+  }
+
+  @override
+  String deletedTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux supprimés.',
+      one: '1 morceau supprimé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteError => 'Impossible de supprimer ce fichier.';
 }

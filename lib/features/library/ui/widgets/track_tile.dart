@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
+import 'package:melodix/core/theme/app_theme.dart';
 import 'package:melodix/core/widgets/playing_indicator.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/features/favorites/controllers/favorites_controller.dart';
 import 'package:melodix/features/favorites/ui/favorite_button.dart';
 import 'package:melodix/features/library/controllers/track_selection_controller.dart';
 import 'package:melodix/features/library/ui/widgets/artwork.dart';
 import 'package:melodix/features/library/ui/widgets/library_format.dart';
+import 'package:melodix/features/playback/controllers/player_controller.dart';
 
 /// Ligne de morceau de hauteur fixe ([extent]) : pochette (ou numéro de
 /// piste), titre, artiste et album, durée et menu d'actions. Un appui lance
@@ -15,6 +20,9 @@ import 'package:melodix/features/library/ui/widgets/library_format.dart';
 ///
 /// Sélection multiple : un appui long sélectionne la ligne ; pendant la
 /// sélection, un appui la sélectionne ou la désélectionne.
+///
+/// Glissements ([swipeable]) : vers la fin, ajout à la file ; vers le
+/// début, favori. La ligne revient ensuite à sa place.
 class TrackTile extends ConsumerWidget {
   const TrackTile({
     required this.track,
@@ -25,6 +33,7 @@ class TrackTile extends ConsumerWidget {
     this.subtitle,
     this.leading,
     this.dragHandle,
+    this.swipeable = true,
     super.key,
   });
 
@@ -51,6 +60,9 @@ class TrackTile extends ConsumerWidget {
 
   /// Poignée de réorganisation, avant la pochette (playlists).
   final Widget? dragHandle;
+
+  /// Glissements file / favori (désactivés là où le glissement supprime).
+  final bool swipeable;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -145,9 +157,113 @@ class TrackTile extends ConsumerWidget {
       onTap: selecting ? () => selection.toggle(track) : onTap ?? onShowActions,
       onLongPress: () => selection.toggle(track),
     );
-    return SizedBox(
+    final row = SizedBox(
       height: extent,
       child: track.isAvailable ? tile : Opacity(opacity: 0.6, child: tile),
+    );
+    if (!swipeable || selecting) {
+      return row;
+    }
+    final favorite = ref.watch(isFavoriteProvider(track.id));
+    return Dismissible(
+      key: ValueKey(('swipe', track.id)),
+      dismissThresholds: const {
+        DismissDirection.startToEnd: 0.3,
+        DismissDirection.endToStart: 0.3,
+      },
+      confirmDismiss: (direction) async {
+        if (direction == DismissDirection.startToEnd) {
+          _addToQueue(context, ref);
+        } else {
+          await _toggleFavorite(context);
+        }
+        return false;
+      },
+      background: _SwipeBackground(
+        icon: Icons.queue_music,
+        label: l10n.trackActionAddToQueue,
+        alignment: AlignmentDirectional.centerStart,
+      ),
+      secondaryBackground: _SwipeBackground(
+        icon: favorite ? Icons.heart_broken_outlined : Icons.favorite,
+        label: favorite ? l10n.favoriteRemove : l10n.favoriteAdd,
+        alignment: AlignmentDirectional.centerEnd,
+      ),
+      child: row,
+    );
+  }
+
+  void _addToQueue(BuildContext context, WidgetRef ref) {
+    unawaited(ref.read(playerControllerProvider.notifier).addToEnd(track));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).addedToQueue(track.title)),
+        ),
+      );
+  }
+
+  Future<void> _toggleFavorite(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+    final added = await toggleFavorite(context, track.id);
+    if (added == null) {
+      return;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            added
+                ? l10n.favoriteAdded(track.title)
+                : l10n.favoriteRemoved(track.title),
+          ),
+        ),
+      );
+  }
+}
+
+/// Fond révélé par un glissement : icône et libellé ambre.
+class _SwipeBackground extends StatelessWidget {
+  const _SwipeBackground({
+    required this.icon,
+    required this.label,
+    required this.alignment,
+  });
+
+  final IconData icon;
+  final String label;
+  final AlignmentDirectional alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final start = alignment == AlignmentDirectional.centerStart;
+    return Container(
+      alignment: alignment,
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: BoxDecoration(
+        color: colors.secondaryContainer,
+        borderRadius: BorderRadius.circular(AppRadius.medium),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        textDirection: start ? null : TextDirection.rtl,
+        children: [
+          Icon(icon, color: colors.onSecondaryContainer),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: colors.onSecondaryContainer,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

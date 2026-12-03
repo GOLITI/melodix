@@ -5,6 +5,11 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
+    <!-- Suppression d'un morceau jusqu'à Android 9 ; ensuite, la
+         suppression passe par la confirmation du système (MediaStore). -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <!-- Lecture en arrière-plan : service de premier plan de type lecture
          média (audio_service). La notification de session média est
          exemptée de POST_NOTIFICATIONS : aucune autre permission. -->

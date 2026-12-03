@@ -75,6 +75,10 @@ class PlayerController extends _$PlayerController {
 
   /// Vide la suite ; le morceau courant continue.
   Future<void> clearUpcoming() async => (await _handler).clearUpcoming();
+
+  /// Retire de la file des morceaux supprimés.
+  Future<void> removeTracks(Set<int> trackIds) async =>
+      (await _handler).removeTracks(trackIds);
 }
 
 /// Position du morceau courant (diffusée à part : elle change en continu).

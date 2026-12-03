@@ -53,4 +53,29 @@ class FavoritesDao extends DatabaseAccessor<AppDatabase>
 
   Future<void> remove(int trackId) =>
       (delete(favorites)..where((row) => row.trackId.equals(trackId))).go();
+
+  /// [add] pour plusieurs morceaux, en une transaction.
+  Future<void> addAll(Iterable<int> trackIds, DateTime addedAt) => batch((
+    batch,
+  ) {
+    batch.insertAll(favorites, [
+      for (final trackId in trackIds.toSet())
+        FavoritesCompanion.insert(trackId: Value(trackId), addedAt: addedAt),
+    ], mode: InsertMode.insertOrIgnore);
+  });
+
+  /// [remove] pour plusieurs morceaux, par paquets, en une transaction.
+  Future<void> removeAll(Iterable<int> trackIds) => transaction(() async {
+    final ids = trackIds.toSet().toList();
+    for (var start = 0; start < ids.length; start += _chunkSize) {
+      final chunk = ids.sublist(
+        start,
+        (start + _chunkSize).clamp(0, ids.length),
+      );
+      await (delete(favorites)..where((row) => row.trackId.isIn(chunk))).go();
+    }
+  });
+
+  /// Nombre maximal de valeurs par clause `IN`.
+  static const int _chunkSize = 500;
 }

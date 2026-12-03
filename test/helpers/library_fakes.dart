@@ -344,8 +344,47 @@ final class FakeLibraryRepository implements LibraryRepository {
     markedUnavailable.addAll(filePaths);
   }
 
+  /// Morceaux masqués.
+  final Set<int> hiddenIds = {};
+
+  /// Erreur levée par [setHidden].
+  Failure? hideError;
+
   @override
-  Future<int> deleteTracks(Iterable<String> filePaths) async => 0;
+  Future<void> setHidden(Iterable<int> trackIds, {required bool hidden}) async {
+    if (hideError case final failure?) {
+      throw failure;
+    }
+    hidden ? hiddenIds.addAll(trackIds) : hiddenIds.removeAll(trackIds);
+    _hiddenChanges.add(null);
+  }
+
+  final StreamController<void> _hiddenChanges = StreamController.broadcast();
+
+  List<Track> get _hidden => [
+    for (final track in tracks)
+      if (hiddenIds.contains(track.id)) track,
+  ];
+
+  @override
+  Stream<List<Track>> watchHiddenTracks() async* {
+    if (error case final failure?) {
+      throw failure;
+    }
+    yield _hidden;
+    await for (final _ in _hiddenChanges.stream) {
+      yield _hidden;
+    }
+  }
+
+  /// Chemins supprimés de la base.
+  final List<String> deletedPaths = [];
+
+  @override
+  Future<int> deleteTracks(Iterable<String> filePaths) async {
+    deletedPaths.addAll(filePaths);
+    return filePaths.length;
+  }
 
   @override
   Future<Set<String>> artworkPaths() async => {};

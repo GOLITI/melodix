@@ -325,6 +325,36 @@ void main() {
     expect(states, contains(PlaybackStatus.playing));
   });
 
+  group('morceaux supprimés', () {
+    test('hors du morceau courant : retirés sans interrompre', () async {
+      await handler.playTracks(tracks);
+      await handler.removeTracks({2, 4});
+
+      expect(handler.info.queue.map((track) => track.id), [1, 3]);
+      expect(currentId(), 1);
+      expect(player.loaded, ['/m/1.mp3']);
+      expect(session.savedTracks, hasLength(2));
+    });
+
+    test('morceau courant : le suivant est chargé et joué', () async {
+      await handler.playTracks(tracks, startIndex: 1);
+      await handler.removeTracks({2});
+
+      expect(currentId(), 3);
+      expect(handler.info.status, PlaybackStatus.playing);
+      expect(player.loaded.last, '/m/3.mp3');
+    });
+
+    test('toute la file : lecture arrêtée', () async {
+      await handler.playTracks(tracks);
+      await handler.removeTracks({1, 2, 3, 4});
+
+      expect(handler.info.queue, isEmpty);
+      expect(handler.info.status, PlaybackStatus.idle);
+      expect(session.savedTracks, isEmpty);
+    });
+  });
+
   group('historique d’écoute', () {
     /// Avance l'horloge pendant la lecture, par pas de 5 secondes.
     void play(Duration duration) {

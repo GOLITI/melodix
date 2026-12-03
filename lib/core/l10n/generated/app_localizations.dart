@@ -1405,6 +1405,150 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{label} : {minutes} min'**
   String statsChartValue(String label, int minutes);
+
+  /// Action : partager le fichier audio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get trackActionShare;
+
+  /// Action : masquer le morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer de la bibliothèque'**
+  String get trackActionHide;
+
+  /// Après masquage d'un morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » masqué.'**
+  String hiddenTrack(String title);
+
+  /// Après masquage d'une sélection.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau masqué.} other{{count} morceaux masqués.}}'**
+  String hiddenTracks(int count);
+
+  /// Partage en échec (fichier absent).
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de partager ce fichier.'**
+  String get shareError;
+
+  /// Sélection lue ensuite.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau sera lu ensuite.} other{{count} morceaux seront lus ensuite.}}'**
+  String addedPlayNextCount(int count);
+
+  /// Sélection ajoutée à la file.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau ajouté à la file.} other{{count} morceaux ajoutés à la file.}}'**
+  String addedToQueueCount(int count);
+
+  /// Sélection ajoutée aux favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau ajouté aux favoris.} other{{count} morceaux ajoutés aux favoris.}}'**
+  String favoritesAddedCount(int count);
+
+  /// Sélection retirée des favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau retiré des favoris.} other{{count} morceaux retirés des favoris.}}'**
+  String favoritesRemovedCount(int count);
+
+  /// Infobulle : bascule favoris de la sélection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get selectionFavorites;
+
+  /// Titre de l'écran et entrée des paramètres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Morceaux masqués'**
+  String get hiddenTracksTitle;
+
+  /// État vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun morceau masqué'**
+  String get hiddenTracksEmpty;
+
+  /// État vide : explication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les morceaux masqués depuis le menu ⋮ d\'un morceau apparaissent ici.'**
+  String get hiddenTracksEmptyBody;
+
+  /// Bouton : réafficher un morceau masqué.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réafficher'**
+  String get unhide;
+
+  /// Après réaffichage.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » réaffiché.'**
+  String unhiddenTrack(String title);
+
+  /// Section des paramètres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bibliothèque'**
+  String get settingsLibraryLabel;
+
+  /// Action : supprimer définitivement le fichier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get trackActionDelete;
+
+  /// Confirmation de suppression d'un morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement « {title} » ?'**
+  String deleteTrackTitle(String title);
+
+  /// Confirmation de suppression d'une sélection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement {count} morceaux ?'**
+  String deleteTracksTitle(int count);
+
+  /// Texte de la confirmation de suppression.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les fichiers seront effacés du téléphone, avec leurs écoutes. Cette action est irréversible.'**
+  String get deleteTracksBody;
+
+  /// Bouton de confirmation de suppression.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get deleteConfirm;
+
+  /// Après suppression d'un morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » supprimé.'**
+  String deletedTrack(String title);
+
+  /// Après suppression d'une sélection.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 morceau supprimé.} other{{count} morceaux supprimés.}}'**
+  String deletedTracks(int count);
+
+  /// Suppression en échec.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de supprimer ce fichier.'**
+  String get deleteError;
 }
 
 class _AppLocalizationsDelegate

@@ -59,4 +59,25 @@ final class FakeFavoritesRepository implements FavoritesRepository {
     }
     _changes.add(null);
   }
+
+  @override
+  Future<void> setFavorites(
+    Iterable<int> trackIds, {
+    required bool isFavorite,
+  }) async {
+    if (writeError case final error?) {
+      throw error;
+    }
+    for (final trackId in trackIds) {
+      final present = ids.contains(trackId);
+      if (isFavorite && !present) {
+        if (lookup(trackId) case final track?) {
+          _favorites.insert(0, track);
+        }
+      } else if (!isFavorite && present) {
+        _favorites.removeWhere((track) => track.id == trackId);
+      }
+    }
+    _changes.add(null);
+  }
 }

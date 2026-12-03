@@ -556,6 +556,29 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
     }
   }
 
+  Stream<List<Track>> watchHiddenTracks() =>
+      (select(tracks).join([
+              innerJoin(artists, artists.id.equalsExp(tracks.artistId)),
+              innerJoin(albums, albums.id.equalsExp(tracks.albumId)),
+            ])
+            ..where(tracks.isHidden.equals(true))
+            ..orderBy([
+              OrderingTerm.asc(tracks.titleNormalized),
+              OrderingTerm.asc(tracks.id),
+            ]))
+          .map(_readTrack)
+          .watch();
+
+  /// Masque ou réaffiche des morceaux, par paquets, en une transaction.
+  Future<void> setHidden(Iterable<int> trackIds, {required bool hidden}) =>
+      transaction(() async {
+        for (final chunk in _chunks(trackIds.toSet().toList())) {
+          await (update(tracks)..where((row) => row.id.isIn(chunk))).write(
+            TracksCompanion(isHidden: Value(hidden)),
+          );
+        }
+      });
+
   Future<int> deleteTracks(Iterable<String> filePaths) {
     final paths = filePaths.toList();
     if (paths.isEmpty) {
@@ -612,7 +635,7 @@ class LibraryDao extends DatabaseAccessor<AppDatabase> with _$LibraryDaoMixin {
     }
   }
 
-  static Iterable<List<String>> _chunks(List<String> values) sync* {
+  static Iterable<List<T>> _chunks<T>(List<T> values) sync* {
     for (var start = 0; start < values.length; start += _chunkSize) {
       yield values.sublist(
         start,

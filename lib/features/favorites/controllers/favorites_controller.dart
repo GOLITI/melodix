@@ -1,6 +1,7 @@
 import 'package:melodix/data/repositories/favorites_repository_impl.dart';
 import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/usecases/toggle_favorite.dart';
+import 'package:melodix/domain/usecases/track_batch_actions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'favorites_controller.g.dart';
@@ -41,5 +42,13 @@ class FavoritesController extends _$FavoritesController {
       trackId,
       isFavorite: ids.contains(trackId),
     );
+  }
+
+  /// Favoris d'une sélection : retire si tous sont favoris, ajoute sinon.
+  /// Retourne vrai si les morceaux ont été ajoutés.
+  Future<bool> toggleAll(List<int> trackIds) async {
+    final repository = ref.read(favoritesRepositoryProvider);
+    final ids = await repository.watchFavoriteIds().first;
+    return ToggleFavorites(repository)(trackIds, favoriteIds: ids);
   }
 }

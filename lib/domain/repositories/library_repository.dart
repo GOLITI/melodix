@@ -55,6 +55,14 @@ abstract interface class LibraryRepository {
 
   Future<void> markUnavailable(Iterable<String> filePaths);
 
+  /// Masque ([hidden] vrai) ou réaffiche des morceaux. Un morceau masqué
+  /// disparaît de toutes les listes, sans toucher au fichier, et reste
+  /// masqué après un rescan.
+  Future<void> setHidden(Iterable<int> trackIds, {required bool hidden});
+
+  /// Morceaux masqués, par titre.
+  Stream<List<Track>> watchHiddenTracks();
+
   /// Supprime les morceaux puis les albums et artistes devenus orphelins.
   /// Retourne le nombre de morceaux supprimés.
   Future<int> deleteTracks(Iterable<String> filePaths);

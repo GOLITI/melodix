@@ -39,7 +39,7 @@ final class PlayerControllerProvider
   PlayerController create() => PlayerController();
 }
 
-String _$playerControllerHash() => r'6f419b4800b046ec7bf10e7f7469f999e495b7bf';
+String _$playerControllerHash() => r'78fc3b8af92cf7c69a863dac3088bdfa35676f2a';
 
 /// ViewModel du lecteur : l'unique état de lecture de l'application, lu par
 /// Now Playing, le mini lecteur et les listes, et les commandes associées.

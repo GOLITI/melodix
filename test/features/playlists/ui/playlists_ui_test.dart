@@ -230,16 +230,14 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, 'One More Time'));
     await tester.pumpAndSettle();
     expect(find.byType(SelectionBar), findsOneWidget);
-    expect(find.text('2 sélectionnés'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(SelectionBar), matching: find.text('2')),
+      findsOneWidget,
+    );
     // Pendant la sélection, un appui ne lance pas la lecture.
     expect(fakes.audioHandler.info.currentTrack, isNull);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(SelectionBar),
-        matching: find.text('Playlists'),
-      ),
-    );
+    await tester.tap(find.byTooltip('Ajouter à une playlist'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Route'));
     await tester.pumpAndSettle();

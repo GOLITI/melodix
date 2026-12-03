@@ -8,12 +8,12 @@ part of 'library_track_actions.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Actions de morceau apportées par la bibliothèque (F1).
+/// Actions de morceau apportées par la bibliothèque (F1, F9).
 
 @ProviderFor(libraryTrackActions)
 final libraryTrackActionsProvider = LibraryTrackActionsProvider._();
 
-/// Actions de morceau apportées par la bibliothèque (F1).
+/// Actions de morceau apportées par la bibliothèque (F1, F9).
 
 final class LibraryTrackActionsProvider
     extends
@@ -23,7 +23,7 @@ final class LibraryTrackActionsProvider
           List<TrackAction>
         >
     with $Provider<List<TrackAction>> {
-  /// Actions de morceau apportées par la bibliothèque (F1).
+  /// Actions de morceau apportées par la bibliothèque (F1, F9).
   LibraryTrackActionsProvider._()
     : super(
         from: null,
@@ -59,4 +59,4 @@ final class LibraryTrackActionsProvider
 }
 
 String _$libraryTrackActionsHash() =>
-    r'4db34794feb4b529fc00c666fe9d67fd1acfa8cc';
+    r'f28de5ef0e5aebb57542583d186ddff3c55cabc2';

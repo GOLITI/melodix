@@ -227,6 +227,24 @@ class MelodixAudioHandler extends BaseAudioHandler {
     await _commitQueue();
   });
 
+  /// Retire de la file les morceaux supprimés ([trackIds]). Si le morceau
+  /// courant en fait partie, le suivant est chargé (ou la lecture s'arrête).
+  Future<void> removeTracks(Set<int> trackIds) => _serial(() async {
+    if (!_queue.removeTracks(trackIds)) {
+      await _commitQueue();
+      return;
+    }
+    _listens.finish();
+    await _saveQueue();
+    if (_queue.isEmpty) {
+      await _player.stop();
+      _publish(status: PlaybackStatus.idle);
+      await _saveState();
+      return;
+    }
+    await _loadCurrent(autoplay: _engine.playing);
+  });
+
   /// Retire les morceaux après le morceau courant.
   Future<void> clearUpcoming() => _serial(() async {
     _queue.clearUpcoming();

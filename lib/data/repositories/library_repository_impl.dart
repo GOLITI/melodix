@@ -83,6 +83,14 @@ final class LibraryRepositoryImpl implements LibraryRepository {
       guardFailure(_writeError, () => _dao.markUnavailable(filePaths));
 
   @override
+  Future<void> setHidden(Iterable<int> trackIds, {required bool hidden}) =>
+      guardFailure(_writeError, () => _dao.setHidden(trackIds, hidden: hidden));
+
+  @override
+  Stream<List<Track>> watchHiddenTracks() =>
+      guardFailureStream(_readError, _dao.watchHiddenTracks());
+
+  @override
   Future<int> deleteTracks(Iterable<String> filePaths) =>
       guardFailure(_writeError, () => _dao.deleteTracks(filePaths));
 

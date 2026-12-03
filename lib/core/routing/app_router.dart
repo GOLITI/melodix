@@ -7,6 +7,7 @@ import 'package:melodix/features/history/ui/history_screen.dart';
 import 'package:melodix/features/history/ui/listening_playlists_screens.dart';
 import 'package:melodix/features/library/ui/album_detail_screen.dart';
 import 'package:melodix/features/library/ui/artist_detail_screen.dart';
+import 'package:melodix/features/library/ui/hidden_tracks_screen.dart';
 import 'package:melodix/features/library/ui/library_screen.dart';
 import 'package:melodix/features/playback/ui/now_playing_screen.dart';
 import 'package:melodix/features/playlists/ui/playlist_detail_screen.dart';
@@ -59,6 +60,12 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.settings,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const SettingsScreen(),
+        routes: [
+          GoRoute(
+            path: 'hidden',
+            builder: (context, state) => const HiddenTracksScreen(),
+          ),
+        ],
       ),
       ShellRoute(
         builder: (context, state, child) =>

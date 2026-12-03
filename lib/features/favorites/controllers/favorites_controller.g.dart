@@ -227,7 +227,7 @@ final class FavoritesControllerProvider
 }
 
 String _$favoritesControllerHash() =>
-    r'374d4b68736c1e45aa6877ab9ec3c419f472409c';
+    r'fd31ad2a2696b55855b82b55279d8b0f41306f26';
 
 /// Commandes des favoris. Une écriture qui échoue lève sa `Failure` à
 /// l'appelant, qui l'affiche.

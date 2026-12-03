@@ -31,6 +31,16 @@ final class FavoritesRepositoryImpl implements FavoritesRepository {
         _writeError,
         () => isFavorite ? _dao.add(trackId, _clock()) : _dao.remove(trackId),
       );
+
+  @override
+  Future<void> setFavorites(
+    Iterable<int> trackIds, {
+    required bool isFavorite,
+  }) => guardFailure(
+    _writeError,
+    () =>
+        isFavorite ? _dao.addAll(trackIds, _clock()) : _dao.removeAll(trackIds),
+  );
 }
 
 @Riverpod(keepAlive: true)
