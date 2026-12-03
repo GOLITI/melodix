@@ -163,10 +163,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanFull => 'Analyse complète';
 
   @override
-  String get scanFullHint =>
-      'Relit tous les fichiers et retire ceux qui ont disparu.';
-
-  @override
   String unavailableCount(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -739,4 +735,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get filtersNoMatch => 'Aucun morceau ne correspond aux filtres.';
+
+  @override
+  String get navHistory => 'Historique';
+
+  @override
+  String get historyEmpty => 'Aucune écoute pour l\'instant';
+
+  @override
+  String get historyEmptyBody =>
+      'Les morceaux écoutés au moins 30 secondes apparaîtront ici.';
+
+  @override
+  String get historyToday => 'Aujourd\'hui';
+
+  @override
+  String get historyYesterday => 'Hier';
+
+  @override
+  String get historyClear => 'Effacer l\'historique';
+
+  @override
+  String get historyClearTitle => 'Effacer l\'historique ?';
+
+  @override
+  String get historyClearBody =>
+      'Toutes les écoutes seront supprimées. Vos morceaux restent dans la bibliothèque.';
+
+  @override
+  String get historyCleared => 'Historique effacé';
+
+  @override
+  String historyRemoved(String title) {
+    return '« $title » retiré de l\'historique';
+  }
+
+  @override
+  String get historyMenu => 'Options de l\'historique';
+
+  @override
+  String get recentlyPlayed => 'Récemment écoutés';
+
+  @override
+  String get recentlyPlayedEmpty => 'Aucun morceau écouté pour l\'instant';
+
+  @override
+  String get mostPlayed => 'Plus écoutés';
+
+  @override
+  String playCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count écoutes',
+      one: '1 écoute',
+    );
+    return '$_temp0';
+  }
 }

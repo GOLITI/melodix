@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/core/routing/app_shell.dart';
 import 'package:melodix/features/favorites/ui/favorites_screen.dart';
+import 'package:melodix/features/history/ui/history_screen.dart';
+import 'package:melodix/features/history/ui/listening_playlists_screens.dart';
 import 'package:melodix/features/library/ui/album_detail_screen.dart';
 import 'package:melodix/features/library/ui/artist_detail_screen.dart';
 import 'package:melodix/features/library/ui/library_screen.dart';
@@ -74,12 +76,24 @@ GoRouter appRouter(Ref ref) {
                 builder: (context, state) => const FavoritesScreen(),
               ),
               GoRoute(
+                path: 'history',
+                builder: (context, state) => const HistoryScreen(),
+              ),
+              GoRoute(
                 path: 'playlists',
                 builder: (context, state) => const PlaylistsScreen(),
                 routes: [
                   GoRoute(
                     path: 'recent',
                     builder: (context, state) => const RecentlyAddedScreen(),
+                  ),
+                  GoRoute(
+                    path: 'recently-played',
+                    builder: (context, state) => const RecentlyPlayedScreen(),
+                  ),
+                  GoRoute(
+                    path: 'most-played',
+                    builder: (context, state) => const MostPlayedScreen(),
                   ),
                   GoRoute(
                     path: ':${AppRoutes.playlistParam}',

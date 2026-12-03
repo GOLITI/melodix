@@ -19,8 +19,9 @@ import 'package:melodix/features/playback/controllers/player_controller.dart';
 import 'package:melodix/features/playlists/controllers/playlist_controllers.dart';
 import 'package:melodix/features/playlists/ui/playlist_menu.dart';
 
-/// Écran des playlists (maquette Stitch) : bouton « Nouvelle », playlist
-/// système « Récemment ajoutés », puis les playlists par nom.
+/// Écran des playlists (maquette Stitch) : bouton « Nouvelle », playlists
+/// système (« Récemment ajoutés », « Récemment écoutés », « Plus
+/// écoutés »), puis les playlists par nom.
 class PlaylistsScreen extends ConsumerWidget {
   const PlaylistsScreen({super.key});
 
@@ -66,6 +67,26 @@ class PlaylistsScreen extends ConsumerWidget {
               title: l10n.recentlyAdded,
               subtitle: l10n.playlistSystemLabel,
               onTap: () => unawaited(context.push(AppRoutes.recentlyAdded)),
+            ),
+            _PlaylistCard(
+              artwork: const ArtworkMosaic(
+                paths: [],
+                size: 56,
+                badge: Icons.history,
+              ),
+              title: l10n.recentlyPlayed,
+              subtitle: l10n.playlistSystemLabel,
+              onTap: () => unawaited(context.push(AppRoutes.recentlyPlayed)),
+            ),
+            _PlaylistCard(
+              artwork: const ArtworkMosaic(
+                paths: [],
+                size: 56,
+                badge: Icons.trending_up,
+              ),
+              title: l10n.mostPlayed,
+              subtitle: l10n.playlistSystemLabel,
+              onTap: () => unawaited(context.push(AppRoutes.mostPlayed)),
             ),
             if (playlists.isEmpty)
               StateMessage(

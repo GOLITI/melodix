@@ -12,7 +12,7 @@ import 'package:melodix/features/library/ui/widgets/library_format.dart';
 import 'package:melodix/features/library/ui/widgets/track_tile.dart';
 import 'package:melodix/features/playback/controllers/player_controller.dart';
 
-/// Collection de morceaux en lecture seule (favoris, « Récemment ajoutés ») :
+/// Collection de morceaux en lecture seule (favoris, playlists système) :
 /// carte d'en-tête puis liste paresseuse à hauteur fixe.
 class TrackCollectionList extends ConsumerWidget {
   const TrackCollectionList({
@@ -20,6 +20,7 @@ class TrackCollectionList extends ConsumerWidget {
     required this.label,
     required this.title,
     required this.badge,
+    this.subtitleOf,
     super.key,
   });
 
@@ -27,6 +28,9 @@ class TrackCollectionList extends ConsumerWidget {
   final String label;
   final String title;
   final IconData badge;
+
+  /// Remplace le sous-titre « artiste • album » d'un morceau.
+  final String Function(Track track)? subtitleOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -66,6 +70,7 @@ class TrackCollectionList extends ConsumerWidget {
               track: track,
               isCurrent: track.id == currentId,
               isPlaying: playing,
+              subtitle: subtitleOf?.call(track),
               onTap: () => unawaited(controller.playTracks(tracks, index)),
               onShowActions: () =>
                   unawaited(showTrackActionsSheet(context, track)),

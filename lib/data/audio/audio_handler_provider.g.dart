@@ -64,4 +64,4 @@ final class AudioHandlerProvider
   }
 }
 
-String _$audioHandlerHash() => r'68555e690377a7cb6d964a200917c2ccbfc86d74';
+String _$audioHandlerHash() => r'661f664d5207f10b3d1b35360d76238a676f12f7';

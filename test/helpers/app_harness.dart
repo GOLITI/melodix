@@ -11,6 +11,7 @@ import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.da
 import 'package:melodix/data/datasources/system/file_system_audio_scanner.dart';
 import 'package:melodix/data/datasources/system/permission_service_impl.dart';
 import 'package:melodix/data/repositories/favorites_repository_impl.dart';
+import 'package:melodix/data/repositories/history_repository_impl.dart';
 import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/playlist_repository_impl.dart';
 import 'package:melodix/data/repositories/search_repository_impl.dart';
@@ -21,6 +22,7 @@ import 'package:melodix/domain/services/queue_manager.dart';
 
 import 'fake_settings_repository.dart';
 import 'favorites_fakes.dart';
+import 'history_fakes.dart';
 import 'library_fakes.dart';
 import 'playback_fakes.dart';
 import 'playlist_fakes.dart';
@@ -36,7 +38,9 @@ final class AppFakes {
     FakeFavoritesRepository? favorites,
     FakePlaylistRepository? playlists,
     FakeSearchRepository? search,
-  }) : search = search ?? FakeSearchRepository(),
+    FakeHistoryRepository? history,
+  }) : history = history ?? FakeHistoryRepository(),
+       search = search ?? FakeSearchRepository(),
        favorites = favorites ?? FakeFavoritesRepository(),
        playlists = playlists ?? FakePlaylistRepository(),
        settings = settings ?? FakeSettingsRepository(),
@@ -47,12 +51,15 @@ final class AppFakes {
       this.favorites.lookup = (id) =>
           library.tracks.where((track) => track.id == id).firstOrNull;
       this.playlists.lookup = this.favorites.lookup;
+      this.history.lookup = this.favorites.lookup;
     }
     audioHandler = MelodixAudioHandler(
       player: player,
       queue: QueueManager(),
       session: session,
       library: this.library,
+      history: this.history,
+      clock: () => now,
     );
   }
 
@@ -63,6 +70,10 @@ final class AppFakes {
   final FakeFavoritesRepository favorites;
   final FakePlaylistRepository playlists;
   final FakeSearchRepository search;
+  final FakeHistoryRepository history;
+
+  /// Horloge du lecteur (comptage des écoutes).
+  DateTime now = DateTime(2026, 12, 3, 10);
   final FakeMetadataExtractor extractor = FakeMetadataExtractor();
   final FakeArtworkCache artworkCache = FakeArtworkCache();
 
@@ -77,6 +88,7 @@ final class AppFakes {
     favoritesRepositoryProvider.overrideWithValue(favorites),
     playlistRepositoryProvider.overrideWithValue(playlists),
     searchRepositoryProvider.overrideWithValue(search),
+    historyRepositoryProvider.overrideWithValue(history),
     permissionServiceProvider.overrideWithValue(permission),
     audioScannerServiceProvider.overrideWithValue(scanner),
     metadataExtractorProvider.overrideWithValue(extractor),

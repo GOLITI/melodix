@@ -2,6 +2,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:melodix/core/utils/app_logger.dart';
 import 'package:melodix/data/audio/just_audio_player.dart';
 import 'package:melodix/data/audio/melodix_audio_handler.dart';
+import 'package:melodix/data/repositories/history_repository_impl.dart';
 import 'package:melodix/data/repositories/library_repository_impl.dart';
 import 'package:melodix/data/repositories/playback_session_repository_impl.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
@@ -21,6 +22,7 @@ Future<MelodixAudioHandler> audioHandler(Ref ref) async {
     queue: QueueManager(),
     session: ref.read(playbackSessionRepositoryProvider),
     library: ref.read(libraryRepositoryProvider),
+    history: ref.read(historyRepositoryProvider),
   );
 
   MelodixAudioHandler handler;

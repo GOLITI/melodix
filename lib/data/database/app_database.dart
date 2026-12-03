@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:melodix/data/database/daos/favorites_dao.dart';
+import 'package:melodix/data/database/daos/history_dao.dart';
 import 'package:melodix/data/database/daos/library_dao.dart';
 import 'package:melodix/data/database/daos/playback_dao.dart';
 import 'package:melodix/data/database/daos/playlist_dao.dart';
@@ -39,6 +40,7 @@ part 'app_database.g.dart';
   ],
   daos: [
     FavoritesDao,
+    HistoryDao,
     LibraryDao,
     PlaybackDao,
     PlaylistDao,

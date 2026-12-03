@@ -8,6 +8,9 @@ abstract final class AppRoutes {
   static const String search = '$library/search';
   static const String playlists = '$library/playlists';
   static const String recentlyAdded = '$playlists/recent';
+  static const String recentlyPlayed = '$playlists/recently-played';
+  static const String mostPlayed = '$playlists/most-played';
+  static const String history = '$library/history';
   static const String playlistParam = 'playlistId';
 
   static String playlist(int playlistId) => '$playlists/$playlistId';

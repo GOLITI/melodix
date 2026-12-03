@@ -174,10 +174,6 @@
   "@scanFull": {
     "description": "Action de scan complet."
   },
-  "scanFullHint": "Relit tous les fichiers et retire ceux qui ont disparu.",
-  "@scanFullHint": {
-    "description": "Description du scan complet."
-  },
   "unavailableCount": "{count, plural, =1{1 fichier indisponible} other{{count} fichiers indisponibles}}",
   "@unavailableCount": {
     "description": "Fichiers disparus.",
@@ -935,5 +931,75 @@
   "filtersNoMatch": "Aucun morceau ne correspond aux filtres.",
   "@filtersNoMatch": {
     "description": "Onglet Morceaux vide à cause des filtres."
+  },
+  "navHistory": "Historique",
+  "@navHistory": {
+    "description": "Entrée du tiroir et titre de l'écran Historique."
+  },
+  "historyEmpty": "Aucune écoute pour l'instant",
+  "@historyEmpty": {
+    "description": "Historique vide."
+  },
+  "historyEmptyBody": "Les morceaux écoutés au moins 30 secondes apparaîtront ici.",
+  "@historyEmptyBody": {
+    "description": "Historique vide : explication."
+  },
+  "historyToday": "Aujourd'hui",
+  "@historyToday": {
+    "description": "Section du jour."
+  },
+  "historyYesterday": "Hier",
+  "@historyYesterday": {
+    "description": "Section de la veille."
+  },
+  "historyClear": "Effacer l'historique",
+  "@historyClear": {
+    "description": "Action de menu et bouton de confirmation."
+  },
+  "historyClearTitle": "Effacer l'historique ?",
+  "@historyClearTitle": {
+    "description": "Titre de la confirmation du vidage."
+  },
+  "historyClearBody": "Toutes les écoutes seront supprimées. Vos morceaux restent dans la bibliothèque.",
+  "@historyClearBody": {
+    "description": "Texte de la confirmation du vidage."
+  },
+  "historyCleared": "Historique effacé",
+  "@historyCleared": {
+    "description": "Confirmation après vidage."
+  },
+  "historyRemoved": "« {title} » retiré de l'historique",
+  "@historyRemoved": {
+    "description": "Après suppression d'une écoute.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "historyMenu": "Options de l'historique",
+  "@historyMenu": {
+    "description": "Infobulle du menu de l'écran Historique."
+  },
+  "recentlyPlayed": "Récemment écoutés",
+  "@recentlyPlayed": {
+    "description": "Playlist système."
+  },
+  "recentlyPlayedEmpty": "Aucun morceau écouté pour l'instant",
+  "@recentlyPlayedEmpty": {
+    "description": "Playlist « Récemment écoutés » vide."
+  },
+  "mostPlayed": "Plus écoutés",
+  "@mostPlayed": {
+    "description": "Playlist système."
+  },
+  "playCount": "{count, plural, =1{1 écoute} other{{count} écoutes}}",
+  "@playCount": {
+    "description": "Nombre d'écoutes d'un morceau.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

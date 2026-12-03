@@ -181,6 +181,14 @@ class _AppDrawer extends ConsumerWidget {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.history),
+              title: Text(l10n.navHistory),
+              onTap: () {
+                close();
+                unawaited(context.push(AppRoutes.history));
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.settings_outlined),
               title: Text(l10n.navSettings),
               onTap: () {
@@ -191,7 +199,6 @@ class _AppDrawer extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.manage_search),
               title: Text(l10n.scanFull),
-              subtitle: Text(l10n.scanFullHint),
               enabled: !isScanning,
               onTap: () {
                 close();

@@ -4,11 +4,14 @@ import 'package:audio_service/audio_service.dart';
 
 import 'package:melodix/core/errors/failure.dart';
 import 'package:melodix/core/utils/app_logger.dart';
+import 'package:melodix/domain/entities/play_history.dart';
 import 'package:melodix/domain/entities/playback.dart';
 import 'package:melodix/domain/entities/track.dart';
+import 'package:melodix/domain/repositories/history_repository.dart';
 import 'package:melodix/domain/repositories/library_repository.dart';
 import 'package:melodix/domain/repositories/playback_session_repository.dart';
 import 'package:melodix/domain/services/audio_player_port.dart';
+import 'package:melodix/domain/services/listen_tracker.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
 
 /// Pont entre le système (notification, écran verrouillé, boutons des
@@ -18,13 +21,19 @@ import 'package:melodix/domain/services/queue_manager.dart';
 /// l'interface, `playbackState` et `mediaItem` alimentent le système.
 /// Les commandes sont exécutées l'une après l'autre : des appuis rapides
 /// répétés ne peuvent pas se chevaucher.
+///
+/// Chaque écoute comptée ([ListenTracker]) est enregistrée dans
+/// l'historique ; une écriture en échec n'interrompt jamais la lecture.
 class MelodixAudioHandler extends BaseAudioHandler {
   MelodixAudioHandler({
     required this._player,
     required this._queue,
     required this._session,
     required this._library,
+    required this._history,
+    DateTime Function() clock = DateTime.now,
   }) {
+    _listens = ListenTracker(onEvent: _onListen, clock: clock);
     _subscriptions
       ..add(_player.stateStream.listen(_onEngineState))
       ..add(_player.positionStream.listen(_onPosition));
@@ -37,6 +46,8 @@ class MelodixAudioHandler extends BaseAudioHandler {
   final QueueManager _queue;
   final PlaybackSessionRepository _session;
   final LibraryRepository _library;
+  final HistoryRepository _history;
+  late final ListenTracker _listens;
 
   final List<StreamSubscription<Object?>> _subscriptions = [];
   final StreamController<PlaybackInfo> _infoChanges =
@@ -47,6 +58,8 @@ class MelodixAudioHandler extends BaseAudioHandler {
   EngineState _engine = const EngineState(PlayerPhase.idle, playing: false);
   Duration _lastSavedPosition = Duration.zero;
   Future<void> _pending = Future.value();
+  Future<void> _historyWrites = Future.value();
+  int? _listenEntryId;
   bool _loading = false;
 
   PlaybackInfo get info => _info;
@@ -64,6 +77,9 @@ class MelodixAudioHandler extends BaseAudioHandler {
 
   /// Morceaux sautés car absents ou illisibles.
   Stream<Track> get skippedTracks => _skipped.stream;
+
+  /// Se termine quand les écritures d'historique en cours sont faites.
+  Future<void> get historyWrites => _historyWrites;
 
   // ------------------------------------------------------------- Commandes
 
@@ -113,6 +129,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
       return;
     }
     if (_engine.phase == PlayerPhase.completed) {
+      _startListen();
       await _player.seek(Duration.zero);
     }
     await _player.play();
@@ -129,6 +146,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
 
   @override
   Future<void> stop() => _serial(() async {
+    _listens.finish();
     await _player.stop();
     await _saveState();
     _publish(status: PlaybackStatus.idle);
@@ -153,6 +171,8 @@ class MelodixAudioHandler extends BaseAudioHandler {
     if (_queue.previous(_player.position)) {
       await _loadCurrent(autoplay: _engine.playing);
     } else {
+      // Retour au début du morceau : nouvelle écoute.
+      _startListen();
       await _player.seek(Duration.zero);
     }
   });
@@ -268,6 +288,8 @@ class MelodixAudioHandler extends BaseAudioHandler {
   });
 
   Future<void> dispose() async {
+    _listens.finish();
+    await _historyWrites;
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }
@@ -305,6 +327,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
         break;
       }
       _loading = true;
+      _listens.start(track.id, track.duration);
       _publish(status: PlaybackStatus.loading, duration: track.duration);
       mediaItem.add(_mediaItem(track));
       try {
@@ -334,12 +357,16 @@ class MelodixAudioHandler extends BaseAudioHandler {
       }
     }
     _loading = false;
+    _listens.finish();
     await _player.stop();
     _publish(status: PlaybackStatus.idle);
   }
 
   void _onEngineState(EngineState state) {
     _engine = state;
+    _listens.setPlaying(
+      playing: state.playing && state.phase == PlayerPhase.ready,
+    );
     if (_loading) {
       return;
     }
@@ -366,6 +393,7 @@ class MelodixAudioHandler extends BaseAudioHandler {
     if (_engine.phase != PlayerPhase.completed || !_engine.playing) {
       return;
     }
+    _listens.finish(completed: true);
     if (_queue.next(userInitiated: false)) {
       await _loadCurrent(autoplay: true);
     } else {
@@ -376,9 +404,50 @@ class MelodixAudioHandler extends BaseAudioHandler {
   }
 
   void _onPosition(Duration position) {
+    _listens.tick();
     if ((position - _lastSavedPosition).abs() >= saveInterval) {
       _lastSavedPosition = position;
       unawaited(_saveState());
+    }
+  }
+
+  /// Nouvelle écoute du morceau courant, relancé depuis le début.
+  void _startListen() {
+    final track = _queue.current;
+    if (track != null) {
+      _listens.start(track.id, _info.duration ?? track.duration);
+    }
+  }
+
+  /// Écrit les écoutes dans l'ordre où elles surviennent.
+  void _onListen(ListenEvent event) {
+    _historyWrites = _historyWrites.then((_) => _writeListen(event));
+  }
+
+  Future<void> _writeListen(ListenEvent event) async {
+    try {
+      switch (event) {
+        case ListenQualified():
+          _listenEntryId = await _history.record(
+            ListenRecord(
+              trackId: event.trackId,
+              playedAt: event.startedAt,
+              listened: event.listened,
+            ),
+          );
+        case ListenFinished():
+          final entryId = _listenEntryId;
+          _listenEntryId = null;
+          if (entryId != null) {
+            await _history.updateListen(
+              entryId,
+              listened: event.listened,
+              completed: event.completed,
+            );
+          }
+      }
+    } on Failure catch (failure) {
+      appLogger.w('Écoute non enregistrée', error: failure);
     }
   }
 

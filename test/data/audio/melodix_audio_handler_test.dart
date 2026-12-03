@@ -9,6 +9,7 @@ import 'package:melodix/domain/entities/track.dart';
 import 'package:melodix/domain/services/audio_player_port.dart';
 import 'package:melodix/domain/services/queue_manager.dart';
 
+import '../../helpers/history_fakes.dart';
 import '../../helpers/library_fakes.dart';
 import '../../helpers/playback_fakes.dart';
 
@@ -20,6 +21,8 @@ void main() {
   late FakeAudioPlayer player;
   late FakePlaybackSessionRepository session;
   late FakeLibraryRepository library;
+  late FakeHistoryRepository history;
+  late DateTime now;
   late MelodixAudioHandler handler;
   late List<Track> skipped;
 
@@ -27,11 +30,16 @@ void main() {
     player = FakeAudioPlayer();
     session = FakePlaybackSessionRepository();
     library = FakeLibraryRepository();
+    now = DateTime(2026, 12, 3, 10);
+    history = FakeHistoryRepository()
+      ..lookup = (id) => tracks.where((track) => track.id == id).firstOrNull;
     handler = MelodixAudioHandler(
       player: player,
       queue: QueueManager(random: Random(1)),
       session: session,
       library: library,
+      history: history,
+      clock: () => now,
     );
     skipped = [];
     handler.skippedTracks.listen(skipped.add);
@@ -315,5 +323,123 @@ void main() {
 
     expect(states.first, PlaybackStatus.idle);
     expect(states, contains(PlaybackStatus.playing));
+  });
+
+  group('historique d’écoute', () {
+    /// Avance l'horloge pendant la lecture, par pas de 5 secondes.
+    void play(Duration duration) {
+      for (
+        var elapsed = Duration.zero;
+        elapsed < duration;
+        elapsed += const Duration(seconds: 5)
+      ) {
+        now = now.add(const Duration(seconds: 5));
+        player.currentPosition = player.position + const Duration(seconds: 5);
+      }
+    }
+
+    Future<void> finishTrack() async {
+      player.complete();
+      await pumpEventQueue();
+      await handler.historyWrites;
+    }
+
+    test(
+      'écoute enregistrée après 30 s, puis complétée en fin de morceau',
+      () async {
+        await handler.playTracks(tracks);
+        final startedAt = now;
+        play(const Duration(seconds: 25));
+        await handler.historyWrites;
+        expect(history.entries, isEmpty);
+
+        play(const Duration(seconds: 5));
+        await handler.historyWrites;
+        expect(history.entries.single.track.id, 1);
+        expect(history.entries.single.playedAt, startedAt);
+        expect(history.entries.single.completed, isFalse);
+
+        play(const Duration(seconds: 60));
+        await finishTrack();
+        expect(history.entries.single.completed, isTrue);
+        expect(history.entries.single.listened, const Duration(seconds: 90));
+        expect(currentId(), 2);
+      },
+    );
+
+    test('pause et reprise : une seule écoute', () async {
+      await handler.playTracks(tracks);
+      play(const Duration(seconds: 20));
+      await handler.pause();
+      now = now.add(const Duration(minutes: 5));
+      await handler.play();
+      play(const Duration(seconds: 20));
+      await handler.skipToNext();
+      await handler.historyWrites;
+
+      expect(history.entries, hasLength(1));
+      expect(history.entries.single.listened, const Duration(seconds: 40));
+    });
+
+    test('morceau passé trop tôt : aucune écoute', () async {
+      await handler.playTracks(tracks);
+      play(const Duration(seconds: 10));
+      await handler.skipToNext();
+      await handler.stop();
+      await handler.historyWrites;
+      expect(history.entries, isEmpty);
+    });
+
+    test('répétition d’un morceau : une écoute par tour', () async {
+      await handler.playTracks(tracks);
+      await handler.setRepeat(PlaybackRepeat.one);
+      for (var lap = 0; lap < 3; lap++) {
+        play(const Duration(seconds: 40));
+        await finishTrack();
+      }
+      expect(history.entries, hasLength(3));
+      expect(history.entries.every((e) => e.track.id == 1), isTrue);
+      expect(history.entries.every((e) => e.completed), isTrue);
+    });
+
+    test('relance après la fin de la file : nouvelle écoute', () async {
+      await handler.playTracks([tracks.first]);
+      play(const Duration(seconds: 40));
+      await finishTrack();
+      expect(handler.info.status, PlaybackStatus.completed);
+
+      await handler.play();
+      play(const Duration(seconds: 40));
+      await handler.stop();
+      await handler.historyWrites;
+      expect(history.entries, hasLength(2));
+    });
+
+    test('100 morceaux enchaînés : 100 écoutes, ni doublon ni oubli', () async {
+      final hundred = [
+        for (var id = 1; id <= 100; id++)
+          buildTrack(id: id, title: 'T$id', path: '/m/$id.mp3'),
+      ];
+      history.lookup = (id) => hundred[id - 1];
+      await handler.playTracks(hundred);
+      for (var index = 0; index < 100; index++) {
+        play(const Duration(seconds: 60));
+        await finishTrack();
+      }
+      final ids = history.entries.reversed.map((e) => e.track.id).toList();
+      expect(ids, [for (var id = 1; id <= 100; id++) id]);
+      expect(history.entries.every((e) => e.completed), isTrue);
+    });
+
+    test('écriture en échec : lecture poursuivie, rien d’enregistré', () async {
+      history.writeError = const DatabaseFailure('disque plein');
+      await handler.playTracks(tracks);
+      play(const Duration(seconds: 40));
+      await finishTrack();
+
+      expect(history.entries, isEmpty);
+      expect(currentId(), 2);
+      expect(handler.info.status, PlaybackStatus.playing);
+    });
   });
 }

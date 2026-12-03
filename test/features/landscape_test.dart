@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melodix/core/routing/app_router.dart';
 import 'package:melodix/core/routing/app_routes.dart';
 import 'package:melodix/domain/entities/audio_permission_status.dart';
+import 'package:melodix/domain/entities/play_history.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/favorites_fakes.dart';
+import '../helpers/history_fakes.dart';
 import '../helpers/library_fakes.dart';
 import '../helpers/playlist_fakes.dart';
 
@@ -33,6 +35,18 @@ void main() {
     playlists: FakePlaylistRepository(
       playlists: [FakePlaylist(1, 'Route', tracks)],
       recent: tracks,
+    ),
+    history: FakeHistoryRepository(
+      entries: [
+        for (final track in tracks)
+          PlayHistoryEntry(
+            id: track.id,
+            track: track,
+            playedAt: DateTime(2026, 12, 3, 8).add(Duration(hours: track.id)),
+            listened: const Duration(seconds: 45),
+            completed: true,
+          ),
+      ],
     ),
   );
 
@@ -71,6 +85,9 @@ void main() {
     await go(tester, AppRoutes.playlists);
     await go(tester, AppRoutes.playlist(1));
     await go(tester, AppRoutes.recentlyAdded);
+    await go(tester, AppRoutes.recentlyPlayed);
+    await go(tester, AppRoutes.mostPlayed);
+    await go(tester, AppRoutes.history);
     await go(tester, AppRoutes.settings);
     await go(tester, AppRoutes.nowPlaying);
     await go(tester, AppRoutes.queue);

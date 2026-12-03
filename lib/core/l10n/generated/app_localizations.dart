@@ -290,12 +290,6 @@ abstract class AppLocalizations {
   /// **'Analyse complète'**
   String get scanFull;
 
-  /// Description du scan complet.
-  ///
-  /// In fr, this message translates to:
-  /// **'Relit tous les fichiers et retire ceux qui ont disparu.'**
-  String get scanFullHint;
-
   /// Fichiers disparus.
   ///
   /// In fr, this message translates to:
@@ -1195,6 +1189,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun morceau ne correspond aux filtres.'**
   String get filtersNoMatch;
+
+  /// Entrée du tiroir et titre de l'écran Historique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get navHistory;
+
+  /// Historique vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune écoute pour l\'instant'**
+  String get historyEmpty;
+
+  /// Historique vide : explication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les morceaux écoutés au moins 30 secondes apparaîtront ici.'**
+  String get historyEmptyBody;
+
+  /// Section du jour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get historyToday;
+
+  /// Section de la veille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get historyYesterday;
+
+  /// Action de menu et bouton de confirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer l\'historique'**
+  String get historyClear;
+
+  /// Titre de la confirmation du vidage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer l\'historique ?'**
+  String get historyClearTitle;
+
+  /// Texte de la confirmation du vidage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les écoutes seront supprimées. Vos morceaux restent dans la bibliothèque.'**
+  String get historyClearBody;
+
+  /// Confirmation après vidage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique effacé'**
+  String get historyCleared;
+
+  /// Après suppression d'une écoute.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » retiré de l\'historique'**
+  String historyRemoved(String title);
+
+  /// Infobulle du menu de l'écran Historique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de l\'historique'**
+  String get historyMenu;
+
+  /// Playlist système.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récemment écoutés'**
+  String get recentlyPlayed;
+
+  /// Playlist « Récemment écoutés » vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun morceau écouté pour l\'instant'**
+  String get recentlyPlayedEmpty;
+
+  /// Playlist système.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus écoutés'**
+  String get mostPlayed;
+
+  /// Nombre d'écoutes d'un morceau.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 écoute} other{{count} écoutes}}'**
+  String playCount(int count);
 }
 
 class _AppLocalizationsDelegate

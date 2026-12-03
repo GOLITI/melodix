@@ -163,9 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanFull => 'Full scan';
 
   @override
-  String get scanFullHint => 'Rereads every file and removes missing ones.';
-
-  @override
   String unavailableCount(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -735,4 +732,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filtersNoMatch => 'No tracks match the filters.';
+
+  @override
+  String get navHistory => 'History';
+
+  @override
+  String get historyEmpty => 'No listens yet';
+
+  @override
+  String get historyEmptyBody =>
+      'Tracks played for at least 30 seconds will appear here.';
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String get historyClear => 'Clear history';
+
+  @override
+  String get historyClearTitle => 'Clear history?';
+
+  @override
+  String get historyClearBody =>
+      'All listens will be deleted. Your tracks stay in the library.';
+
+  @override
+  String get historyCleared => 'History cleared';
+
+  @override
+  String historyRemoved(String title) {
+    return '“$title” removed from history';
+  }
+
+  @override
+  String get historyMenu => 'History options';
+
+  @override
+  String get recentlyPlayed => 'Recently played';
+
+  @override
+  String get recentlyPlayedEmpty => 'Nothing played yet';
+
+  @override
+  String get mostPlayed => 'Most played';
+
+  @override
+  String playCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plays',
+      one: '1 play',
+    );
+    return '$_temp0';
+  }
 }
