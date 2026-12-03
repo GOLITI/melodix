@@ -133,7 +133,12 @@ class _AppDrawer extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.graphic_eq, color: colors.secondary),
+                      Image.asset(
+                        'assets/images/logo.png',
+                        width: 32,
+                        height: 32,
+                        excludeFromSemantics: true,
+                      ),
                       const SizedBox(width: 12),
                       Text(l10n.appTitle, style: theme.textTheme.titleLarge),
                     ],
