@@ -40,6 +40,13 @@ class LibraryScanController extends _$LibraryScanController {
   Future<void> scan(ScanMode mode) =>
       _running ??= _run(mode).whenComplete(() => _running = null);
 
+  /// Lance un scan après celui en cours (réglages modifiés pendant un scan :
+  /// ils doivent être pris en compte).
+  Future<void> rescan(ScanMode mode) async {
+    await _running;
+    await scan(mode);
+  }
+
   /// Scan incrémental lancé une seule fois par session, à l'ouverture de la
   /// bibliothèque.
   Future<void> scanOnStartup() {

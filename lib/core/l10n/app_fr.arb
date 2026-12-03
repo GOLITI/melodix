@@ -1349,5 +1349,85 @@
   "settingsAudioLabel": "Audio",
   "@settingsAudioLabel": {
     "description": "Section Audio des paramètres."
+  },
+  "emptyLibraryBodyAll": "Copiez des fichiers audio sur votre appareil (dossier Musique ou Téléchargements, par exemple), puis tirez vers le bas pour actualiser.",
+  "@emptyLibraryBodyAll": {
+    "description": "État vide, sans durée minimale."
+  },
+  "settingsMinDurationTitle": "Durée minimale des morceaux",
+  "@settingsMinDurationTitle": {
+    "description": "Réglage de la durée minimale."
+  },
+  "settingsMinDurationBody": "Les fichiers plus courts sont ignorés.",
+  "@settingsMinDurationBody": {
+    "description": "Explication de la durée minimale."
+  },
+  "settingsMinDurationNone": "Aucune",
+  "@settingsMinDurationNone": {
+    "description": "Pas de durée minimale."
+  },
+  "settingsSeconds": "{seconds} s",
+  "@settingsSeconds": {
+    "description": "Durée en secondes.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "excludedFoldersTitle": "Dossiers exclus",
+  "@excludedFoldersTitle": {
+    "description": "Titre des dossiers exclus."
+  },
+  "excludedFoldersCount": "{count, plural, =0{Aucun} =1{1 dossier} other{{count} dossiers}}",
+  "@excludedFoldersCount": {
+    "description": "Nombre de dossiers exclus.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "excludedFoldersBody": "La musique de ces dossiers n'apparaît pas dans la bibliothèque. Les fichiers restent sur l'appareil.",
+  "@excludedFoldersBody": {
+    "description": "Explication des dossiers exclus."
+  },
+  "excludedFoldersEmpty": "Aucun dossier exclu",
+  "@excludedFoldersEmpty": {
+    "description": "État vide."
+  },
+  "excludedFoldersEmptyBody": "Excluez par exemple les notes vocales ou les enregistrements d'appels.",
+  "@excludedFoldersEmptyBody": {
+    "description": "État vide, explication."
+  },
+  "excludedFoldersAdd": "Exclure un dossier",
+  "@excludedFoldersAdd": {
+    "description": "Bouton d'ajout."
+  },
+  "excludedFoldersRemove": "Ne plus exclure",
+  "@excludedFoldersRemove": {
+    "description": "Retire un dossier exclu."
+  },
+  "excludedFoldersPickerEmpty": "Aucun autre dossier ne contient de musique.",
+  "@excludedFoldersPickerEmpty": {
+    "description": "Choix vide."
+  },
+  "settingsError": "Réglage non enregistré.",
+  "@settingsError": {
+    "description": "Enregistrement d'un réglage en échec."
+  },
+  "settingsAboutLabel": "À propos",
+  "@settingsAboutLabel": {
+    "description": "Section À propos."
+  },
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "description": "Version de l'application.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
   }
 }

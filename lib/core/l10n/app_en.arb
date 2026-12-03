@@ -279,5 +279,43 @@
       }
     }
   },
-  "settingsAudioLabel": "Audio"
+  "settingsAudioLabel": "Audio",
+  "emptyLibraryBodyAll": "Copy audio files to your device (for example to the Music or Download folder), then pull down to refresh.",
+  "settingsMinDurationTitle": "Minimum track length",
+  "settingsMinDurationBody": "Shorter files are ignored.",
+  "settingsMinDurationNone": "None",
+  "settingsSeconds": "{seconds} s",
+  "@settingsSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "excludedFoldersTitle": "Excluded folders",
+  "excludedFoldersCount": "{count, plural, =0{None} =1{1 folder} other{{count} folders}}",
+  "@excludedFoldersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "excludedFoldersBody": "Music in these folders doesn't appear in the library. The files stay on your device.",
+  "excludedFoldersEmpty": "No excluded folders",
+  "excludedFoldersEmptyBody": "For example, exclude voice notes or call recordings.",
+  "excludedFoldersAdd": "Exclude a folder",
+  "excludedFoldersRemove": "Stop excluding",
+  "excludedFoldersPickerEmpty": "No other folder contains music.",
+  "settingsError": "Setting not saved.",
+  "settingsAboutLabel": "About",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  }
 }

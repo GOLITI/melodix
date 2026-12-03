@@ -2,9 +2,13 @@
 abstract final class SettingKeys {
   static const String themePreference = 'theme_preference';
 
-  /// Durée minimale (en secondes) d'un fichier indexé. Modifiable en F11.
+  /// Durée minimale (en secondes) d'un fichier indexé.
   static const String libraryMinDurationSeconds =
       'library_min_duration_seconds';
+
+  /// Dossiers exclus de la bibliothèque (JSON versionné, voir
+  /// `ExcludedFolders`).
+  static const String libraryExcludedFolders = 'library_excluded_folders';
 
   /// Fin du dernier scan réussi, en millisecondes depuis l'epoch.
   static const String libraryLastScanAt = 'library_last_scan_at';

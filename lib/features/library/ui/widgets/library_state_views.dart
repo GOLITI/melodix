@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:melodix/core/l10n/generated/app_localizations.dart';
 import 'package:melodix/core/widgets/state_message.dart';
-import 'package:melodix/domain/usecases/scan_library.dart';
+import 'package:melodix/domain/usecases/library_scan_preferences.dart';
 import 'package:melodix/features/library/controllers/library_scan_controller.dart';
+import 'package:melodix/features/settings/controllers/library_settings_controller.dart';
 
 /// État d'une liste vide : chargement pendant un scan, sinon explication
 /// pour ajouter de la musique. Défilable pour permettre le
@@ -18,6 +19,9 @@ class EmptyLibraryView extends ConsumerWidget {
     final isScanning = ref.watch(
       libraryScanControllerProvider.select((state) => state.isRunning),
     );
+    final minDuration =
+        ref.watch(minTrackDurationProvider).value ??
+        LibraryScanPreferences.defaultMinDuration;
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -37,9 +41,9 @@ class EmptyLibraryView extends ConsumerWidget {
               : StateMessage(
                   icon: Icons.library_music_outlined,
                   title: l10n.emptyLibraryTitle,
-                  body: l10n.emptyLibraryBody(
-                    ScanLibrary.defaultMinDuration.inSeconds,
-                  ),
+                  body: minDuration == Duration.zero
+                      ? l10n.emptyLibraryBodyAll
+                      : l10n.emptyLibraryBody(minDuration.inSeconds),
                 ),
         ),
       ),

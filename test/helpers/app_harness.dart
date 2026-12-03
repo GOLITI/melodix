@@ -7,6 +7,7 @@ import 'package:melodix/core/utils/provider_retry.dart';
 import 'package:melodix/data/audio/audio_handler_provider.dart';
 import 'package:melodix/data/audio/equalizer_port_impl.dart';
 import 'package:melodix/data/audio/melodix_audio_handler.dart';
+import 'package:melodix/data/datasources/system/app_info.dart';
 import 'package:melodix/data/datasources/system/artwork_cache_impl.dart';
 import 'package:melodix/data/datasources/system/audio_metadata_extractor_impl.dart';
 import 'package:melodix/data/datasources/system/file_deletion_impl.dart';
@@ -117,6 +118,7 @@ final class AppFakes {
     fileShareProvider.overrideWithValue(share),
     fileDeletionProvider.overrideWithValue(deletion),
     equalizerPortProvider.overrideWithValue(equalizer),
+    appVersionProvider.overrideWith((ref) async => '1.0.0'),
     audioHandlerProvider.overrideWith((ref) async => audioHandler),
   ];
 }

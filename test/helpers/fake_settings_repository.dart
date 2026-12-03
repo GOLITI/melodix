@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:melodix/core/errors/failure.dart';
 import 'package:melodix/domain/repositories/settings_repository.dart';
 
 /// [SettingsRepository] en mémoire pour les tests.
@@ -22,8 +23,14 @@ final class FakeSettingsRepository implements SettingsRepository {
     controller.onCancel = subscription.cancel;
   });
 
+  /// Erreur levée par les enregistrements.
+  Failure? writeError;
+
   @override
   Future<void> write(String key, String value) async {
+    if (writeError case final failure?) {
+      throw failure;
+    }
     _values[key] = value;
     _changes.add(key);
   }

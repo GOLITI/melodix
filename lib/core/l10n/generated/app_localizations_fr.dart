@@ -1065,4 +1065,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAudioLabel => 'Audio';
+
+  @override
+  String get emptyLibraryBodyAll =>
+      'Copiez des fichiers audio sur votre appareil (dossier Musique ou Téléchargements, par exemple), puis tirez vers le bas pour actualiser.';
+
+  @override
+  String get settingsMinDurationTitle => 'Durée minimale des morceaux';
+
+  @override
+  String get settingsMinDurationBody =>
+      'Les fichiers plus courts sont ignorés.';
+
+  @override
+  String get settingsMinDurationNone => 'Aucune';
+
+  @override
+  String settingsSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get excludedFoldersTitle => 'Dossiers exclus';
+
+  @override
+  String excludedFoldersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers',
+      one: '1 dossier',
+      zero: 'Aucun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excludedFoldersBody =>
+      'La musique de ces dossiers n\'apparaît pas dans la bibliothèque. Les fichiers restent sur l\'appareil.';
+
+  @override
+  String get excludedFoldersEmpty => 'Aucun dossier exclu';
+
+  @override
+  String get excludedFoldersEmptyBody =>
+      'Excluez par exemple les notes vocales ou les enregistrements d\'appels.';
+
+  @override
+  String get excludedFoldersAdd => 'Exclure un dossier';
+
+  @override
+  String get excludedFoldersRemove => 'Ne plus exclure';
+
+  @override
+  String get excludedFoldersPickerEmpty =>
+      'Aucun autre dossier ne contient de musique.';
+
+  @override
+  String get settingsError => 'Réglage non enregistré.';
+
+  @override
+  String get settingsAboutLabel => 'À propos';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
 }

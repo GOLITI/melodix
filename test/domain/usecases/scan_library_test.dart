@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:melodix/core/errors/failure.dart';
 import 'package:melodix/data/database/app_database.dart';
 import 'package:melodix/data/repositories/library_repository_impl.dart';
+import 'package:melodix/domain/entities/excluded_folders.dart';
 import 'package:melodix/domain/entities/library_sort.dart';
 import 'package:melodix/domain/entities/scan.dart';
 import 'package:melodix/domain/entities/setting_keys.dart';
@@ -224,6 +225,67 @@ void main() {
 
     expect(report.removed, 1);
     expect(await indexedPaths(), ['/music/b.mp3', '/music/c.mp3']);
+  });
+
+  test('sans durée minimale, les fichiers courts sont indexés', () async {
+    await settings.write(SettingKeys.libraryMinDurationSeconds, '0');
+    extractor.byPath['/music/a.mp3'] = buildMetadata(
+      '/music/a.mp3',
+      duration: const Duration(seconds: 2),
+    );
+
+    final report = await run(ScanMode.incremental);
+
+    expect(report.skippedTooShort, 0);
+    expect(await indexedPaths(), hasLength(3));
+  });
+
+  group('dossiers exclus', () {
+    Future<void> exclude(String folder) => settings.write(
+      SettingKeys.libraryExcludedFolders,
+      ExcludedFolders.none.add(folder).toStorageValue(),
+    );
+
+    test('les fichiers d’un dossier exclu ne sont pas lus', () async {
+      scanner.files.add(stamp('/voice/note.opus'));
+      scanner.files.add(stamp('/voice/2026/old.opus'));
+      await exclude('/voice');
+
+      final report = await run(ScanMode.incremental);
+
+      expect(report.added, 3);
+      expect(await indexedPaths(), [
+        '/music/a.mp3',
+        '/music/b.mp3',
+        '/music/c.mp3',
+      ]);
+      expect(
+        extractor.requests.expand((batch) => batch).map((file) => file.path),
+        isNot(contains(startsWith('/voice'))),
+      );
+    });
+
+    test(
+      'exclure un dossier déjà indexé le retire ; l’inclure le réindexe',
+      () async {
+        scanner.files.add(stamp('/voice/note.opus'));
+        await run(ScanMode.incremental);
+        expect(await indexedPaths(), contains('/voice/note.opus'));
+
+        await exclude('/voice');
+        final report = await run(ScanMode.incremental);
+        expect(report.removed, 1);
+        expect(report.markedUnavailable, 0);
+        expect(await indexedPaths(), isNot(contains('/voice/note.opus')));
+
+        await settings.write(
+          SettingKeys.libraryExcludedFolders,
+          ExcludedFolders.none.toStorageValue(),
+        );
+        expect((await run(ScanMode.incremental)).added, 1);
+        expect(await indexedPaths(), contains('/voice/note.opus'));
+      },
+    );
   });
 
   test('un fichier illisible est compté sans interrompre le scan', () async {

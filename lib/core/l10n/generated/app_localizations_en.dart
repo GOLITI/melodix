@@ -1062,4 +1062,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAudioLabel => 'Audio';
+
+  @override
+  String get emptyLibraryBodyAll =>
+      'Copy audio files to your device (for example to the Music or Download folder), then pull down to refresh.';
+
+  @override
+  String get settingsMinDurationTitle => 'Minimum track length';
+
+  @override
+  String get settingsMinDurationBody => 'Shorter files are ignored.';
+
+  @override
+  String get settingsMinDurationNone => 'None';
+
+  @override
+  String settingsSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get excludedFoldersTitle => 'Excluded folders';
+
+  @override
+  String excludedFoldersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folders',
+      one: '1 folder',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excludedFoldersBody =>
+      'Music in these folders doesn\'t appear in the library. The files stay on your device.';
+
+  @override
+  String get excludedFoldersEmpty => 'No excluded folders';
+
+  @override
+  String get excludedFoldersEmptyBody =>
+      'For example, exclude voice notes or call recordings.';
+
+  @override
+  String get excludedFoldersAdd => 'Exclude a folder';
+
+  @override
+  String get excludedFoldersRemove => 'Stop excluding';
+
+  @override
+  String get excludedFoldersPickerEmpty => 'No other folder contains music.';
+
+  @override
+  String get settingsError => 'Setting not saved.';
+
+  @override
+  String get settingsAboutLabel => 'About';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
 }

@@ -16,6 +16,7 @@ import 'package:melodix/features/playlists/ui/playlists_screen.dart';
 import 'package:melodix/features/playlists/ui/recently_added_screen.dart';
 import 'package:melodix/features/queue/ui/queue_screen.dart';
 import 'package:melodix/features/search/ui/search_screen.dart';
+import 'package:melodix/features/settings/ui/excluded_folders_screen.dart';
 import 'package:melodix/features/settings/ui/settings_screen.dart';
 import 'package:melodix/features/stats/ui/stats_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -70,6 +71,10 @@ GoRouter appRouter(Ref ref) {
           GoRoute(
             path: 'hidden',
             builder: (context, state) => const HiddenTracksScreen(),
+          ),
+          GoRoute(
+            path: 'excluded-folders',
+            builder: (context, state) => const ExcludedFoldersScreen(),
           ),
         ],
       ),

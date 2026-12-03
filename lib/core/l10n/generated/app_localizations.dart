@@ -1681,6 +1681,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Audio'**
   String get settingsAudioLabel;
+
+  /// État vide, sans durée minimale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copiez des fichiers audio sur votre appareil (dossier Musique ou Téléchargements, par exemple), puis tirez vers le bas pour actualiser.'**
+  String get emptyLibraryBodyAll;
+
+  /// Réglage de la durée minimale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée minimale des morceaux'**
+  String get settingsMinDurationTitle;
+
+  /// Explication de la durée minimale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les fichiers plus courts sont ignorés.'**
+  String get settingsMinDurationBody;
+
+  /// Pas de durée minimale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get settingsMinDurationNone;
+
+  /// Durée en secondes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{seconds} s'**
+  String settingsSeconds(int seconds);
+
+  /// Titre des dossiers exclus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossiers exclus'**
+  String get excludedFoldersTitle;
+
+  /// Nombre de dossiers exclus.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun} =1{1 dossier} other{{count} dossiers}}'**
+  String excludedFoldersCount(int count);
+
+  /// Explication des dossiers exclus.
+  ///
+  /// In fr, this message translates to:
+  /// **'La musique de ces dossiers n\'apparaît pas dans la bibliothèque. Les fichiers restent sur l\'appareil.'**
+  String get excludedFoldersBody;
+
+  /// État vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun dossier exclu'**
+  String get excludedFoldersEmpty;
+
+  /// État vide, explication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excluez par exemple les notes vocales ou les enregistrements d\'appels.'**
+  String get excludedFoldersEmptyBody;
+
+  /// Bouton d'ajout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exclure un dossier'**
+  String get excludedFoldersAdd;
+
+  /// Retire un dossier exclu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne plus exclure'**
+  String get excludedFoldersRemove;
+
+  /// Choix vide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun autre dossier ne contient de musique.'**
+  String get excludedFoldersPickerEmpty;
+
+  /// Enregistrement d'un réglage en échec.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglage non enregistré.'**
+  String get settingsError;
+
+  /// Section À propos.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get settingsAboutLabel;
+
+  /// Version de l'application.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
 }
 
 class _AppLocalizationsDelegate

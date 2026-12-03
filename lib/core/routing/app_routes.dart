@@ -3,6 +3,7 @@ abstract final class AppRoutes {
   static const String library = '/library';
   static const String settings = '/settings';
   static const String hiddenTracks = '$settings/hidden';
+  static const String excludedFolders = '$settings/excluded-folders';
   static const String nowPlaying = '/now-playing';
   static const String queue = '/queue';
   static const String equalizer = '/equalizer';

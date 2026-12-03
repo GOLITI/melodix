@@ -8,6 +8,7 @@ import 'package:melodix/domain/services/artwork_cache.dart';
 import 'package:melodix/domain/services/audio_scanner_service.dart';
 import 'package:melodix/domain/services/duplicate_key.dart';
 import 'package:melodix/domain/services/metadata_extractor.dart';
+import 'package:melodix/domain/usecases/library_scan_preferences.dart';
 
 /// Scanne les fichiers audio de l'appareil et met la bibliothèque à jour.
 ///
@@ -20,6 +21,9 @@ import 'package:melodix/domain/services/metadata_extractor.dart';
 /// indexé, le premier indexé ou, à défaut, le premier par ordre de chemin.
 /// Les autres sont ignorés, jamais supprimés de l'appareil ; si le fichier
 /// conservé disparaît, un autre prend sa place au scan suivant.
+///
+/// Les fichiers des dossiers exclus ne sont pas indexés ; ceux déjà indexés
+/// sont retirés de la base (jamais de l'appareil).
 final class ScanLibrary {
   const ScanLibrary({
     required this._library,
@@ -30,9 +34,6 @@ final class ScanLibrary {
     this._clock = DateTime.now,
     this.batchSize = 200,
   });
-
-  /// Durée minimale par défaut d'un fichier indexé.
-  static const Duration defaultMinDuration = Duration(seconds: 30);
 
   final LibraryRepository _library;
   final AudioScannerService _scanner;
@@ -50,8 +51,13 @@ final class ScanLibrary {
     final stopwatch = Stopwatch()..start();
     yield const ScanRunning(ScanPhase.listing);
 
-    final minDuration = await _minDuration();
-    final files = await _scanner.listAudioFiles();
+    final preferences = LibraryScanPreferences(_settings);
+    final minDuration = await preferences.minDuration();
+    final excluded = await preferences.excludedFolders();
+    final files = [
+      for (final file in await _scanner.listAudioFiles())
+        if (!excluded.excludes(file.path)) file,
+    ];
     final indexed = await _library.indexedFiles();
     final indexedKeys = await _library.logicalKeys();
 
@@ -137,11 +143,19 @@ final class ScanLibrary {
     }
 
     yield const ScanRunning(ScanPhase.finishing);
-    if (duplicatePaths.isNotEmpty) {
-      removed += await _library.deleteTracks(duplicatePaths);
+    final excludedPaths = indexed.keys.where(excluded.excludes).toSet();
+    if (duplicatePaths.isNotEmpty || excludedPaths.isNotEmpty) {
+      removed += await _library.deleteTracks({
+        ...duplicatePaths,
+        ...excludedPaths,
+      });
     }
     final missing = indexed.entries
-        .where((entry) => !presentPaths.contains(entry.key))
+        .where(
+          (entry) =>
+              !presentPaths.contains(entry.key) &&
+              !excludedPaths.contains(entry.key),
+        )
         .toList();
     final newlyMissing = [
       for (final entry in missing)
@@ -190,13 +204,5 @@ final class ScanLibrary {
     );
     return owners.putIfAbsent(key, () => metadata.filePath) !=
         metadata.filePath;
-  }
-
-  Future<Duration> _minDuration() async {
-    final stored = await _settings.read(SettingKeys.libraryMinDurationSeconds);
-    final seconds = int.tryParse(stored ?? '');
-    return seconds == null || seconds < 0
-        ? defaultMinDuration
-        : Duration(seconds: seconds);
   }
 }

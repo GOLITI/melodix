@@ -45,7 +45,7 @@ final class LibraryScanControllerProvider
 }
 
 String _$libraryScanControllerHash() =>
-    r'fa81e51f8829564ef2d0f89049e0e1683bc344bc';
+    r'61d3c4a8f53f2da3f199a99434497350791dc242';
 
 /// ViewModel du scan : un seul scan à la fois, progression en temps réel.
 
