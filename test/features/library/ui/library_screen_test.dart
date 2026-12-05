@@ -45,6 +45,8 @@ void main() {
       expect(fakes.permission.requestCalls, 1);
       expect(find.text('Morceaux'), findsOneWidget);
       expect(fakes.scanner.calls, 1);
+      // Notification de lecture : demandée à l'ouverture de la bibliothèque.
+      expect(fakes.permission.notificationRequests, 1);
     });
 
     testWidgets('refus : nouvelle explication et nouvelle demande possible', (

@@ -11,11 +11,14 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
     <!-- Lecture en arrière-plan : service de premier plan de type lecture
-         média (audio_service). La notification de session média est
-         exemptée de POST_NOTIFICATIONS : aucune autre permission. -->
+         média (audio_service). -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Notification de lecture (Android 13+). Android en exempte la session
+         média, mais certains systèmes (HyperOS) la masquent sans cette
+         autorisation, puis arrêtent la lecture en arrière-plan. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:label="Melodix"
         android:name="${applicationName}"

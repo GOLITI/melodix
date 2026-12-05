@@ -196,6 +196,8 @@ final class FakePermissionService implements PermissionService {
   Failure? settingsError;
   int requestCalls = 0;
   int settingsCalls = 0;
+  int notificationRequests = 0;
+  Failure? notificationError;
 
   @override
   Future<AudioPermissionStatus> audioStatus() async {
@@ -211,6 +213,15 @@ final class FakePermissionService implements PermissionService {
     requestCalls++;
     status = requestResult;
     return status;
+  }
+
+  @override
+  Future<void> requestNotifications() async {
+    notificationRequests++;
+    final failure = notificationError;
+    if (failure != null) {
+      throw failure;
+    }
   }
 
   @override

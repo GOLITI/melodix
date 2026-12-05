@@ -73,6 +73,15 @@ void main() {
         isA<PermissionFailure>(),
       );
     });
+
+    test('notifications : une seule demande, échec sans effet', () async {
+      service.notificationError = const PermissionFailure('notifications');
+      await notifier().requestNotificationsOnce();
+      await notifier().requestNotificationsOnce();
+
+      expect(service.notificationRequests, 1);
+      expect(await status(), AudioPermissionStatus.denied);
+    });
   });
 
   group('LibraryScanController', () {

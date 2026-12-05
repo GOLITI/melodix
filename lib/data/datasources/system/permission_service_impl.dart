@@ -37,6 +37,19 @@ final class PermissionServiceImpl implements PermissionService {
     () async => mapPermissionStatus(await (await _permission()).request()),
   );
 
+  /// Première version d'Android dotée de `POST_NOTIFICATIONS`.
+  static const int postNotificationsSdk = 33;
+
+  @override
+  Future<void> requestNotifications() => _guard(
+    'Demande de l’autorisation des notifications impossible',
+    () async {
+      if (await _sdkInt() >= postNotificationsSdk) {
+        await Permission.notification.request();
+      }
+    },
+  );
+
   @override
   Future<bool> openSettings() =>
       _guard('Ouverture des réglages impossible', openAppSettings);

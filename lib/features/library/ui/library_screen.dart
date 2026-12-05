@@ -67,11 +67,17 @@ class _LibraryBodyState extends ConsumerState<_LibraryBody> {
   @override
   void initState() {
     super.initState();
-    // Scan incrémental à la première ouverture de la session.
+    // Première ouverture de la session : scan incrémental, puis demande
+    // d'affichage de la notification de lecture.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         unawaited(
           ref.read(libraryScanControllerProvider.notifier).scanOnStartup(),
+        );
+        unawaited(
+          ref
+              .read(audioPermissionControllerProvider.notifier)
+              .requestNotificationsOnce(),
         );
       }
     });
